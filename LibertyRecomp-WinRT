@@ -1,0 +1,19 @@
+name: Build LibertyRecomp WinRT (ARM32)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-arm32:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup ARM32 Toolchain & Windows 8.1 SDK
+        run: |
+          $vsInstaller = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vs_installer.exe"
+          $vsPath = "${env:ProgramFiles}\Microsoft Visual Studio\2022\Enterprise"
+          Start-Process -FilePath $vsInstaller -ArgumentList "modify", "--installPath", "`"$vsPath`"", "--add", "Microsoft.VisualStudio.Component.VC.Tools.ARM", "--add", "Microsoft.VisualStudio.Component.Windows81SDK", "--quiet", "--norestart" -Wait
