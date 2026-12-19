@@ -12,19 +12,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install ARM32 Build Tools & Windows 8.1 SDK
+      - name: Install ARM32 Build Tools & Compatible SDK
         run: |
           $vsInstaller = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vs_installer.exe"
           $vsPath = "${env:ProgramFiles}\Microsoft Visual Studio\2022\Enterprise"
-          Start-Process -FilePath $vsInstaller -ArgumentList "modify", "--installPath", "`"$vsPath`"", "--add", "Microsoft.VisualStudio.Component.VC.Tools.ARM", "--add", "Microsoft.VisualStudio.Component.Windows81SDK", "--quiet", "--norestart" -Wait
+          Start-Process -FilePath $vsInstaller -ArgumentList "modify", "--installPath", "`"$vsPath`"", "--add", "Microsoft.VisualStudio.Component.VC.Tools.ARM", "--add", "Microsoft.VisualStudio.Component.Windows81SDK", "--add", "Microsoft.VisualStudio.Component.Windows10SDK.19041", "--quiet", "--norestart" -Wait
 
       - name: Configure CMake (ARM32 WinRT)
         run: |
-          cmake -B build -G "Visual Studio 17 2022" -A ARM `
-            -DCMAKE_SYSTEM_VERSION=8.1 `
-            -DLIBERTY_RECOMP_WINRT=ON `
-            -DLIBERTY_RECOMP_TARGET_PLATFORM=winrt `
-            -DUSE_REXGLUE_RUNTIME=OFF
+          cmake -B build -G "Visual Studio 17 2022" -A ARM -DCMAKE_SYSTEM_VERSION="8.1" -DLIBERTY_RECOMP_WINRT=ON -DLIBERTY_RECOMP_TARGET_PLATFORM=winrt -DUSE_REXGLUE_RUNTIME=OFF
 
       - name: Build LibertyRecomp (Release)
         run: |
