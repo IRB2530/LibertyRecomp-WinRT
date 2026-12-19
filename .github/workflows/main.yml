@@ -7,19 +7,23 @@ on:
 
 jobs:
   build-arm32:
-    runs-on: windows-2022
+    runs-on: windows-2019
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install ARM32 Build Tools
+      - name: Verify ARM32 Compiler & Windows SDK
         run: |
-          $vsInstaller = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vs_installer.exe"
-          $vsPath = "${env:ProgramFiles}\Microsoft Visual Studio\2022\Enterprise"
-          Start-Process -FilePath $vsInstaller -ArgumentList "modify", "--installPath", "`"$vsPath`"", "--add", "Microsoft.VisualStudio.Component.VC.Tools.ARM", "--quiet", "--norestart" -Wait
+          $vsBase = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\2019\Enterprise\VC\Tools\MSVC"
+          $armCompiler = Get-ChildItem -Path $vsBase -Filter "cl.exe" -Recurse |
+            Where-Object { $_.FullName -match '\\Hostx64\\arm\\cl\.exe$' } |
+            Select-Object -First 1
 
-      - name: Detect ARM32-compatible Windows SDK & Configure CMake
-        run: |
+          if (-not $armCompiler) {
+            throw "No se encontro el compilador ARM32 (Hostx64\arm\cl.exe) en $vsBase"
+          }
+          Write-Host "Compilador ARM32 encontrado: $($armCompiler.FullName)"
+
           $sdkRoot = "${env:ProgramFiles(x86)}\Windows Kits\10\Include"
           $validSdk = Get-ChildItem $sdkRoot -Directory |
             Where-Object { $_.Name -match '^10\.0\.(\d+)\.0$' -and [int]$Matches[1] -lt 26100 } |
@@ -31,7 +35,7 @@ jobs:
           }
           Write-Host "Usando Windows SDK compatible con ARM32: $validSdk"
 
-          cmake -B build -G "Visual Studio 17 2022" -A ARM `
+          cmake -B build -G "Visual Studio 16 2019" -A ARM `
             -DCMAKE_SYSTEM_VERSION="$validSdk" `
             -DLIBERTY_RECOMP_WINRT=ON `
             -DLIBERTY_RECOMP_TARGET_PLATFORM=winrt `
