@@ -1,0 +1,8 @@
+# CMake generation dependency list for this directory.
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.1/Modules/FindPackageHandleStandardArgs.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.1/Modules/FindPackageMessage.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.1/Modules/FindPython/Support.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.1/Modules/FindPython3.cmake
+C:/Users/irb25/Downloads/LibertyRecomp-main/LibertyRecomp-main/LibertyRecomp/CMakeLists.txt
+C:/Users/irb25/Downloads/LibertyRecomp-main/LibertyRecomp-main/LibertyRecomp/res/win32/res.rc.template
+C:/Users/irb25/Downloads/LibertyRecomp-main/LibertyRecomp-main/LibertyRecomp/version.cmake

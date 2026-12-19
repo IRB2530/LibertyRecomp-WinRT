@@ -1,4 +1,4 @@
-// Referenced from: https://github.com/xenia-canary/xenia-canary/blob/canary_experimental/src/xenia/cpu/xex_module.cc
+﻿// Referenced from: https://github.com/xenia-canary/xenia-canary/blob/canary_experimental/src/xenia/cpu/xex_module.cc
 
 /**
  ******************************************************************************
@@ -122,7 +122,20 @@ inline bool bitScanForward(uint32_t v, uint32_t *outFirstSetIndex)
 
 inline bool bitScanForward(uint64_t v, uint32_t *outFirstSetIndex)
 {
+#if defined(_WIN64)
     return _BitScanForward64((unsigned long *)(outFirstSetIndex), v) != 0;
+#else
+    unsigned long idx = 0;
+    if (_BitScanForward(&idx, static_cast<uint32_t>(v & 0xFFFFFFFFULL))) {
+        *outFirstSetIndex = static_cast<uint32_t>(idx);
+        return true;
+    }
+    if (_BitScanForward(&idx, static_cast<uint32_t>(v >> 32))) {
+        *outFirstSetIndex = static_cast<uint32_t>(idx + 32);
+        return true;
+    }
+    return false;
+#endif
 }
 
 #else
@@ -510,3 +523,4 @@ XexPatcher::Result XexPatcher::apply(const std::filesystem::path &baseXexPath, c
 
     return Result::Success;
 }
+

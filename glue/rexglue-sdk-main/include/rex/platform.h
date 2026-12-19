@@ -1,4 +1,4 @@
-/**
+﻿/**
  ******************************************************************************
  * Xenia : Xbox 360 Emulator Research Project                                 *
  ******************************************************************************
@@ -101,8 +101,10 @@
 #define REX_ARCH_AMD64 1
 #elif defined(_M_ARM64) || defined(__aarch64__)
 #define REX_ARCH_ARM64 1
-#elif defined(_M_IX86) || defined(__i386__) || defined(_M_ARM) || defined(__arm__)
-#error Rex is not supported on 32-bit platforms.
+#elif defined(_M_ARM) || defined(__arm__)
+#define REX_ARCH_ARM 1
+#elif defined(_M_IX86) || defined(__i386__)
+#define REX_ARCH_IX86 1
 #elif defined(_M_PPC) || defined(__powerpc__)
 #define REX_ARCH_PPC 1
 #endif
@@ -170,3 +172,4 @@ inline constexpr char kPathSeparator = '/';
 #endif  // REX_PLATFORM_WIN32
 
 }  // namespace rex::platform
+

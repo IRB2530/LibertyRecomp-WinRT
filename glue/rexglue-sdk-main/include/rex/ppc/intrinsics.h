@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file        ppc/intrinsics.h
  * @brief       SIMD intrinsic helpers and vector lookup tables for PPC AltiVec emulation
  *
@@ -236,7 +236,7 @@ inline simde__m128i simde_mm_vsl(simde__m128i a, simde__m128i b) {
   if (shift == 0)
     return a;
 
-#if defined(__x86_64__) || defined(_M_X64)
+#if defined(__x86_64__) || defined(_M_X64) || defined(__arm__) || defined(_M_ARM)
   // Split into high and low 64-bit parts
   simde__m128i low_shifted = simde_mm_slli_epi64(a, shift);
   simde__m128i high_carry = simde_mm_srli_epi64(a, 64 - shift);
@@ -287,7 +287,7 @@ inline simde__m128i simde_mm_vslo(simde__m128i a, simde__m128i b) {
   if (shift_bytes >= 16)
     return simde_mm_setzero_si128();
 
-#if defined(__x86_64__) || defined(_M_X64)
+#if defined(__x86_64__) || defined(_M_X64) || defined(__arm__) || defined(_M_ARM)
   alignas(16) uint8_t src[16], dst[16];
   simde_mm_store_si128((simde__m128i*)src, a);
   memset(dst, 0, sizeof(dst));
@@ -318,7 +318,7 @@ inline simde__m128i simde_mm_vsro(simde__m128i a, simde__m128i b) {
   if (shift_bytes >= 16)
     return simde_mm_setzero_si128();
 
-#if defined(__x86_64__) || defined(_M_X64)
+#if defined(__x86_64__) || defined(_M_X64) || defined(__arm__) || defined(_M_ARM)
   alignas(16) uint8_t src[16], dst[16];
   simde_mm_store_si128((simde__m128i*)src, a);
   memset(dst, 0, sizeof(dst));
@@ -403,3 +403,4 @@ using rex::ppc::VectorMaskL;
 using rex::ppc::VectorMaskR;
 using rex::ppc::VectorShiftTableL;
 using rex::ppc::VectorShiftTableR;
+

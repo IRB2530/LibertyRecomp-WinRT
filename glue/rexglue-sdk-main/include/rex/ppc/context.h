@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file        ppc/context.h
  * @brief       PPC thread context, guest function macros, and interrupt handling
  *
@@ -15,6 +15,7 @@
 
 #include <bit>
 #include <cstdint>
+#include <cmath>
 #include <cstring>
 
 #include <rex/platform/fpscr.h>
@@ -49,7 +50,11 @@ PPCFunc* ResolveIndirectFunction(uint32_t guest_address);
 #define REX_STRINGIFY(x) REX_XSTRINGIFY(x)
 #define REX_FUNC(x) void x([[maybe_unused]] PPCContext& __restrict ctx, uint8_t* base)
 #define REX_EXTERN(x) extern "C" REX_FUNC(x)
+#if defined(_MSC_VER)
+#define REX_WEAK_FUNC(x) __declspec(noinline) REX_FUNC(x)
+#else
 #define REX_WEAK_FUNC(x) __attribute__((weak, noinline)) REX_FUNC(x)
+#endif
 
 //=============================================================================
 // Function Mapping
@@ -131,7 +136,7 @@ struct CRRegister {
   }
 
   inline void compare(double left, double right) noexcept {
-    un = __builtin_isnan(left) || __builtin_isnan(right);
+    un = std::isnan(left) || std::isnan(right);
     lt = !un && (left < right);
     gt = !un && (left > right);
     eq = !un && (left == right);
@@ -495,3 +500,4 @@ struct alignas(0x40) PPCContext {
     std::memcpy(&v64, src, 64 * sizeof(PPCVRegister));
   }
 };
+

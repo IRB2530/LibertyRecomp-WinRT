@@ -1,0 +1,11 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/irb25/Downloads/LibertyRecomp-main/LibertyRecomp-main/build-arm32/cmake_install.cmake",
+		"C:/Users/irb25/Downloads/LibertyRecomp-main/LibertyRecomp-main/build-arm32/_xbox_disasm/cmake_install.cmake",
+		"C:/Users/irb25/Downloads/LibertyRecomp-main/LibertyRecomp-main/build-arm32/_xbox_support/cmake_install.cmake",
+		"C:/Users/irb25/Downloads/LibertyRecomp-main/LibertyRecomp-main/build-arm32/LibertyRecompLib/cmake_install.cmake",
+		"C:/Users/irb25/Downloads/LibertyRecomp-main/LibertyRecomp-main/build-arm32/LibertyRecomp/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

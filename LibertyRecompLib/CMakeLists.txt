@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.15)
+﻿cmake_minimum_required(VERSION 3.15)
 
 project("LibertyRecompLib" LANGUAGES C CXX)
 
@@ -179,3 +179,17 @@ if(LIBERTY_LINK_REX)
         endif()
     endforeach()
 endif()
+
+target_include_directories(LibertyRecompLib PUBLIC "${CMAKE_SOURCE_DIR}/glue/rexglue-sdk-main/include" "${CMAKE_SOURCE_DIR}/thirdparty/fmt/include")
+
+
+target_include_directories(LibertyRecompLib PUBLIC
+    "${CMAKE_SOURCE_DIR}/thirdparty/spdlog/include"
+    "${CMAKE_SOURCE_DIR}/thirdparty/xxHash"
+    "${CMAKE_SOURCE_DIR}/thirdparty/tomlplusplus/include"
+)
+target_compile_options(LibertyRecompLib PUBLIC /utf-8 /EHsc)
+
+target_compile_definitions(LibertyRecompLib PUBLIC SIMDE_NO_ALIGN_AS=1 )
+
+

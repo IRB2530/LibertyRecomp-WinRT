@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file        types.h
  * @brief       Core type definitions and aliases
  *
@@ -41,7 +41,19 @@ constexpr T byte_swap(T value) noexcept {
     // Convert to unsigned integer of same size, byteswap, convert back
     using uint_t = std::conditional_t<sizeof(T) == 8, uint64_t,
                                       std::conditional_t<sizeof(T) == 4, uint32_t, uint16_t>>;
-    return std::bit_cast<T>(std::byteswap(std::bit_cast<uint_t>(value)));
+    uint_t u = std::bit_cast<uint_t>(value);
+    if constexpr (sizeof(T) == 2) {
+      u = static_cast<uint16_t>((u >> 8) | (u << 8));
+    } else if constexpr (sizeof(T) == 4) {
+      u = ((u & 0x000000FFu) << 24) | ((u & 0x0000FF00u) << 8) |
+          ((u & 0x00FF0000u) >> 8)  | ((u & 0xFF000000u) >> 24);
+    } else if constexpr (sizeof(T) == 8) {
+      u = ((u & 0x00000000000000FFull) << 56) | ((u & 0x000000000000FF00ull) << 40) |
+          ((u & 0x0000000000FF0000ull) << 24) | ((u & 0x00000000FF000000ull) << 8)  |
+          ((u & 0x000000FF00000000ull) >> 8)  | ((u & 0x0000FF0000000000ull) >> 24) |
+          ((u & 0x00FF000000000000ull) >> 40) | ((u & 0xFF00000000000000ull) >> 56);
+    }
+    return std::bit_cast<T>(u);
   }
 }
 
@@ -418,3 +430,4 @@ using mapped_wstring = rex::MappedPtr<char16_t>;
 // Legacy compat alias for ppc_ptr_t<T>
 template <typename T>
 using ppc_ptr_t = rex::MappedPtr<T>;
+
