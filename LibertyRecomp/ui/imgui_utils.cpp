@@ -1,4 +1,4 @@
-#include "imgui_utils.h"
+﻿#include "imgui_utils.h"
 #include <api/Liberty.inl>
 #include <gpu/imgui/imgui_snapshot.h>
 #include <hid/hid.h>
@@ -406,14 +406,14 @@ void DrawContainerBox(ImVec2 min, ImVec2 max, float alpha)
     drawList->AddRect(min, max, borderColor, 0.0f, 0, 1.0f);
 }
 
-void DrawTextBasic(const ImFont* font, float fontSize, const ImVec2& pos, ImU32 colour, const char* text)
+void DrawTextBasic(ImFont* font, float fontSize, const ImVec2& pos, ImU32 colour, const char* text)
 {
     auto drawList = ImGui::GetBackgroundDrawList();
 
     drawList->AddText(font, fontSize, pos, colour, text, nullptr);
 }
 
-void DrawTextWithMarquee(const ImFont* font, float fontSize, const ImVec2& position, const ImVec2& min, const ImVec2& max, ImU32 color, const char* text, double time, double delay, double speed)
+void DrawTextWithMarquee(ImFont* font, float fontSize, const ImVec2& position, const ImVec2& min, const ImVec2& max, ImU32 color, const char* text, double time, double delay, double speed)
 {
     auto drawList = ImGui::GetBackgroundDrawList();
     auto rectWidth = max.x - min.x;
@@ -431,7 +431,7 @@ void DrawTextWithMarquee(const ImFont* font, float fontSize, const ImVec2& posit
     drawList->PopClipRect();
 }
 
-void DrawTextWithMarqueeShadow(const ImFont* font, float fontSize, const ImVec2& pos, const ImVec2& min, const ImVec2& max, ImU32 colour, const char* text, double time, double delay, double speed, float offset, float radius, ImU32 shadowColour)
+void DrawTextWithMarqueeShadow(ImFont* font, float fontSize, const ImVec2& pos, const ImVec2& min, const ImVec2& max, ImU32 colour, const char* text, double time, double delay, double speed, float offset, float radius, ImU32 shadowColour)
 {
     auto drawList = ImGui::GetBackgroundDrawList();
     auto rectWidth = max.x - min.x;
@@ -449,7 +449,7 @@ void DrawTextWithMarqueeShadow(const ImFont* font, float fontSize, const ImVec2&
     drawList->PopClipRect();
 }
 
-void DrawTextWithOutline(const ImFont* font, float fontSize, const ImVec2& pos, ImU32 color, const char* text, float outlineSize, ImU32 outlineColor, uint32_t shaderModifier)
+void DrawTextWithOutline(ImFont* font, float fontSize, const ImVec2& pos, ImU32 color, const char* text, float outlineSize, ImU32 outlineColor, uint32_t shaderModifier)
 {
     auto drawList = ImGui::GetBackgroundDrawList();
 
@@ -466,7 +466,7 @@ void DrawTextWithOutline(const ImFont* font, float fontSize, const ImVec2& pos, 
         SetShaderModifier(IMGUI_SHADER_MODIFIER_NONE);
 }
 
-void DrawTextWithShadow(const ImFont* font, float fontSize, const ImVec2& pos, ImU32 colour, const char* text, float offset, float radius, ImU32 shadowColour)
+void DrawTextWithShadow(ImFont* font, float fontSize, const ImVec2& pos, ImU32 colour, const char* text, float offset, float radius, ImU32 shadowColour)
 {
     auto drawList = ImGui::GetBackgroundDrawList();
 
@@ -479,7 +479,7 @@ void DrawTextWithShadow(const ImFont* font, float fontSize, const ImVec2& pos, I
     drawList->AddText(font, fontSize, pos, colour, text, nullptr);
 }
 
-void DrawTextParagraph(const ImFont* font, float fontSize, float maxWidth, const ImVec2& pos, float lineMargin, const char* text, std::function<void(const char*, ImVec2)> drawMethod, bool isCentred)
+void DrawTextParagraph(ImFont* font, float fontSize, float maxWidth, const ImVec2& pos, float lineMargin, const char* text, std::function<void(const char*, ImVec2)> drawMethod, bool isCentred)
 {
     auto lines = Split(text, font, fontSize, maxWidth);
     auto paragraphSize = MeasureCentredParagraph(font, fontSize, lineMargin, lines);
@@ -507,7 +507,7 @@ void DrawTextParagraph(const ImFont* font, float fontSize, float maxWidth, const
     }
 }
 
-float CalcWidestTextSize(const ImFont* font, float fontSize, std::span<std::string> strs)
+float CalcWidestTextSize(ImFont* font, float fontSize, std::span<std::string> strs)
 {
     auto result = 0.0f;
 
@@ -543,7 +543,7 @@ std::string Truncate(const std::string& input, size_t maxLength, bool useEllipsi
     return input;
 }
 
-std::vector<std::string> Split(const char* strStart, const ImFont* font, float fontSize, float maxWidth)
+std::vector<std::string> Split(const char* strStart, ImFont* font, float fontSize, float maxWidth)
 {
     if (!strStart)
         return {};
@@ -657,7 +657,7 @@ std::vector<std::string> Split(const char* strStart, const ImFont* font, float f
     return result;
 }
 
-ImVec2 MeasureCentredParagraph(const ImFont* font, float fontSize, float lineMargin, const std::vector<std::string>& lines)
+ImVec2 MeasureCentredParagraph(ImFont* font, float fontSize, float lineMargin, const std::vector<std::string>& lines)
 {
     auto x = 0.0f;
     auto y = 0.0f;
@@ -673,7 +673,7 @@ ImVec2 MeasureCentredParagraph(const ImFont* font, float fontSize, float lineMar
     return { x, y };
 }
 
-ImVec2 MeasureCentredParagraph(const ImFont* font, float fontSize, float maxWidth, float lineMargin, const char* text)
+ImVec2 MeasureCentredParagraph(ImFont* font, float fontSize, float maxWidth, float lineMargin, const char* text)
 {
     return MeasureCentredParagraph(font, fontSize, lineMargin, Split(text, font, fontSize, maxWidth));
 }
@@ -735,7 +735,7 @@ void DrawVersionString(const ImU32 colour)
 // Simple word-wrapping for English, not full-featured. Please submit failing cases!
 // This will return the next location to wrap from. If no wrapping if necessary, this will fast-forward to e.g. text_end.
 // FIXME: Much possible improvements (don't cut things like "word !", "word!!!" but cut within "word,,,,", more sensible support for punctuations, support for Unicode punctuations, etc.)
-const char* CalcWordWrapPositionA(const ImFont* font, float scale, const char* text, const char* text_end, float wrap_width)
+const char* CalcWordWrapPositionA(ImFont* font, float scale, const char* text, const char* text_end, float wrap_width)
 {
     // For references, possible wrap point marked with ^
     //  "aaa bbb, ccc,ddd. eee   fff. ggg!"
@@ -901,7 +901,7 @@ static bool IsInterpolatedString(std::string_view str)
     return str.length() >= 3 && str[0] == '$' && str[1] == '{' && str.back() == '}';
 }
 
-ImVec2 MeasureInterpolatedText(const ImFont* pFont, float fontSize, const char* pText, ImGuiTextInterpData* pInterpData)
+ImVec2 MeasureInterpolatedText(ImFont* pFont, float fontSize, const char* pText, ImGuiTextInterpData* pInterpData)
 {
     ImVec2 result{};
 
@@ -974,7 +974,7 @@ ImVec2 MeasureInterpolatedText(const ImFont* pFont, float fontSize, const char* 
     return result;
 }
 
-void DrawInterpolatedText(const ImFont* pFont, float fontSize, const ImVec2& pos, ImU32 colour, const char* pText, ImGuiTextInterpData* pInterpData)
+void DrawInterpolatedText(ImFont* pFont, float fontSize, const ImVec2& pos, ImU32 colour, const char* pText, ImGuiTextInterpData* pInterpData)
 {
     auto drawList = ImGui::GetBackgroundDrawList();
     auto parsed = ParseInterpolatedString(pText);
@@ -1128,3 +1128,6 @@ const xxHashMap<ImGuiTextPictureCrop> g_buttonCropsKeyboard =
     { HashStr("button_a"), { 0, 0, 128, 128 } },
     { HashStr("button_b"), { 256, 0, 128, 128 } }
 };
+
+
+

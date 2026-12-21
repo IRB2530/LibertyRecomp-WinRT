@@ -1,3 +1,5 @@
+﻿#include <rex/system/kernel_state.h>
+#include <rex/system/xmemory.h>
 #include "gta4_fps_drunk_steering_fix.h"
 
 #include <bit>
@@ -111,3 +113,6 @@ struct MappingInstaller
 [[maybe_unused]] MappingInstaller gMappingInstaller;
 }
 }
+
+
+

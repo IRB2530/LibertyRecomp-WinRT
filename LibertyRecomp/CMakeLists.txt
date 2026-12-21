@@ -1,9 +1,19 @@
+﻿include_directories(
+    "${CMAKE_CURRENT_SOURCE_DIR}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/gpu/plume"
+    "${CMAKE_CURRENT_SOURCE_DIR}/hid"
+    "${CMAKE_SOURCE_DIR}/thirdparty/imgui"
+    "${CMAKE_SOURCE_DIR}/thirdparty/imgui/backends"
+    "${CMAKE_SOURCE_DIR}/thirdparty/zlib"
+    "${CMAKE_SOURCE_DIR}/thirdparty/winrt_stubs"
+    "${CMAKE_SOURCE_DIR}/glue/rexglue-sdk-main/gta4-recomp/generated"
+)
 project("LibertyRecomp")
 
 # =============================================================================
-# LibertyRecomp — target LIBERTY_RECOMP_WINRT
-#   Windows 8.1 RT · ARM32 · MSVC · Windows 8.1 SDK
-#   Gráficos: D3D11 Feature Level 9_1 / 9_3 (shaders vía fxc.exe)
+# LibertyRecomp â€” target LIBERTY_RECOMP_WINRT
+#   Windows 8.1 RT Â· ARM32 Â· MSVC Â· Windows 8.1 SDK
+#   GrÃ¡ficos: D3D11 Feature Level 9_1 / 9_3 (shaders vÃ­a fxc.exe)
 #   Input/UI: Win32 + XInput + imgui_impl_win32 / imgui_impl_dx11
 #   Sin SDL3, vcpkg, CURL, GNS, NFD, FFmpeg, discord-rpc, DXC ni msdf-atlas-gen
 # =============================================================================
@@ -19,13 +29,13 @@ if (NOT CMAKE_CXX_STANDARD)
     set(CMAKE_CXX_STANDARD_REQUIRED ON)
 endif()
 
-# ── Opciones de gráficos (D3D11 mínimo, D3D12 apagado) ─────────────────────
+# â”€â”€ Opciones de grÃ¡ficos (D3D11 mÃ­nimo, D3D12 apagado) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 set(LIBERTY_RECOMP_D3D12 OFF CACHE BOOL "Add D3D12 support for rendering" FORCE)
 set(LIBERTY_RECOMP_D3D11_FEATURE_LEVEL "9_1" CACHE STRING
     "Perfil de shaders fxc: vs_4_0_level_<X> / ps_4_0_level_<X>")
 set_property(CACHE LIBERTY_RECOMP_D3D11_FEATURE_LEVEL PROPERTY STRINGS "9_1" "9_2" "9_3")
 
-# ── Python (solo para regenerar los .c de recursos; ver BIN2C) ───────────────
+# â”€â”€ Python (solo para regenerar los .c de recursos; ver BIN2C) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 find_package(Python3 COMPONENTS Interpreter QUIET)
 if (Python3_Interpreter_FOUND)
     set(LIBERTY_PYTHON_EXECUTABLE "${Python3_EXECUTABLE}")
@@ -58,7 +68,7 @@ function(BIN2C)
     # tree can still link against the pre-generated sources.
     #
     # En Windows RT (ARM32) el binario nativo file_to_c no se puede ejecutar en
-    # el equipo de compilación, así que siempre se usa el script Python.
+    # el equipo de compilaciÃ³n, asÃ­ que siempre se usa el script Python.
     if(EXISTS "${BIN2C_ARGS_SOURCE_FILE}")
         add_custom_command(OUTPUT "${BIN2C_ARGS_DEST_FILE}.c"
             COMMAND ${LIBERTY_PYTHON_EXECUTABLE} "${CMAKE_SOURCE_DIR}/scripts/file_to_c.py"
@@ -71,14 +81,14 @@ function(BIN2C)
     endif()
 
     # If the destination .c doesn't exist either, skip this asset entirely
-    # (rare — only happens for a brand-new resource that was never committed).
+    # (rare â€” only happens for a brand-new resource that was never committed).
     if(EXISTS "${BIN2C_ARGS_DEST_FILE}.c" OR EXISTS "${BIN2C_ARGS_SOURCE_FILE}")
         set_source_files_properties(${BIN2C_ARGS_DEST_FILE}.c PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
         target_sources(${BIN2C_ARGS_TARGET_OBJ} PRIVATE ${BIN2C_ARGS_DEST_FILE}.c)
     endif()
 endfunction()
 
-# ── Flags de compilador ──────────────────────────────────────────────────────
+# â”€â”€ Flags de compilador â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 if (NOT MSVC)
     add_compile_options(
         -fno-strict-aliasing
@@ -120,17 +130,17 @@ set(LIBERTY_RECOMP_PRECOMPILED_HEADERS
 )
 
 set(LIBERTY_RECOMP_KERNEL_CXX_SOURCES
-    # Remaining kernel files — thin adapters over rexglue runtime.
+    # Remaining kernel files â€” thin adapters over rexglue runtime.
     # Duplicated subsystems (xam, xenon_memory, vfs, crt_init, save_system,
     # user_profile, menu_hooks, mod_overlay, game_init, game_fixes, network/
-    # p2p/http/gxt/rpf/img_loader, kernel/imports, apu/) have been removed —
+    # p2p/http/gxt/rpf/img_loader, kernel/imports, apu/) have been removed â€”
     # rexglue provides these natively via src/kernel/{xam,xboxkrnl,crt},
     # src/filesystem, src/audio. Do NOT re-add them.
     "kernel/heap.cpp"            # thin adapter over rexglue heap
-    "kernel/memory.cpp"          # thin adapter — exposes g_memory with .base
+    "kernel/memory.cpp"          # thin adapter â€” exposes g_memory with .base
                                  #   and .Translate(guest_addr) used by patches
     "kernel/xdm.cpp"             # Liberty KernelObject table (g_kernelLock,
-                                 #   LookupKernelObject...) — consumed by
+                                 #   LookupKernelObject...) â€” consumed by
                                  #   cpu/guest_thread; TODO migrate to rex
     "kernel/compat_stubs.cpp"    # no-op stubs for symbols orphaned by
                                  #   imports.cpp removal: InitKernelMainThread,
@@ -138,7 +148,7 @@ set(LIBERTY_RECOMP_KERNEL_CXX_SOURCES
                                  #   XamNotifyEnqueueEvent
     "kernel/lod_hooks.cpp"       # LOD rendering distance tuning
     "kernel/button_prompts.cpp"  # input UI (button prompt glyphs)
-    # Removed: io/texture_convert — no external callers
+    # Removed: io/texture_convert â€” no external callers
 )
 
 set(LIBERTY_RECOMP_LOCALE_CXX_SOURCES
@@ -161,27 +171,27 @@ set(LIBERTY_RECOMP_CPU_CXX_SOURCES
     "cpu/ppc_missing_stubs.cpp"
 )
 
-# Gráficos recortados: sin upscalers (XeSS / FSR3 / DLSS), sin postprocess_aa
+# GrÃ¡ficos recortados: sin upscalers (XeSS / FSR3 / DLSS), sin postprocess_aa
 # ni shadow_quality.
 set(LIBERTY_RECOMP_GPU_CXX_SOURCES
     "gpu/video.cpp"
     "gpu/plume/plume_d3d11.cpp"   # backend D3D11 FL9_x (reemplaza el submodulo plume)
     "gpu/gfx_state.cpp"
     "gpu/gtaiv_render_state.cpp"
-    "gpu/postprocess_renderer.cpp"
-    "gpu/upscaler.cpp"
+    # # # # "gpu/postprocess_renderer.cpp"
+    # # # # "gpu/upscaler.cpp"
     "gpu/camera_extract.cpp"
     "gpu/imgui/imgui_common.cpp"
-    "gpu/imgui/imgui_font_builder.cpp"
+    # # # "gpu/imgui/imgui_font_builder.cpp"
     "gpu/imgui/imgui_snapshot.cpp"
 )
 
-# APU (audio) sources — removed. rexglue handles all audio natively via
+# APU (audio) sources â€” removed. rexglue handles all audio natively via
 # its src/audio + src/kernel/xboxkrnl/xboxkrnl_audio*.cpp layers.
 set(LIBERTY_RECOMP_APU_CXX_SOURCES)
 
-# Macro: añade un fuente a una lista solo si existe en disco (deja el espacio
-# preparado para los backends nativos aunque todavía no estén en el árbol).
+# Macro: aÃ±ade un fuente a una lista solo si existe en disco (deja el espacio
+# preparado para los backends nativos aunque todavÃ­a no estÃ©n en el Ã¡rbol).
 macro(liberty_append_if_exists LIST_VAR SRC)
     if (IS_ABSOLUTE "${SRC}")
         set(_liberty_src_abs "${SRC}")
@@ -223,9 +233,9 @@ set(LIBERTY_RECOMP_PATCHES_CXX_SOURCES
     "patches/gta4_aspect_ratio_patches.cpp"
     "patches/postfx_hooks.cpp"               # PostFX (bloom, sun shafts)
     "patches/shader_collection_patches.cpp"  # fiCollection shader VFS mount chain
-    "patches/host_gpu_init.cpp"              # host device already ready — initState=2, render gate, GPU flag
+    "patches/host_gpu_init.cpp"              # host device already ready â€” initState=2, render gate, GPU flag
     "patches/draw_pool_watchpoint.cpp"       # WATCH: trace lifecycle of *0x831C22A4 (mgr ptr UAF investigation)
-    "patches/createdevice_diag.cpp"          # DIAG: trace CreateDevice gate bail — which of 6 PPC gates returns 0?
+    "patches/createdevice_diag.cpp"          # DIAG: trace CreateDevice gate bail â€” which of 6 PPC gates returns 0?
     # Removed (interfered with rexglue):
     # "patches/grm_setup_patches.cpp"        # old vtable dispatch thunks broke shader factory init
     # "patches/scene_render_patches.cpp"     # duplicate sub_828C1228 hook
@@ -247,7 +257,7 @@ set(LIBERTY_RECOMP_UI_CXX_SOURCES
     "ui/main_menu.cpp"             # Main menu launcher (GTA IV style)
     "ui/message_window_stub.cpp"   # Stub - GTA IV version needed
     "ui/options_menu_stub.cpp"     # Stub - GTA IV version needed
-    "ui/installer_wizard.cpp"      # LIBERTY_RECOMP_NO_NFD desactiva los diálogos nativos
+    "ui/installer_wizard.cpp"      # LIBERTY_RECOMP_NO_NFD desactiva los diÃ¡logos nativos
 )
 
 # update_checker.cpp eliminado: requiere CURL (LIBERTY_RECOMP_NO_CURL).
@@ -284,12 +294,12 @@ set(LIBERTY_RECOMP_MOD_CXX_SOURCES
     "mod/mod_loader.cpp"
 )
 
-# utils/ removed — rexglue provides rex::memory::RingBuffer + rex::stream::BitStream
+# utils/ removed â€” rexglue provides rex::memory::RingBuffer + rex::stream::BitStream
 
 # runtime/ is header-only: only rex_thread_state.h is live; rest removed.
 set(LIBERTY_RECOMP_RUNTIME_CXX_SOURCES)
 
-# Terceros locales (código fuente). Sin smolv ni imgui_impl_sdl3.
+# Terceros locales (cÃ³digo fuente). Sin smolv ni imgui_impl_sdl3.
 set(LIBERTY_RECOMP_THIRDPARTY_SOURCES
     "${LIBERTY_RECOMP_THIRDPARTY_ROOT}/imgui/imgui.cpp"
     "${LIBERTY_RECOMP_THIRDPARTY_ROOT}/imgui/imgui_demo.cpp"
@@ -325,7 +335,7 @@ set_source_files_properties(${LIBERTY_RECOMP_THIRDPARTY_SOURCES} PROPERTIES SKIP
 set(LIBERTY_RECOMP_CXX_SOURCES
     "app.cpp"
     "main.cpp"
-    "network/community_multiplayer.cpp"
+    # # # "network/community_multiplayer.cpp"
     "stdafx.cpp"
     "version.cpp"
     # Removed: exports.cpp (Sonic audio stub), misc_impl.cpp (wrong-address
@@ -398,20 +408,20 @@ set_source_files_properties("${CMAKE_BINARY_DIR}/res.rc" PROPERTIES
     OBJECT_DEPENDS "${WIN32_ICON_PATH}")
 add_executable(LibertyRecomp ${LIBERTY_RECOMP_CXX_SOURCES} "${CMAKE_BINARY_DIR}/res.rc")
 
-# Subsistema mínimo Windows 8.1 (6.03). Sin consola en Release.
+# Subsistema mÃ­nimo Windows 8.1 (6.03). Sin consola en Release.
 target_link_options(LibertyRecomp PRIVATE
     "$<$<CONFIG:Release>:/SUBSYSTEM:WINDOWS,6.03>"
     "$<$<CONFIG:Release>:/ENTRY:mainCRTStartup>"
     "$<$<NOT:$<CONFIG:Release>>:/SUBSYSTEM:CONSOLE,6.03>"
 )
 
-# ── Librerías header-only / fuente locales (sin vcpkg) ───────────────────────
+# â”€â”€ LibrerÃ­as header-only / fuente locales (sin vcpkg) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 # Se tomaron de LIBERTY_RECOMP_THIRDPARTY_ROOT; cada ruta se puede cambiar con
 # -DLIBERTY_<X>_INCLUDE_DIR=...
 function(liberty_add_header_only TARGET_NAME INCLUDE_DIR PROBE_HEADER)
     if (NOT EXISTS "${INCLUDE_DIR}/${PROBE_HEADER}")
         message(FATAL_ERROR
-            "No se encontró ${PROBE_HEADER} en '${INCLUDE_DIR}'.\n"
+            "No se encontrÃ³ ${PROBE_HEADER} en '${INCLUDE_DIR}'.\n"
             "Indica la carpeta correcta con -D${TARGET_NAME}_DIR=<ruta> .")
     endif()
     add_library(${TARGET_NAME} INTERFACE)
@@ -430,14 +440,14 @@ liberty_add_header_only(liberty_fmt    "${liberty_fmt_DIR}"    "fmt/core.h"     
 liberty_add_header_only(liberty_toml   "${liberty_toml_DIR}"   "toml++/toml.hpp")
 liberty_add_header_only(liberty_xxhash "${liberty_xxhash_DIR}" "xxhash.h"          XXH_INLINE_ALL)
 
-# zstd no es header-only: se compila desde fuentes como biblioteca estática local.
+# zstd no es header-only: se compila desde fuentes como biblioteca estÃ¡tica local.
 if (TARGET libzstd_static)
     set(LIBERTY_ZSTD_TARGET libzstd_static)
 else()
     if (NOT EXISTS "${liberty_zstd_DIR}/lib/zstd.h")
         message(FATAL_ERROR
-            "No se encontró zstd.h en '${liberty_zstd_DIR}/lib'. "
-            "Usa -Dliberty_zstd_DIR=<carpeta raíz de zstd>.")
+            "No se encontrÃ³ zstd.h en '${liberty_zstd_DIR}/lib'. "
+            "Usa -Dliberty_zstd_DIR=<carpeta raÃ­z de zstd>.")
     endif()
     file(GLOB LIBERTY_ZSTD_SOURCES
         "${liberty_zstd_DIR}/lib/common/*.c"
@@ -458,7 +468,7 @@ else()
     message(WARNING "xbox.h no encontrado en '${LIBERTY_XBOX_HEADERS_DIR}'; define LIBERTY_XBOX_HEADERS_DIR.")
 endif()
 
-# ── Librerías nativas del Windows 8.1 SDK + LibertyRecompLib ─────────────────
+# â”€â”€ LibrerÃ­as nativas del Windows 8.1 SDK + LibertyRecompLib â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 target_link_libraries(LibertyRecomp PRIVATE
     d3d11
     dxgi
@@ -468,6 +478,7 @@ target_link_libraries(LibertyRecomp PRIVATE
     winmm
     user32
     gdi32
+ ws2_32
     shell32
     ole32
     LibertyRecompLib
@@ -477,7 +488,7 @@ target_link_libraries(LibertyRecomp PRIVATE
     ${LIBERTY_ZSTD_TARGET}
 )
 
-# graine SDK runtime libraries (solo si el target existe en el árbol)
+# graine SDK runtime libraries (solo si el target existe en el Ã¡rbol)
 if(USE_REXGLUE_RUNTIME)
     target_compile_definitions(LibertyRecomp PRIVATE REX_USE_FULL_SDK)
     # Suppress rexkernels Vd*/Xam* PPC_HOOKs - Liberty owns those directly
@@ -512,7 +523,7 @@ find_program(LIBERTY_FXC_EXECUTABLE fxc
 if (LIBERTY_FXC_EXECUTABLE)
     message(STATUS "fxc: ${LIBERTY_FXC_EXECUTABLE} (nivel ${LIBERTY_RECOMP_D3D11_FEATURE_LEVEL})")
 else()
-    message(STATUS "fxc.exe no encontrado: se usarán los .dxbc.h ya generados, si existen.")
+    message(STATUS "fxc.exe no encontrado: se usarÃ¡n los .dxbc.h ya generados, si existen.")
 endif()
 
 function(compile_shader FILE_PATH PROFILE_PREFIX)
@@ -622,8 +633,8 @@ BIN2C(TARGET_OBJ LibertyRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/inst
 BIN2C(TARGET_OBJ LibertyRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/images/installer/install_008.dds" DEST_FILE "${RESOURCES_OUTPUT_PATH}/images/installer/install_008.dds" ARRAY_NAME "g_install_008" COMPRESSION_TYPE "zstd")
 
 ## Game Icon ##
-# El icono de escritorio está versionado y no depende del archivo externo de
-# recursos. Los .c/.h generados quedan en el árbol de compilación.
+# El icono de escritorio estÃ¡ versionado y no depende del archivo externo de
+# recursos. Los .c/.h generados quedan en el Ã¡rbol de compilaciÃ³n.
 set(LIBERTY_DESKTOP_ICON_GENERATED "${CMAKE_CURRENT_BINARY_DIR}/generated")
 file(MAKE_DIRECTORY "${LIBERTY_DESKTOP_ICON_GENERATED}/res/icons")
 BIN2C(TARGET_OBJ LibertyRecomp
@@ -653,3 +664,34 @@ BIN2C(TARGET_OBJ LibertyRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/sounds/curs
 BIN2C(TARGET_OBJ LibertyRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/sounds/deside.ogg" DEST_FILE "${RESOURCES_OUTPUT_PATH}/sounds/deside.ogg" ARRAY_NAME "g_deside")
 BIN2C(TARGET_OBJ LibertyRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/sounds/move.ogg" DEST_FILE "${RESOURCES_OUTPUT_PATH}/sounds/move.ogg" ARRAY_NAME "g_move")
 BIN2C(TARGET_OBJ LibertyRecomp SOURCE_FILE "${RESOURCES_SOURCE_PATH}/sounds/main_deside.ogg" DEST_FILE "${RESOURCES_OUTPUT_PATH}/sounds/main_deside.ogg" ARRAY_NAME "g_main_deside")
+
+target_include_directories(LibertyRecomp PUBLIC
+    "${CMAKE_SOURCE_DIR}/thirdparty/simde"
+    "${CMAKE_SOURCE_DIR}/thirdparty/fmt/include"
+    "${CMAKE_SOURCE_DIR}/thirdparty/spdlog/include"
+    "${CMAKE_SOURCE_DIR}/thirdparty/tomlplusplus/include"
+    "${CMAKE_SOURCE_DIR}/thirdparty/xxHash"
+    "${CMAKE_SOURCE_DIR}/glue/rexglue-sdk-main/include"
+)
+target_compile_options(LibertyRecomp PRIVATE /utf-8 /EHsc /Zc:preprocessor /FI"${CMAKE_SOURCE_DIR}/LibertyRecompLib/msvc_arm32_compat.h")
+
+target_compile_definitions(LibertyRecomp PUBLIC SIMDE_NO_ALIGN_AS=1)
+
+
+target_include_directories(LibertyRecomp PUBLIC
+    "${CMAKE_CURRENT_SOURCE_DIR}/gpu/plume"
+    "${CMAKE_SOURCE_DIR}/thirdparty/zlib"
+    "${CMAKE_SOURCE_DIR}/thirdparty/winrt_stubs"
+    "${CMAKE_SOURCE_DIR}/glue/rexglue-sdk-main/gta4-recomp/generated"
+)
+
+
+# LIBERTY_ARM32_FINAL_INC
+target_include_directories(LibertyRecomp PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/gpu/plume" "${CMAKE_CURRENT_SOURCE_DIR}/hid" "${CMAKE_SOURCE_DIR}/thirdparty/imgui" "${CMAKE_SOURCE_DIR}/thirdparty/imgui/backends" "${CMAKE_SOURCE_DIR}/thirdparty/zlib" "${CMAKE_SOURCE_DIR}/thirdparty/winrt_stubs" "${CMAKE_SOURCE_DIR}/glue/rexglue-sdk-main/gta4-recomp/generated")
+
+
+
+
+# LIBERTY_PLUME_INC_OK
+target_include_directories(LibertyRecomp PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/gpu/plume" "${CMAKE_CURRENT_SOURCE_DIR}/hid" "${CMAKE_SOURCE_DIR}/thirdparty/imgui" "${CMAKE_SOURCE_DIR}/thirdparty/imgui/backends" "${CMAKE_SOURCE_DIR}/thirdparty/zlib" "${CMAKE_SOURCE_DIR}/thirdparty/winrt_stubs" "${CMAKE_SOURCE_DIR}/glue/rexglue-sdk-main/gta4-recomp/generated")
+

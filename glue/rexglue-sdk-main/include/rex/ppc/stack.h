@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file        ppc/stack.h
  * @brief       Guest PPC stack push/pop operations and scope guard.
  *
@@ -34,7 +34,7 @@ inline uint32_t stack_limit_from_pcr(PPCContext& ctx, uint8_t* base) {
     return 0;
   uint32_t raw;
   std::memcpy(&raw, base + ctx.r13.u32 + 0x74, sizeof(raw));
-  return __builtin_bswap32(raw);
+  return _byteswap_ulong(raw);
 }
 
 inline void stack_bounds_check(PPCContext& ctx, uint8_t* base, uint32_t new_r1) {
@@ -71,17 +71,17 @@ inline uint32_t stack_push(PPCContext& ctx, uint8_t* base, T value) {
   } else if constexpr (sizeof(T) == 2) {
     uint16_t bits;
     std::memcpy(&bits, &value, 2);
-    bits = __builtin_bswap16(bits);
+    bits = _byteswap_ushort(bits);
     std::memcpy(&swapped, &bits, 2);
   } else if constexpr (sizeof(T) == 4) {
     uint32_t bits;
     std::memcpy(&bits, &value, 4);
-    bits = __builtin_bswap32(bits);
+    bits = _byteswap_ulong(bits);
     std::memcpy(&swapped, &bits, 4);
   } else if constexpr (sizeof(T) == 8) {
     uint64_t bits;
     std::memcpy(&bits, &value, 8);
-    bits = __builtin_bswap64(bits);
+    bits = _byteswap_uint64(bits);
     std::memcpy(&swapped, &bits, 8);
   }
   std::memcpy(base + new_r1, &swapped, sizeof(T));
@@ -164,3 +164,6 @@ inline void stack_pop(uint32_t size) {
 }
 
 }  // namespace rex::ppc
+
+
+

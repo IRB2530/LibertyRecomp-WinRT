@@ -1,3 +1,6 @@
+﻿#define _WINSOCKAPI_
+#include <winsock2.h>
+#include <ws2tcpip.h>
 #include "community_multiplayer.h"
 
 #include <array>
@@ -1517,3 +1520,4 @@ CreateCommunityMultiplayerBackend(const LiveConfig &config,
 }
 
 } // namespace LibertyRecomp::Network
+

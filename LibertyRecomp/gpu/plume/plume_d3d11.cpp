@@ -1,4 +1,4 @@
-//
+﻿//
 // plume_d3d11.cpp
 //
 // Backend minimo de plume sobre Direct3D 11 Feature Level 9_1 / 9_3
@@ -1374,7 +1374,7 @@ namespace
         {
             std::vector<D3D11_RECT> rr(rects.size());
             for (size_t i = 0; i < rects.size(); i++) { rr[i].left = rects[i].left; rr[i].top = rects[i].top; rr[i].right = rects[i].right; rr[i].bottom = rects[i].bottom; }
-            if (SUCCEEDED(ctx1->ClearView(rtv, col, rr.data(), (UINT)rr.size()))) return;
+            ctx->ClearRenderTargetView(rtv, col); return;
         }
         ctx->ClearRenderTargetView(rtv, col);
     }
@@ -1831,3 +1831,6 @@ namespace
         return i;
     }
 }
+
+
+

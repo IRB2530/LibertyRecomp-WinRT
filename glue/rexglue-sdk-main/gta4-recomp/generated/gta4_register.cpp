@@ -1,4 +1,4 @@
-//=============================================================================
+﻿//=============================================================================
 // ReXGlue Generated - gta4 Function Registration
 //=============================================================================
 
@@ -34809,7 +34809,7 @@ void gta4_RegisterFunctions(rex::runtime::IModuleRegistrar* registrar) {
   registrar->SetFunction(0x82A11D08, sub_82A11D08);
   registrar->SetFunction(0x82A11EB8, sub_82A11EB8);
   registrar->SetFunction(0x82A11F50, sub_82A11F50);
-  registrar->SetFunction(0x82A11F68, CloseHandle);
+  registrar->SetFunction(0x82A11F68, REX_GUEST_CloseHandle);
   registrar->SetFunction(0x82A11FB0, sub_82A11FB0);
   registrar->SetFunction(0x82A11FB8, sub_82A11FB8);
   registrar->SetFunction(0x82A12038, sub_82A12038);
@@ -34837,9 +34837,9 @@ void gta4_RegisterFunctions(rex::runtime::IModuleRegistrar* registrar) {
   registrar->SetFunction(0x82A12718, sub_82A12718);
   registrar->SetFunction(0x82A12720, sub_82A12720);
   registrar->SetFunction(0x82A127A0, sub_82A127A0);
-  registrar->SetFunction(0x82A127E0, SetFilePointer);
+  registrar->SetFunction(0x82A127E0, REX_GUEST_SetFilePointer);
   registrar->SetFunction(0x82A12950, sub_82A12950);
-  registrar->SetFunction(0x82A12958, ReadFile);
+  registrar->SetFunction(0x82A12958, REX_GUEST_ReadFile);
   registrar->SetFunction(0x82A12AE0, sub_82A12AE0);
   registrar->SetFunction(0x82A12B60, sub_82A12B60);
   registrar->SetFunction(0x82A12B68, sub_82A12B68);
@@ -34864,7 +34864,7 @@ void gta4_RegisterFunctions(rex::runtime::IModuleRegistrar* registrar) {
   registrar->SetFunction(0x82A13120, sub_82A13120);
   registrar->SetFunction(0x82A13160, sub_82A13160);
   registrar->SetFunction(0x82A131A0, sub_82A131A0);
-  registrar->SetFunction(0x82A131B0, CreateFileA);
+  registrar->SetFunction(0x82A131B0, REX_GUEST_CreateFileA);
   registrar->SetFunction(0x82A133A8, sub_82A133A8);
   registrar->SetFunction(0x82A133F8, sub_82A133F8);
   registrar->SetFunction(0x82A13408, sub_82A13408);
@@ -34872,8 +34872,8 @@ void gta4_RegisterFunctions(rex::runtime::IModuleRegistrar* registrar) {
   registrar->SetFunction(0x82A13440, sub_82A13440);
   registrar->SetFunction(0x82A13478, sub_82A13478);
   registrar->SetFunction(0x82A13520, sub_82A13520);
-  registrar->SetFunction(0x82A135B0, GetFileSize);
-  registrar->SetFunction(0x82A13618, WriteFile);
+  registrar->SetFunction(0x82A135B0, REX_GUEST_GetFileSize);
+  registrar->SetFunction(0x82A13618, REX_GUEST_WriteFile);
   registrar->SetFunction(0x82A13740, sub_82A13740);
   registrar->SetFunction(0x82A137C0, sub_82A137C0);
   registrar->SetFunction(0x82A13810, sub_82A13810);
@@ -34892,16 +34892,16 @@ void gta4_RegisterFunctions(rex::runtime::IModuleRegistrar* registrar) {
   registrar->SetFunction(0x82A14448, sub_82A14448);
   registrar->SetFunction(0x82A14888, sub_82A14888);
   registrar->SetFunction(0x82A148D8, sub_82A148D8);
-  registrar->SetFunction(0x82A14918, GetFileSizeEx);
-  registrar->SetFunction(0x82A14988, FindFirstFileA);
-  registrar->SetFunction(0x82A14A18, SetFileTime);
-  registrar->SetFunction(0x82A14AC8, GetFileAttributesA);
-  registrar->SetFunction(0x82A14B30, SetFileAttributesA);
+  registrar->SetFunction(0x82A14918, REX_GUEST_GetFileSizeEx);
+  registrar->SetFunction(0x82A14988, REX_GUEST_FindFirstFileA);
+  registrar->SetFunction(0x82A14A18, REX_GUEST_SetFileTime);
+  registrar->SetFunction(0x82A14AC8, REX_GUEST_GetFileAttributesA);
+  registrar->SetFunction(0x82A14B30, REX_GUEST_SetFileAttributesA);
   registrar->SetFunction(0x82A14C10, sub_82A14C10);
-  registrar->SetFunction(0x82A14C68, SetEndOfFile);
-  registrar->SetFunction(0x82A14D10, DeleteFileA);
-  registrar->SetFunction(0x82A14DC8, MoveFileA);
-  registrar->SetFunction(0x82A14E98, CreateDirectoryA);
+  registrar->SetFunction(0x82A14C68, REX_GUEST_SetEndOfFile);
+  registrar->SetFunction(0x82A14D10, REX_GUEST_DeleteFileA);
+  registrar->SetFunction(0x82A14DC8, REX_GUEST_MoveFileA);
+  registrar->SetFunction(0x82A14E98, REX_GUEST_CreateDirectoryA);
   registrar->SetFunction(0x82A14F28, sub_82A14F28);
   registrar->SetFunction(0x82A14F80, sub_82A14F80);
   registrar->SetFunction(0x82A15010, sub_82A15010);
@@ -34948,7 +34948,7 @@ void gta4_RegisterFunctions(rex::runtime::IModuleRegistrar* registrar) {
   registrar->SetFunction(0x82A18680, sub_82A18680);
   registrar->SetFunction(0x82A186F0, sub_82A186F0);
   registrar->SetFunction(0x82A18760, sub_82A18760);
-  registrar->SetFunction(0x82A188E0, FlushFileBuffers);
+  registrar->SetFunction(0x82A188E0, REX_GUEST_FlushFileBuffers);
   registrar->SetFunction(0x82A18920, sub_82A18920);
   registrar->SetFunction(0x82A18968, sub_82A18968);
   registrar->SetFunction(0x82A189B0, sub_82A189B0);
@@ -38615,5 +38615,21 @@ void gta4_RegisterFunctions(rex::runtime::IModuleRegistrar* registrar) {
   registrar->SetFunction(0x82A859A8, sub_82A859A8);
   registrar->SetFunction(0x82A85EC8, sub_82A85EC8);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 

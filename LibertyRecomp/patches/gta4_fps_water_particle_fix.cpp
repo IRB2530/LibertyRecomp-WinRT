@@ -1,3 +1,5 @@
+﻿#include <rex/system/kernel_state.h>
+#include <rex/system/xmemory.h>
 #include "gta4_fps_water_particle_fix.h"
 
 #include <bit>
@@ -197,3 +199,6 @@ PPC_FUNC_HOOK(sub_82347B08)
 
     __imp__sub_82347B08(ctx, base);
 }
+
+
+

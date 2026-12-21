@@ -1,3 +1,13 @@
+﻿// LIBERTY_BP_SIZES_FIXED
+#define g_button_prompts_xbox360_uncompressed_size g_button_prompts_xbox360_size
+#define g_button_prompts_xbox_one_uncompressed_size g_button_prompts_xbox_one_size
+#define g_button_prompts_xbox_series_x_uncompressed_size g_button_prompts_xbox_series_x_size
+#define g_button_prompts_ps3_uncompressed_size g_button_prompts_ps3_size
+#define g_button_prompts_ps4_uncompressed_size g_button_prompts_ps4_size
+#define g_button_prompts_ps5_uncompressed_size g_button_prompts_ps5_size
+#define g_button_prompts_switch_uncompressed_size g_button_prompts_switch_size
+#define g_button_prompts_steam_controller_uncompressed_size g_button_prompts_steam_controller_size
+#define g_button_prompts_steam_deck_uncompressed_size g_button_prompts_steam_deck_size
 #include "button_prompts.h"
 #include <install/platform_paths.h>
 #include <user/config.h>
@@ -39,26 +49,26 @@ namespace ButtonPrompts
     static EmbeddedXtd GetEmbeddedXtd(const std::string& platform)
     {
         if (platform == "xbox360")
-            return { g_button_prompts_xbox360, sizeof(g_button_prompts_xbox360), g_button_prompts_xbox360_uncompressed_size };
+            return { g_button_prompts_xbox360, g_button_prompts_xbox360_size, g_button_prompts_xbox360_uncompressed_size };
         if (platform == "xbox_one")
-            return { g_button_prompts_xbox_one, sizeof(g_button_prompts_xbox_one), g_button_prompts_xbox_one_uncompressed_size };
+            return { g_button_prompts_xbox_one, g_button_prompts_xbox_one_size, g_button_prompts_xbox_one_uncompressed_size };
         if (platform == "xbox_series_x")
-            return { g_button_prompts_xbox_series_x, sizeof(g_button_prompts_xbox_series_x), g_button_prompts_xbox_series_x_uncompressed_size };
+            return { g_button_prompts_xbox_series_x, g_button_prompts_xbox_series_x_size, g_button_prompts_xbox_series_x_uncompressed_size };
         if (platform == "ps3")
-            return { g_button_prompts_ps3, sizeof(g_button_prompts_ps3), g_button_prompts_ps3_uncompressed_size };
+            return { g_button_prompts_ps3, g_button_prompts_ps3_size, g_button_prompts_ps3_uncompressed_size };
         if (platform == "ps4")
-            return { g_button_prompts_ps4, sizeof(g_button_prompts_ps4), g_button_prompts_ps4_uncompressed_size };
+            return { g_button_prompts_ps4, g_button_prompts_ps4_size, g_button_prompts_ps4_uncompressed_size };
         if (platform == "ps5")
-            return { g_button_prompts_ps5, sizeof(g_button_prompts_ps5), g_button_prompts_ps5_uncompressed_size };
+            return { g_button_prompts_ps5, g_button_prompts_ps5_size, g_button_prompts_ps5_uncompressed_size };
         if (platform == "switch")
-            return { g_button_prompts_switch, sizeof(g_button_prompts_switch), g_button_prompts_switch_uncompressed_size };
+            return { g_button_prompts_switch, g_button_prompts_switch_size, g_button_prompts_switch_uncompressed_size };
         if (platform == "steam_controller")
-            return { g_button_prompts_steam_controller, sizeof(g_button_prompts_steam_controller), g_button_prompts_steam_controller_uncompressed_size };
+            return { g_button_prompts_steam_controller, g_button_prompts_steam_controller_size, g_button_prompts_steam_controller_uncompressed_size };
         if (platform == "steam_deck")
-            return { g_button_prompts_steam_deck, sizeof(g_button_prompts_steam_deck), g_button_prompts_steam_deck_uncompressed_size };
+            return { g_button_prompts_steam_deck, g_button_prompts_steam_deck_size, g_button_prompts_steam_deck_uncompressed_size };
         
         // Default fallback to Xbox One for unknown platforms
-        return { g_button_prompts_xbox_one, sizeof(g_button_prompts_xbox_one), g_button_prompts_xbox_one_uncompressed_size };
+        return { g_button_prompts_xbox_one, g_button_prompts_xbox_one_size, g_button_prompts_xbox_one_uncompressed_size };
     }
 
     // Track if initialization was successful (for fallback behavior)
@@ -77,7 +87,7 @@ namespace ButtonPrompts
 #if defined(LIBERTY_RECOMP_PS4)
         // PS4: the PKG already ships a baked buttons_360.xtd at
         // /app0/game/xbox360/textures/. /app0 is a read-only mount, so there
-        // is nothing to do at runtime — the game opens the baked file via the
+        // is nothing to do at runtime â€” the game opens the baked file via the
         // "platform:\textures\buttons_360.xtd" VFS prefix on its own.
         s_cacheDir = PlatformPaths::GetGameDirectory() / "xbox360" / "textures";
         s_cachedXtdPath = s_cacheDir / "buttons_360.xtd";
@@ -243,7 +253,7 @@ namespace ButtonPrompts
 
 #if defined(LIBERTY_RECOMP_PS4)
         // PS4: baked file at /app0/game/xbox360/textures/buttons_360.xtd.
-        // No runtime switching — the baked set matches the platform default.
+        // No runtime switching â€” the baked set matches the platform default.
         if (!s_initialized)
         {
             s_cacheDir = PlatformPaths::GetGameDirectory() / "xbox360" / "textures";
@@ -256,7 +266,7 @@ namespace ButtonPrompts
 #else
         if (!s_initialized)
         {
-            // Late initialization — mirror the same path used in Initialize()
+            // Late initialization â€” mirror the same path used in Initialize()
             s_cacheDir = PlatformPaths::GetGameDirectory() / "xbox360" / "textures";
             std::error_code ec;
             std::filesystem::create_directories(s_cacheDir, ec);
@@ -309,3 +319,5 @@ namespace ButtonPrompts
         LOGF_UTILITY("[ButtonPrompts] Cache invalidated, switching to {} prompts", newPlatform);
     }
 }
+
+

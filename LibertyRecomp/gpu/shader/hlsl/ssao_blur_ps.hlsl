@@ -38,10 +38,10 @@ static const int BLUR_RADIUS = 4;
 static const float gaussianWeights[5] = 
 {
     0.227027027,  // center
-    0.194594595,  // ±1
-    0.121621622,  // ±2
-    0.054054054,  // ±3
-    0.016216216   // ±4
+    0.194594595,  // Â±1
+    0.121621622,  // Â±2
+    0.054054054,  // Â±3
+    0.016216216   // Â±4
 };
 
 float4 shaderMain(PSInput input) : SV_Target

@@ -188,8 +188,12 @@ target_include_directories(LibertyRecompLib PUBLIC
     "${CMAKE_SOURCE_DIR}/thirdparty/xxHash"
     "${CMAKE_SOURCE_DIR}/thirdparty/tomlplusplus/include"
 )
-target_compile_options(LibertyRecompLib PUBLIC /utf-8 /EHsc)
+target_compile_options(LibertyRecompLib PUBLIC /utf-8 /EHsc /Zc:preprocessor)
 
 target_compile_definitions(LibertyRecompLib PUBLIC SIMDE_NO_ALIGN_AS=1 )
+
+
+
+target_compile_options(LibertyRecompLib PRIVATE /FI"${CMAKE_CURRENT_SOURCE_DIR}/msvc_arm32_compat.h")
 
 

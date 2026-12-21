@@ -1,3 +1,5 @@
+﻿#include <rex/system/kernel_state.h>
+#include <rex/system/xmemory.h>
 #include "gta4_fps_helicopter_fix.h"
 
 #include <atomic>
@@ -93,3 +95,6 @@ PPC_FUNC_HOOK(sub_822AAD38)
     gta4::fps::helicopter::CorrectBlinkPhase(ctx);
     __imp__sub_822AAD38(ctx, base);
 }
+
+
+

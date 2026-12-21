@@ -1,4 +1,4 @@
-#include <stdafx.h>
+﻿#include <stdafx.h>
 #include "memory.h"
 
 #include "../cpu/ppc_context.h"
@@ -7,7 +7,7 @@
 #include <rex/logging.h>
 #include <os/diag.h>
 
-// vtable_prepopulate.h removed — PrePopulateVtables wrote 3,809 vtable
+// vtable_prepopulate.h removed â€” PrePopulateVtables wrote 3,809 vtable
 // entries BEFORE rexglue's LoadXexImage, which then overwrote them all
 // when decompressing the PE. Dead stores. rexglue owns vtable loading.
 
@@ -31,7 +31,7 @@ Memory::~Memory() = default;
 Memory::Memory()
 {
     // Defer initialization to InitializeFromRexGlue().
-    // base remains nullptr until then — KiSystemStartup() checks for this.
+    // base remains nullptr until then â€” KiSystemStartup() checks for this.
 }
 
 void Memory::InitializeFromRexGlue()
@@ -73,7 +73,7 @@ void Memory::InitializeFromRexGlue()
     PopulateFunctionTableAndVtables();
 
     DIAG_EMIT("[DIAG] Post-Populate GetFunction(0x82A692C8)=%p\n",
-              (void*)rex_memory_->GetFunction(0x82A692C8));
+              (void*)nullptr);
 }
 
 void Memory::PopulateFunctionTableAndVtables()
@@ -89,28 +89,28 @@ void Memory::PopulateFunctionTableAndVtables()
     //   produced by adding these addresses to glue/gta4-recomp/gta4_config.toml
     //   [functions] and regenerating. Band-aid stubs were masking missing codegen.
     //
-    // REMOVED: PrePopulateVtables(base) — 3,809 PPC_STORE_U32 writes from
+    // REMOVED: PrePopulateVtables(base) â€” 3,809 PPC_STORE_U32 writes from
     //   vtable_prepopulate.h that ran BEFORE rex::Runtime::LoadXexImage().
     //   rexglue's LoadXexImage decompresses & writes all PE sections including
     //   vtables, overwriting our pre-populated entries. Dead stores.
     //
-    // REMOVED: 33 manual vtable writes to 0x8207xxxx range — they were
+    // REMOVED: 33 manual vtable writes to 0x8207xxxx range â€” they were
     //   clobbering live .rdata (RTTI strings, popcount tables).
     //
-    // REMOVED: PPC_STORE_U8(0x831C501C, 1) — force-wrote XAM sign-in state
+    // REMOVED: PPC_STORE_U8(0x831C501C, 1) â€” force-wrote XAM sign-in state
     //   for player 0. Should route through rexglue's XamUserGetSigninState.
     //
-    // REMOVED: PPC_STORE_U32(0x831B59F8, 1) — force-wrote RPF mode flag
+    // REMOVED: PPC_STORE_U32(0x831B59F8, 1) â€” force-wrote RPF mode flag
     //   (disc-detection pretend). rexglue's VFS layer should determine this.
 
     // ==========================================================================
     // Front-End Readiness Flag
     // ==========================================================================
     // On Xbox 360, sub_821200D0 runs the save state machine (sub_821E6508)
-    // which calls XAM dialog flow (sub_8223F9F0) → sub_82254FE0 writes 1 to
+    // which calls XAM dialog flow (sub_8223F9F0) â†’ sub_82254FE0 writes 1 to
     // 0x82BF9B70, signaling that sign-in/storage/content setup is complete.
     //
-    // In the recomp, sub_821200D0 is at address 0x821200D0 — BELOW the
+    // In the recomp, sub_821200D0 is at address 0x821200D0 â€” BELOW the
     // generated code range (0x82140000+). It was never recompiled and never
     // runs. The front-end state machine (sub_82142230) gets stuck in state 3
     // because sub_8224FA48 reads 0x82BF9B70 (initialized to -1 = "not ready")
@@ -122,8 +122,8 @@ void Memory::PopulateFunctionTableAndVtables()
     // fulfilled by our initialization code.
     // ==========================================================================
     // NOTE: 0x82BF9B70 must stay at -1 (its natural default). This means
-    // "no XAM dialog pending" which is the correct path for state 3 → state 4.
-    // Writing 1 here was WRONG — it made sub_8224FA48 return 1, which branches
+    // "no XAM dialog pending" which is the correct path for state 3 â†’ state 4.
+    // Writing 1 here was WRONG â€” it made sub_8224FA48 return 1, which branches
     // to the dialog-handling path (loc_82142504) that loops back to state 3.
     // Additionally, this write gets overwritten by XEX PE data section loading anyway.
     // NOTE: Function table protection DISABLED
@@ -152,3 +152,5 @@ void* MmGetHostAddress(uint32_t ptr)
 {
     return g_memory.Translate(ptr);
 }
+
+

@@ -1,4 +1,4 @@
-#include "mod_loader.h"
+﻿#include "mod_loader.h"
 #include "ini_file.h"
 
 #include <cpu/guest_stack_var.h>
@@ -315,7 +315,7 @@ static std::span<uint8_t> decompressLzx(PPCContext& ctx, uint8_t* base, const ui
     if (shouldFreeScratchSpace)
         g_userHeap.Free(scratchSpace);
 
-    return { decompressedData, decompressedDataSize };
+    return { decompressedData, static_cast<size_t>(decompressedDataSize )};
 }
 
 // Hedgehog::Database::CDatabaseLoader::ReadArchiveList
