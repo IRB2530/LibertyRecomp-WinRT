@@ -19,12 +19,12 @@ extern "C" int  user_malloc_init(void);
 extern "C" int  user_malloc_finalize(void);
 extern     int  main(int argc, char* argv[]);
 
-// Global NP state — used by os/ps4/trophy_ps4.cpp
+// Global NP state â€” used by os/ps4/trophy_ps4.cpp
 int32_t g_ps4_user_id   = 0;
 int32_t g_np_context    = 0;
 int32_t g_np_handle     = 0;
 
-// ── Sysmodule loading ─────────────────────────────────────────────────────────
+// â”€â”€ Sysmodule loading â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Internal modules needed for audio, pad, video, networking.
 // ORBIS_SYSMODULE_INTERNAL_* variants accept uint32_t; cast is intentional.
 static void LoadRequiredModules()
@@ -61,8 +61,8 @@ static void LoadRequiredModules()
     // No additional sceSysmoduleLoadModule calls needed.
 }
 
-// ── NP availability check (TRC requirement) ──────────────────────────────────
-// Must be called before any NP service usage.  Non-fatal — game works offline.
+// â”€â”€ NP availability check (TRC requirement) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Must be called before any NP service usage.  Non-fatal â€” game works offline.
 static void CheckNpAvailability()
 {
     int32_t npRet = sceNpCheckNpAvailabilityA(0, g_ps4_user_id);
@@ -70,10 +70,10 @@ static void CheckNpAvailability()
         sceKernelDebugOutText(0, "LibertyRecomp: sceNpCheckNpAvailabilityA returned error (offline?)\n");
 }
 
-// ── NP Trophy context setup ───────────────────────────────────────────────────
+// â”€â”€ NP Trophy context setup â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 static void InitNpTrophy()
 {
-    // Get initial user — required for NP context creation on PS4
+    // Get initial user â€” required for NP context creation on PS4
     if (sceUserServiceGetInitialUser(&g_ps4_user_id) != 0)
         return;
 
@@ -97,7 +97,7 @@ static void InitNpTrophy()
     }
 }
 
-// ── Debugger hook ─────────────────────────────────────────────────────────────
+// â”€â”€ Debugger hook â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 #if defined(LIBERTY_RECOMP_PS4_NETDEBUG)
 #ifndef LIBERTY_PS4_DEBUG_IP
 #define LIBERTY_PS4_DEBUG_IP "192.168.1.100"
@@ -110,10 +110,10 @@ static void InitNetDebug()
 }
 #endif
 
-// ── PS4 application entry point ───────────────────────────────────────────────
+// â”€â”€ PS4 application entry point â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 int ps4_main(size_t argc, const void* argv)
 {
-    // 1. Heap FIRST — must precede any C++ static constructors or SDL init
+    // 1. Heap FIRST â€” must precede any C++ static constructors or SDL init
     if (user_malloc_init() != 0)
     {
         for (;;) sceKernelSleep(1); // hang for debugger
@@ -123,7 +123,7 @@ int ps4_main(size_t argc, const void* argv)
     InitNetDebug();
 #endif
 
-    // 2. UserService — required before most SCE services
+    // 2. UserService â€” required before most SCE services
     OrbisUserServiceInitializeParams userSvcParams = {};
     userSvcParams.priority = 256; // default priority (SCE_KERNEL_PRIO_FIFO_DEFAULT)
     {
@@ -156,7 +156,7 @@ int ps4_main(size_t argc, const void* argv)
     // returned mount point (e.g. "/savedata0") via g_ps4SaveMountPoint so
     // GetSavePath() resolves writes through the encrypted save container
     // instead of trying to write into the read-only /app0 PKG mount.
-    // Non-fatal — if the mount fails, save I/O will no-op on PS4.
+    // Non-fatal â€” if the mount fails, save I/O will no-op on PS4.
     if (g_ps4_user_id != 0)
     {
         g_ps4SaveMountPoint = os::savedata::MountSaveData(g_ps4_user_id, "GTAIV00");
@@ -182,3 +182,4 @@ int ps4_main(size_t argc, const void* argv)
     return ret;
 }
 #endif // LIBERTY_RECOMP_PS4
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

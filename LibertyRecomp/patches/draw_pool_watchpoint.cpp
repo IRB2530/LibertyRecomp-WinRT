@@ -13,10 +13,10 @@
 //
 // Hooks:
 //   sub_828BF270   READ site (reads WATCH_ADDR, tail-calls sub_82A3DF50)
-//   sub_828C01E0   WRITER 1 — copies SRC1_ADDR -> WATCH_ADDR
-//   sub_828C0338   WRITER 2 — copies SRC2_ADDR -> WATCH_ADDR
-//   sub_828C47E8   PARENT   — only function that calls the two writers
-//   sub_828D4C88   GRANDPARENT — only caller of sub_828C47E8
+//   sub_828C01E0   WRITER 1 â€” copies SRC1_ADDR -> WATCH_ADDR
+//   sub_828C0338   WRITER 2 â€” copies SRC2_ADDR -> WATCH_ADDR
+//   sub_828C47E8   PARENT   â€” only function that calls the two writers
+//   sub_828D4C88   GRANDPARENT â€” only caller of sub_828C47E8
 //
 // Background poller: samples WATCH_ADDR every 5ms; logs only on transition.
 // =============================================================================
@@ -63,7 +63,7 @@ const char* PoisonTag(uint32_t v) {
 void PollerLoop() {
     using namespace std::chrono_literals;
     uint32_t last = ReadGuestU32(WATCH_ADDR);
-    LOGF_WARNING("[WATCH] Poller START — initial *0x{:08X} = 0x{:08X}{}",
+    LOGF_WARNING("[WATCH] Poller START â€” initial *0x{:08X} = 0x{:08X}{}",
                  WATCH_ADDR, last, PoisonTag(last));
     while (!g_poller_stop.load(std::memory_order_relaxed)) {
         std::this_thread::sleep_for(5ms);
@@ -93,7 +93,7 @@ void EnsurePollerStarted() {
 // READ SITE: sub_828BF270
 //   lis r11, -31972          ; r11 = 0x831C0000
 //   lwz r3, 8868(r11)        ; r3 = *0x831C22A4   <-- READ
-//   b   sub_82A3DF50         ; tail call → deref of r3
+//   b   sub_82A3DF50         ; tail call â†’ deref of r3
 // ============================================================================
 PPC_FUNC_IMPL(__imp__sub_828BF270);
 PPC_FUNC_HOOK(sub_828BF270) {
@@ -164,7 +164,7 @@ PPC_FUNC_HOOK(sub_828C0338) {
 }
 
 // ============================================================================
-// PARENT: sub_828C47E8 — only function that invokes both writers
+// PARENT: sub_828C47E8 â€” only function that invokes both writers
 // ============================================================================
 PPC_FUNC_IMPL(__imp__sub_828C47E8);
 PPC_FUNC_HOOK(sub_828C47E8) {
@@ -187,9 +187,9 @@ PPC_FUNC_HOOK(sub_828C47E8) {
 }
 
 // ============================================================================
-// DrawPrimitiveUP PAIRED CALLERS — the 4 functions that legitimately pair
+// DrawPrimitiveUP PAIRED CALLERS â€” the 4 functions that legitimately pair
 // sub_82A3DAB0 (setup) with sub_82A3DF50 (commit). Logging their entry/exit
-// lets us correlate setup→commit windows against the bogus 2D-primitive batcher
+// lets us correlate setupâ†’commit windows against the bogus 2D-primitive batcher
 // path which calls sub_82A3DF50 via sub_828BF270 with no prior sub_82A3DAB0.
 // Callers: sub_8231FD20, sub_8233ED88, sub_828C0688, sub_828C0848
 // ============================================================================
@@ -259,7 +259,7 @@ const char* ColorTag(uint32_t v) {
     return "";
 }
 
-// Heuristic: guest stack lives high (around 0x70?????? or so) — heap is below.
+// Heuristic: guest stack lives high (around 0x70?????? or so) â€” heap is below.
 // We can't know the exact stack range, but we can flag obvious heap addrs.
 const char* PtrRangeTag(uint32_t p) {
     if (p == 0)                         return " (null)";
@@ -323,7 +323,7 @@ PPC_FUNC_HOOK(sub_8227F608) {
 }
 
 // ============================================================================
-// GRANDPARENT: sub_828D4C88 — only caller of sub_828C47E8
+// GRANDPARENT: sub_828D4C88 â€” only caller of sub_828C47E8
 // Pinpoints the outer init/setup invocation timeline.
 // ============================================================================
 PPC_FUNC_IMPL(__imp__sub_828D4C88);
@@ -345,3 +345,4 @@ PPC_FUNC_HOOK(sub_828D4C88) {
                  (before != after) ? "CHANGED" : "same",
                  after, PoisonTag(after));
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

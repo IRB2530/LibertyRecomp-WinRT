@@ -269,7 +269,7 @@ std::enable_if_t<(I < sizeof...(TArgs)), void> _liberty_translate_args_to_guest(
     _liberty_translate_args_to_guest<I + 1>(ctx, base, tpl);
 }
 
-// Liberty's host-to-guest bridge — renamed from HostToGuestFunction to avoid
+// Liberty's host-to-guest bridge â€” renamed from HostToGuestFunction to avoid
 // conflicting with rex::ppc::HostToGuestFunction now that rex/ppc.h is
 // pulled in transitively via gta4-recomp headers. Liberty's version uses
 // different argument translation semantics tied to `_liberty_translate_args_to_host`.
@@ -362,3 +362,4 @@ T LibertyGuestToHostFunction(const TFunction& func, TArgs&&... argv)
 
 #define GUEST_FUNCTION_STUB(subroutine) \
     extern "C" PPC_FUNC(subroutine) { }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

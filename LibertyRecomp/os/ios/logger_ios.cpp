@@ -1,4 +1,4 @@
-// iOS logger — custom spdlog sink routing through os_log (unified logging).
+// iOS logger â€” custom spdlog sink routing through os_log (unified logging).
 #include <rex/platform.h>
 
 #if REX_PLATFORM_IOS
@@ -72,3 +72,4 @@ void os::logger::PlatformInitSinks()
 }
 
 #endif // REX_PLATFORM_IOS
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

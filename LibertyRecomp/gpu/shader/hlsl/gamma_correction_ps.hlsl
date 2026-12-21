@@ -13,3 +13,4 @@ float4 shaderMain(in float4 position : SV_Position, in float2 texCoord : TEXCOOR
     color.rgb = pow(max(color.rgb, 0.0001), g_Gamma);
     return color;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

@@ -292,3 +292,4 @@ void CommonMenu::SetDescription(std::string desc, bool isAnimated)
 
     m_descTime = ImGui::GetTime();
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

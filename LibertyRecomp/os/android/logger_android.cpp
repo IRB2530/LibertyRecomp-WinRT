@@ -1,4 +1,4 @@
-// Android logger — uses spdlog's built-in android_sink (logcat via __android_log_write).
+// Android logger â€” uses spdlog's built-in android_sink (logcat via __android_log_write).
 #include <rex/platform.h>
 #if REX_PLATFORM_ANDROID
 #include <os/logger.h>
@@ -31,3 +31,4 @@ void os::logger::PlatformInitSinks()
 }
 
 #endif // REX_PLATFORM_ANDROID
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

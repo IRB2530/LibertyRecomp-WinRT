@@ -13,3 +13,4 @@ float shaderMain(in float4 position : SV_Position) : SV_Depth
 
     return result;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

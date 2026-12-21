@@ -42,3 +42,4 @@ namespace GTA4Style
         return IM_COL32(r, g, b, a);
     }
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

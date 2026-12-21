@@ -17,7 +17,7 @@
 #include <string.h>
 #include <stdint.h>
 
-/* Mspace state — we track the base/capacity for stats, but allocations
+/* Mspace state â€” we track the base/capacity for stats, but allocations
  * use the general-purpose allocator.  If callers expect memory to come
  * from a specific pre-allocated region (base != NULL), we fall through
  * to standard malloc anyway since the recompiler doesn't run on real
@@ -115,7 +115,7 @@ int sceLibcMspacePosixMemalign(SceLibcMspace msp, void** ptr,
 
 void* sceLibcMspaceReallocalign(SceLibcMspace msp, void* ptr,
                                 size_t boundary, size_t size) {
-    /* No standard aligned realloc — allocate new, copy, free old. */
+    /* No standard aligned realloc â€” allocate new, copy, free old. */
     void* newp = sceLibcMspaceMemalign(msp, boundary, size);
     if (newp && ptr) {
         /* We don't know the old size precisely. Use malloc_usable_size
@@ -158,3 +158,4 @@ int sceLibcMspaceIsHeapEmpty(SceLibcMspace msp) {
 }
 
 #endif /* LIBERTY_RECOMP_PS4 */
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

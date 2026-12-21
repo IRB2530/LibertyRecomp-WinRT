@@ -31,3 +31,4 @@ struct ImFontAtlasSnapshot
     // When ENABLE_IM_FONT_ATLAS_SNAPSHOT is undefined, this creates the font runtime instead. 
     static ImFont* GetFont(const char* name);
 };
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

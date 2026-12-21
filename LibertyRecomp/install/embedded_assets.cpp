@@ -101,7 +101,7 @@ static bool extract_and_fsync(mz_zip_archive* zip, mz_uint idx,
 } // namespace
 #endif // __ANDROID__
 
-// ── Platform-specific game root ─────────────────────────────────────────────
+// â”€â”€ Platform-specific game root â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 static std::filesystem::path ResolveEmbeddedGameRoot()
 {
 #if defined(__ORBIS__)
@@ -117,7 +117,7 @@ static std::filesystem::path ResolveEmbeddedGameRoot()
     return std::filesystem::path("game");
 #elif defined(__ANDROID__)
     // Precedence (first non-empty wins):
-    //   1. Path pushed from Java via nativeSetGameRoot() — folder-picker UI.
+    //   1. Path pushed from Java via nativeSetGameRoot() â€” folder-picker UI.
     //      This is the primary delivery path in the current build.
     //   2. Extracted internal-storage location (used by the OBB flow).
     //
@@ -133,7 +133,7 @@ static std::filesystem::path ResolveEmbeddedGameRoot()
 #endif
 }
 
-// ────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 bool EmbeddedAssets::IsAvailable()
 {
@@ -221,16 +221,16 @@ bool EmbeddedAssets::ExtractObbIfNeeded(const std::filesystem::path& obbPath,
         return true; // Already extracted on a previous boot.
 
     if (!std::filesystem::exists(obbPath, ec)) {
-        // OBB not found — this may be a dev build with files pre-staged.
+        // OBB not found â€” this may be a dev build with files pre-staged.
         return std::filesystem::exists(destPath / "game" / "default.xex", ec);
     }
 
-    // ── Crash-safe extraction ────────────────────────────────────────────────
+    // â”€â”€ Crash-safe extraction â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     // Strategy:
     //   1. Extract into a sibling staging dir: <destPath>.tmp/
     //   2. fsync() every file after writing, before close.
     //   3. fsync() the staging dir so dirents are durable.
-    //   4. rename(staging, destPath)  — atomic on ext4/F2FS (same FS).
+    //   4. rename(staging, destPath)  â€” atomic on ext4/F2FS (same FS).
     //   5. fsync() the parent dir so the rename itself is durable.
     //   6. Write the marker, fsync it, fsync its directory.
     //
@@ -251,7 +251,7 @@ bool EmbeddedAssets::ExtractObbIfNeeded(const std::filesystem::path& obbPath,
         std::filesystem::remove_all(stagingPath, ec);
 
     // If the final dest somehow already exists without a marker, it's stale
-    // from a pre-atomic build — drop it so the rename has a clean target.
+    // from a pre-atomic build â€” drop it so the rename has a clean target.
     if (std::filesystem::exists(destPath, ec)) {
         std::filesystem::remove_all(destPath, ec);
     }
@@ -283,13 +283,13 @@ bool EmbeddedAssets::ExtractObbIfNeeded(const std::filesystem::path& obbPath,
     // Commit the staging tree to disk (all subdirs in it) before the rename.
     // A shallow fsync on the root covers its own dirents; per-file fsync has
     // already committed leaf contents + their parent dirs transitively via
-    // extract_and_fsync's followup — but to be explicit we fsync the root.
+    // extract_and_fsync's followup â€” but to be explicit we fsync the root.
     if (!fsync_directory(stagingPath)) {
         std::filesystem::remove_all(stagingPath, ec);
         return false;
     }
 
-    // Atomic rename. Both paths are in the same parent dir → same FS.
+    // Atomic rename. Both paths are in the same parent dir â†’ same FS.
     if (::rename(stagingPath.c_str(), destPath.c_str()) != 0) {
         std::filesystem::remove_all(stagingPath, ec);
         return false;
@@ -303,7 +303,7 @@ bool EmbeddedAssets::ExtractObbIfNeeded(const std::filesystem::path& obbPath,
         return false;
     }
 
-    // Marker — only written once the payload is durable.
+    // Marker â€” only written once the payload is durable.
     {
         int mfd = ::open(marker.c_str(),
                          O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC,
@@ -326,3 +326,4 @@ bool EmbeddedAssets::ExtractObbIfNeeded(const std::filesystem::path& obbPath,
     return true; // Not needed on non-Android platforms.
 #endif
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

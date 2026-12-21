@@ -13,3 +13,4 @@ void shaderMain(in float2 position : POSITION, in float2 uv : TEXCOORD0, in floa
     oUV = uv;
     oColor = color;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

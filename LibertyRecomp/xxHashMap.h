@@ -28,3 +28,4 @@ inline T FindHash(const xxHashMap<T>& map, const XXH64_hash_t hash)
 
     return {};
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

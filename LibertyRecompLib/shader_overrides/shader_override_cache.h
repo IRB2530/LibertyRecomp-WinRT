@@ -29,3 +29,4 @@ struct ShaderOverrideCacheEntry {
 
 extern const ShaderOverrideCacheEntry g_shaderOverrideEntries[];
 extern const size_t g_shaderOverrideEntryCount;
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

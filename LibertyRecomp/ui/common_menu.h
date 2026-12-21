@@ -71,3 +71,4 @@ public:
     void SetTitle(std::string title, bool isAnimated = true);
     void SetDescription(std::string desc, bool isAnimated = true);
 };
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

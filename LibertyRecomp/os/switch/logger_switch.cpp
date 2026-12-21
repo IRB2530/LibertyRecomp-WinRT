@@ -1,4 +1,4 @@
-// Switch logger — custom spdlog sink routing through svcOutputDebugString
+// Switch logger â€” custom spdlog sink routing through svcOutputDebugString
 // (visible to Atmosphere's sysmodule log, Goldleaf, and nxlink).
 #include <rex/platform.h>
 #if REX_PLATFORM_NX
@@ -26,7 +26,7 @@ namespace
             spdlog::memory_buf_t formatted;
             spdlog::sinks::base_sink<Mutex>::formatter_->format(msg, formatted);
 
-            // svcOutputDebugString takes (ptr, byte length) — no NUL required.
+            // svcOutputDebugString takes (ptr, byte length) â€” no NUL required.
             svcOutputDebugString(formatted.data(), static_cast<u64>(formatted.size()));
 
             // Mirror to stdout so nxlink / console sinks see it too.
@@ -60,3 +60,4 @@ void os::logger::PlatformInitSinks()
 }
 
 #endif // REX_PLATFORM_NX
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

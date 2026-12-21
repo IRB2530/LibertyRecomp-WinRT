@@ -296,3 +296,4 @@ extern "C" void sub_822B7DD0(PPCContext& ctx, uint8_t* base) {
     InjectNativeInput(base, control, state);
   }
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

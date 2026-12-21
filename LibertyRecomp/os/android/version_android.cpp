@@ -11,3 +11,4 @@ os::version::OSVersion os::version::GetOSVersion()
     sscanf(release, "%u.%u.%u", &major, &minor, &patch);
     return { major, minor, patch };
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

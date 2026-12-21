@@ -48,7 +48,7 @@ std::once_flag g_idsOnce;
 // Cached class / method IDs.
 struct JniIds {
     // android.os.Build$VERSION.SDK_INT (int static field)
-    // Not strictly cached — read once during init.
+    // Not strictly cached â€” read once during init.
 
     // android.content.Context
     jmethodID ctx_getSystemService = nullptr;  // (String)Object
@@ -441,3 +441,4 @@ Java_com_libertyrecomp_LibertySDLActivity_nativeSetContext(
 // JavaVM* handle on Android). This TU captures the VM lazily via
 // nativeSetContext() above, or via an env->GetJavaVM() call the first time
 // any public API is invoked with a live JNIEnv.
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

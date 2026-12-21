@@ -222,3 +222,4 @@ inline T* TryQueryKernelObject(XDISPATCHER_HEADER& header)
         return nullptr;
     return static_cast<T*>(existing);
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

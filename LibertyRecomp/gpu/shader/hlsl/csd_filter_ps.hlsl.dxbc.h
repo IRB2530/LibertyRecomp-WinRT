@@ -227,3 +227,4 @@ const BYTE g_csd_filter_ps_dxbc[] =
      97, 114, 103, 101, 116,   0, 
     171, 171
 };
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

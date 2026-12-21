@@ -112,4 +112,4 @@ private:
     static void DrawDropdown(const char* label, int* selectedIndex, const char** options, int optionCount, float x, float y, float width);
     static void DrawSettingsTab(const char* label, SettingsTab tab, float x, float y, float width, float height);
 };
-
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

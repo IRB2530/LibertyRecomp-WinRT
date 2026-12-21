@@ -19,3 +19,4 @@ void shaderMain(
     oTexCoord0 = iColor0.wxyz;
     oTexCoord1 = 0.0;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

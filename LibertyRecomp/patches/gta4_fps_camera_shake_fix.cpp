@@ -242,3 +242,4 @@ PPC_FUNC_HOOK(sub_8236B4D8)
     sub_82225208(ctx, base);
     ctx.r1.u64 = oldStackPointer;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

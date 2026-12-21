@@ -312,3 +312,4 @@ void LibertyAndroidOnXboxAchievementUnlocked(uint32_t xbox_id) {
 }
 
 #endif // REX_PLATFORM_ANDROID
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

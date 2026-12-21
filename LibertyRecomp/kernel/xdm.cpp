@@ -5,7 +5,7 @@
 
 Mutex g_kernelLock;
 
-// Thread-safe object table: maps guest dispatcher header address → host KernelObject*
+// Thread-safe object table: maps guest dispatcher header address â†’ host KernelObject*
 // This replaces storing host pointers in guest memory, which was vulnerable to corruption
 static std::unordered_map<uint32_t, KernelObject*> g_kernelObjectTable;
 
@@ -66,3 +66,4 @@ bool IsInvalidKernelObject(void* obj)
 {
     return obj == GetInvalidKernelObject();
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

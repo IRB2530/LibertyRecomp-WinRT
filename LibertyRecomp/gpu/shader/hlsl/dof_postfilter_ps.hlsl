@@ -55,3 +55,4 @@ float4 shaderMain(PSInput input) : SV_Target
     // Bilinear filtering already does the weighted combination
     return (s0 + s1 + s2 + s3) * 0.25;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

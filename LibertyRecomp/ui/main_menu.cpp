@@ -1344,3 +1344,4 @@ bool MainMenu::Run()
     // Return true if game should start, false if exit was selected
     return (s_selectedMainOption == 0); // Start Game was selected
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

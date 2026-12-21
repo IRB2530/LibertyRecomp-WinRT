@@ -2,7 +2,7 @@
 // Diagnostic logging gate
 // =============================================================================
 // Centralised on/off switch for the pre-spdlog diagnostic prints that used to
-// fire unconditionally on every boot — `[SHADER-DIAG]`, `[VFS-DIAG]`,
+// fire unconditionally on every boot â€” `[SHADER-DIAG]`, `[VFS-DIAG]`,
 // `[SEMA-SEED]`-success, `[DIAG]`, per-byte `[HeaderDiff]`, etc.
 //
 // These are silent unless the process was launched with --diagnostics and the
@@ -32,3 +32,4 @@ namespace os::diag
             fflush(stderr); \
         } \
     } while (0)
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

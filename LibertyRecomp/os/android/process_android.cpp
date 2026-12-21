@@ -1,4 +1,4 @@
-// Android process helpers — works within the APK/AAB sandbox
+// Android process helpers â€” works within the APK/AAB sandbox
 #include <os/process.h>
 #include <unistd.h>
 #include <limits.h>
@@ -55,3 +55,4 @@ void os::process::ShowConsole()
 {
     // No-op on Android
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

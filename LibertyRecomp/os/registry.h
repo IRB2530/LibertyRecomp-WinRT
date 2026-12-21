@@ -20,3 +20,4 @@ namespace os::registry
 #elif defined(__ORBIS__)
 #include <os/ps4/registry_ps4.inl>
 #endif
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

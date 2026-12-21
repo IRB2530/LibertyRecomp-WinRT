@@ -1,11 +1,11 @@
 // =============================================================================
-// Discord Rich Presence — desktop implementation (Windows / Linux / macOS)
+// Discord Rich Presence â€” desktop implementation (Windows / Linux / macOS)
 // Uses the lightweight discord-rpc library (not the Game SDK).
 //
 // To activate:
 //  1. Create an application at https://discord.com/developers/applications
 //     Name it "Grand Theft Auto IV" (matches the official title exactly).
-//  2. Under Rich Presence → Art Assets, upload
+//  2. Under Rich Presence â†’ Art Assets, upload
 //     LibertyRecomp/res/ps4/sce_sys/icon0.png as key "cover_art".
 //  3. Replace DISCORD_CLIENT_ID below with your Application ID.
 // =============================================================================
@@ -25,26 +25,26 @@
 
 namespace os::discord
 {
-    // ── Configuration ─────────────────────────────────────────────────────────
+    // â”€â”€ Configuration â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     // Replace with your Discord application's client ID.
     // Registered under app name "Grand Theft Auto IV".
     static constexpr const char* DISCORD_CLIENT_ID = "1234567890123456789"; // TODO: replace
 
-    // Asset key uploaded to the Discord app's Rich Presence → Art Assets panel.
-    // Source: LibertyRecomp/res/ps4/sce_sys/icon0.png (512×512 RGBA)
+    // Asset key uploaded to the Discord app's Rich Presence â†’ Art Assets panel.
+    // Source: LibertyRecomp/res/ps4/sce_sys/icon0.png (512Ã—512 RGBA)
     static constexpr const char* LARGE_IMAGE_KEY  = "cover_art";
     static constexpr const char* LARGE_IMAGE_TEXT = "Grand Theft Auto IV";
 
-    // ── Internal state ─────────────────────────────────────────────────────────
+    // â”€â”€ Internal state â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     static bool   s_initialized  = false;
     static time_t s_startTime    = 0;
 
-    // ── Handlers (required by discord-rpc but unused) ──────────────────────────
+    // â”€â”€ Handlers (required by discord-rpc but unused) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     static void OnReady(const DiscordUser*)  {}
     static void OnError(int, const char*)    {}
     static void OnDisconnect(int, const char*) {}
 
-    // ── Public API ─────────────────────────────────────────────────────────────
+    // â”€â”€ Public API â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     void Initialize()
     {
         DiscordEventHandlers handlers{};
@@ -108,7 +108,7 @@ namespace os::discord
 
 } // namespace os::discord
 
-#else  // ── Stub for unsupported platforms ──────────────────────────────────
+#else  // â”€â”€ Stub for unsupported platforms â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 namespace os::discord
 {
@@ -119,3 +119,4 @@ namespace os::discord
 }
 
 #endif
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

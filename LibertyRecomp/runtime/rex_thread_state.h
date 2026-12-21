@@ -147,3 +147,4 @@ inline thread_local AdapterThreadState *AdapterThreadState::tls_current_ =
 /// Get the current thread's PPC context via adapter
 #define REX_CONTEXT()                                                          \
   (REX_THREAD_STATE() ? REX_THREAD_STATE()->context() : nullptr)
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

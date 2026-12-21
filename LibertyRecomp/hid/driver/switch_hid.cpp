@@ -1,4 +1,4 @@
-// Nintendo Switch native HID driver — replaces sdl_hid.cpp on Switch
+// Nintendo Switch native HID driver â€” replaces sdl_hid.cpp on Switch
 // Uses libnx pad.h wrapper for controller input
 
 #include <stdafx.h>
@@ -14,7 +14,7 @@
 #include <mutex>
 #include <queue>
 
-// ── Internal state ───────────────────────────────────────────────────────────
+// â”€â”€ Internal state â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 static PadState g_pad{};
 static XAMINPUT_GAMEPAD g_gamepadState{};
@@ -29,8 +29,8 @@ static bool g_motionSensorEnabled = false;
 static std::queue<hid::KeystrokeEvent> s_keystrokeQueues[4];
 static std::mutex s_keystrokeMutex;
 
-// ── Button mapping ───────────────────────────────────────────────────────────
-// Positional mapping: Switch B (bottom) → Xbox A (bottom), etc.
+// â”€â”€ Button mapping â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Positional mapping: Switch B (bottom) â†’ Xbox A (bottom), etc.
 
 static uint16_t MapButtons(uint64_t nxButtons)
 {
@@ -54,7 +54,7 @@ static uint16_t MapButtons(uint64_t nxButtons)
     if (nxButtons & HidNpadButton_Plus)  out |= XAMINPUT_GAMEPAD_START;
     if (nxButtons & HidNpadButton_Minus) out |= XAMINPUT_GAMEPAD_BACK;
 
-    // Face buttons — positional mapping (Nintendo B=bottom=Xbox A, etc.)
+    // Face buttons â€” positional mapping (Nintendo B=bottom=Xbox A, etc.)
     if (nxButtons & HidNpadButton_B) out |= XAMINPUT_GAMEPAD_A;  // bottom
     if (nxButtons & HidNpadButton_A) out |= XAMINPUT_GAMEPAD_B;  // right
     if (nxButtons & HidNpadButton_Y) out |= XAMINPUT_GAMEPAD_X;  // left
@@ -63,7 +63,7 @@ static uint16_t MapButtons(uint64_t nxButtons)
     return out;
 }
 
-// ── Poll current pad state ───────────────────────────────────────────────────
+// â”€â”€ Poll current pad state â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 static void PollPad()
 {
@@ -82,7 +82,7 @@ static void PollPad()
 
     pad.wButtons = MapButtons(buttons);
 
-    // Analog sticks — libnx range is -32768..32767, matches XAMINPUT directly
+    // Analog sticks â€” libnx range is -32768..32767, matches XAMINPUT directly
     HidAnalogStickState stickL = padGetStickPos(&g_pad, 0);
     HidAnalogStickState stickR = padGetStickPos(&g_pad, 1);
 
@@ -91,7 +91,7 @@ static void PollPad()
     pad.sThumbRX = static_cast<int16_t>(stickR.x);
     pad.sThumbRY = static_cast<int16_t>(stickR.y);
 
-    // ZL / ZR are digital on Switch — map as full trigger press
+    // ZL / ZR are digital on Switch â€” map as full trigger press
     pad.bLeftTrigger  = (buttons & HidNpadButton_ZL) ? 255 : 0;
     pad.bRightTrigger = (buttons & HidNpadButton_ZR) ? 255 : 0;
 
@@ -128,7 +128,7 @@ static void PollPad()
     }
 }
 
-// ── Public hid:: interface ───────────────────────────────────────────────────
+// â”€â”€ Public hid:: interface â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 namespace hid {
 
@@ -253,7 +253,7 @@ void ClearKeystrokeQueue(uint8_t userIndex)
             s_keystrokeQueues[userIndex].pop();
 }
 
-// ── Motion ───────────────────────────────────────────────────────────────────
+// â”€â”€ Motion â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 bool HasMotionSensor()
 {
@@ -291,12 +291,12 @@ void ResetMotionOrientation()
     g_motionState.yaw = 0.0f;
 }
 
-// ── Light Bar (Switch has no light bar) ──────────────────────────────────────
+// â”€â”€ Light Bar (Switch has no light bar) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 bool HasLightBar() { return false; }
 void SetLightBarColor(uint8_t, uint8_t, uint8_t) {}
 
-// ── Touchpad (Switch has no touchpad) ────────────────────────────────────────
+// â”€â”€ Touchpad (Switch has no touchpad) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 static hid::TouchpadState g_emptyTouchpad{};
 
@@ -304,7 +304,7 @@ bool HasTouchpad() { return false; }
 const TouchpadState& GetTouchpadState() { return g_emptyTouchpad; }
 void UpdateTouchpadState() {}
 
-// ── Adaptive Triggers (Switch has no adaptive triggers) ──────────────────────
+// â”€â”€ Adaptive Triggers (Switch has no adaptive triggers) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 bool HasAdaptiveTriggers() { return false; }
 
@@ -315,3 +315,4 @@ void ShutdownDualSense() {}
 } // namespace hid
 
 #endif // REX_PLATFORM_NX
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

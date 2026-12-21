@@ -58,10 +58,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Category_System",
         {
             { ELanguage::English,  "System settings" },
-            { ELanguage::Japanese, "システム設定" },
+            { ELanguage::Japanese, "ã‚·ã‚¹ãƒ†ãƒ è¨­å®š" },
             { ELanguage::German,   "System-Einstellungen" },
-            { ELanguage::French,   "Paramètres système" },
-            { ELanguage::Spanish,  "Configuración del sistema" },
+            { ELanguage::French,   "ParamÃ¨tres systÃ¨me" },
+            { ELanguage::Spanish,  "ConfiguraciÃ³n del sistema" },
             { ELanguage::Italian,  "Impostazioni sistema" }
         }
     },
@@ -69,10 +69,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Desc_Category_System",
         {
             { ELanguage::English,  "Adjust system settings." },
-            { ELanguage::Japanese, "システムの設定変更します" },
-            { ELanguage::German,   "Verändere System-Einstellungen." },
-            { ELanguage::French,   "Modifier les paramètres système." },
-            { ELanguage::Spanish,  "Ajustar la configuración del sistema." },
+            { ELanguage::Japanese, "ã‚·ã‚¹ãƒ†ãƒ ã®è¨­å®šå¤‰æ›´ã—ã¾ã™" },
+            { ELanguage::German,   "VerÃ¤ndere System-Einstellungen." },
+            { ELanguage::French,   "Modifier les paramÃ¨tres systÃ¨me." },
+            { ELanguage::Spanish,  "Ajustar la configuraciÃ³n del sistema." },
             { ELanguage::Italian,  "Modifica le impostazioni di sistema." }
         }
     },
@@ -80,10 +80,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Category_Input",
         {
             { ELanguage::English,  "Input settings" },
-            { ELanguage::Japanese, "入力設定" },
+            { ELanguage::Japanese, "å…¥åŠ›è¨­å®š" },
             { ELanguage::German,   "Eingabe-Einstellungen" },
-            { ELanguage::French,   "Paramètres d'entrée" },
-            { ELanguage::Spanish,  "Configuración de entrada" },
+            { ELanguage::French,   "ParamÃ¨tres d'entrÃ©e" },
+            { ELanguage::Spanish,  "ConfiguraciÃ³n de entrada" },
             { ELanguage::Italian,  "Impostazioni input" }
         }
     },
@@ -91,10 +91,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Desc_Category_Input",
         {
             { ELanguage::English,  "Adjust input settings." },
-            { ELanguage::Japanese, "入力の設定変更します" },
-            { ELanguage::German,   "Verändere Eingabe-Einstellungen." },
-            { ELanguage::French,   "Modifier les paramètres d'entrée." },
-            { ELanguage::Spanish,  "Ajustar la configuración de entrada." },
+            { ELanguage::Japanese, "å…¥åŠ›ã®è¨­å®šå¤‰æ›´ã—ã¾ã™" },
+            { ELanguage::German,   "VerÃ¤ndere Eingabe-Einstellungen." },
+            { ELanguage::French,   "Modifier les paramÃ¨tres d'entrÃ©e." },
+            { ELanguage::Spanish,  "Ajustar la configuraciÃ³n de entrada." },
             { ELanguage::Italian,  "Modifica le impostazioni input." }
         }
     },
@@ -102,10 +102,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Category_Audio",
         {
             { ELanguage::English,  "Audio settings" },
-            { ELanguage::Japanese, "オーディオ設定" },
+            { ELanguage::Japanese, "ã‚ªãƒ¼ãƒ‡ã‚£ã‚ªè¨­å®š" },
             { ELanguage::German,   "Audio-Einstellungen" },
-            { ELanguage::French,   "Paramètres audio" },
-            { ELanguage::Spanish,  "Configuración de audio" },
+            { ELanguage::French,   "ParamÃ¨tres audio" },
+            { ELanguage::Spanish,  "ConfiguraciÃ³n de audio" },
             { ELanguage::Italian,  "Impostazioni audio" }
         }
     },
@@ -113,10 +113,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Desc_Category_Audio",
         {
             { ELanguage::English,  "Adjust audio settings." },
-            { ELanguage::Japanese, "オーディオの設定を変更します" },
-            { ELanguage::German,   "Verändere Audio-Einstellungen." },
-            { ELanguage::French,   "Modifier les paramètres audio." },
-            { ELanguage::Spanish,  "Ajustar la configuración de audio." },
+            { ELanguage::Japanese, "ã‚ªãƒ¼ãƒ‡ã‚£ã‚ªã®è¨­å®šã‚’å¤‰æ›´ã—ã¾ã™" },
+            { ELanguage::German,   "VerÃ¤ndere Audio-Einstellungen." },
+            { ELanguage::French,   "Modifier les paramÃ¨tres audio." },
+            { ELanguage::Spanish,  "Ajustar la configuraciÃ³n de audio." },
             { ELanguage::Italian,  "Modifica le impostazioni audio." }
         }
     },
@@ -124,10 +124,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Category_Video",
         {
             { ELanguage::English,  "Video settings" },
-            { ELanguage::Japanese, "ビデオ設定" },
+            { ELanguage::Japanese, "ãƒ“ãƒ‡ã‚ªè¨­å®š" },
             { ELanguage::German,   "Video-Einstellungen" },
-            { ELanguage::French,   "Paramètres vidéo" },
-            { ELanguage::Spanish,  "Configuración de vídeo" },
+            { ELanguage::French,   "ParamÃ¨tres vidÃ©o" },
+            { ELanguage::Spanish,  "ConfiguraciÃ³n de vÃ­deo" },
             { ELanguage::Italian,  "Impostazioni video" }
         }
     },
@@ -135,10 +135,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Desc_Category_Video",
         {
             { ELanguage::English,  "Adjust video settings." },
-            { ELanguage::Japanese, "ビデオの設定を変更します" },
-            { ELanguage::German,   "Verändere Video-Einstellungen." },
-            { ELanguage::French,   "Modifier les paramètres vidéo." },
-            { ELanguage::Spanish,  "Ajustar la configuración de vídeo." },
+            { ELanguage::Japanese, "ãƒ“ãƒ‡ã‚ªã®è¨­å®šã‚’å¤‰æ›´ã—ã¾ã™" },
+            { ELanguage::German,   "VerÃ¤ndere Video-Einstellungen." },
+            { ELanguage::French,   "Modifier les paramÃ¨tres vidÃ©o." },
+            { ELanguage::Spanish,  "Ajustar la configuraciÃ³n de vÃ­deo." },
             { ELanguage::Italian,  "Modifica le impostazioni video." }
         }
     },
@@ -146,10 +146,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Category_Debug",
         {
             { ELanguage::English,  "Debug settings" },
-            { ELanguage::Japanese, "デバッグ設定" },
+            { ELanguage::Japanese, "ãƒ‡ãƒãƒƒã‚°è¨­å®š" },
             { ELanguage::German,   "Debug-Einstellungen" },
-            { ELanguage::French,   "Paramètres de débogage" },
-            { ELanguage::Spanish,  "Configuración de depuración" },
+            { ELanguage::French,   "ParamÃ¨tres de dÃ©bogage" },
+            { ELanguage::Spanish,  "ConfiguraciÃ³n de depuraciÃ³n" },
             { ELanguage::Italian,  "Impostazioni debug" }
         }
     },
@@ -157,10 +157,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Desc_Category_Debug",
         {
             { ELanguage::English,  "Adjust debug settings." },
-            { ELanguage::Japanese, "デバッグの設定を変更します" },
-            { ELanguage::German,   "Verändere Debug-Einstellungen." },
-            { ELanguage::French,   "Modifier les paramètres de débogage." },
-            { ELanguage::Spanish,  "Ajustar la configuración de depuración." },
+            { ELanguage::Japanese, "ãƒ‡ãƒãƒƒã‚°ã®è¨­å®šã‚’å¤‰æ›´ã—ã¾ã™" },
+            { ELanguage::German,   "VerÃ¤ndere Debug-Einstellungen." },
+            { ELanguage::French,   "Modifier les paramÃ¨tres de dÃ©bogage." },
+            { ELanguage::Spanish,  "Ajustar la configuraciÃ³n de depuraciÃ³n." },
             { ELanguage::Italian,  "Modifica le impostazioni debug." }
         }
     },
@@ -172,7 +172,7 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
             { ELanguage::Japanese, "MAX" },
             { ELanguage::German,   "MAX" },
             { ELanguage::French,   "MAX" },
-            { ELanguage::Spanish,  "MÁX" },
+            { ELanguage::Spanish,  "MÃX" },
             { ELanguage::Italian,  "MAX" }
         }
     },
@@ -180,10 +180,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Name_WindowSize",
         {
             { ELanguage::English,  "Window Size" },
-            { ELanguage::Japanese, "ウィンドウサイズ" },
-            { ELanguage::German,   "Fenstergröße" },
-            { ELanguage::French,   "Taille de la fenêtre" },
-            { ELanguage::Spanish,  "Tamaño de ventana" },
+            { ELanguage::Japanese, "ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚º" },
+            { ELanguage::German,   "FenstergrÃ¶ÃŸe" },
+            { ELanguage::French,   "Taille de la fenÃªtre" },
+            { ELanguage::Spanish,  "TamaÃ±o de ventana" },
             { ELanguage::Italian,  "Dimensioni della finestra" }
         }
     },
@@ -191,11 +191,11 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Desc_WindowSize",
         {
             { ELanguage::English,  "Adjust the size of the game window in windowed mode." },
-            { ELanguage::Japanese, "ゲームのウィンドウサイズを設定できます" },
-            { ELanguage::German,   "Passe die Fenstergröße des Spiels im Fenstermodus an." },
-            { ELanguage::French,   "Définir la résolution de jeu en mode fenêtré." },
-            { ELanguage::Spanish,  "Ajusta el tamaño de la ventana de juego en modo ventana." },
-            { ELanguage::Italian,  "Regola la dimensione della finestra del gioco in modalità finestra." }
+            { ELanguage::Japanese, "ã‚²ãƒ¼ãƒ ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚ºã‚’è¨­å®šã§ãã¾ã™" },
+            { ELanguage::German,   "Passe die FenstergrÃ¶ÃŸe des Spiels im Fenstermodus an." },
+            { ELanguage::French,   "DÃ©finir la rÃ©solution de jeu en mode fenÃªtrÃ©." },
+            { ELanguage::Spanish,  "Ajusta el tamaÃ±o de la ventana de juego en modo ventana." },
+            { ELanguage::Italian,  "Regola la dimensione della finestra del gioco in modalitÃ  finestra." }
         }
     },
     {
@@ -203,11 +203,11 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Desc_NotAvailable",
         {
             { ELanguage::English,  "This option is not available during gameplay." },
-            { ELanguage::Japanese, "このオプションはゲームプレイ中は使用できません" },
-            { ELanguage::German,   "Diese Einstellung kann während des Spiels nicht verändert werden." },
+            { ELanguage::Japanese, "ã“ã®ã‚ªãƒ—ã‚·ãƒ§ãƒ³ã¯ã‚²ãƒ¼ãƒ ãƒ—ãƒ¬ã‚¤ä¸­ã¯ä½¿ç”¨ã§ãã¾ã›ã‚“" },
+            { ELanguage::German,   "Diese Einstellung kann wÃ¤hrend des Spiels nicht verÃ¤ndert werden." },
             { ELanguage::French,   "Cette option est indisponible en cours de jeu." },
-            { ELanguage::Spanish,  "Esta opción no está disponible durante la partida." },
-            { ELanguage::Italian,  "Questa opzione non è disponibile durante il gioco." }
+            { ELanguage::Spanish,  "Esta opciÃ³n no estÃ¡ disponible durante la partida." },
+            { ELanguage::Italian,  "Questa opzione non Ã¨ disponibile durante il gioco." }
         }
     },
     {
@@ -215,11 +215,11 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Desc_NotImplemented",
         {
             { ELanguage::English,  "This option is not implemented yet." },
-            { ELanguage::Japanese, "このオプションはまだ実装されていません" },
+            { ELanguage::Japanese, "ã“ã®ã‚ªãƒ—ã‚·ãƒ§ãƒ³ã¯ã¾ã å®Ÿè£…ã•ã‚Œã¦ã„ã¾ã›ã‚“" },
             { ELanguage::German,   "Diese Einstellung wurde noch nicht implementiert." },
-            { ELanguage::French,   "Cette option n'est pas encore implémentée." },
-            { ELanguage::Spanish,  "Esta opción aún no está implementada." },
-            { ELanguage::Italian,  "Questa opzione non è ancora implementata." }
+            { ELanguage::French,   "Cette option n'est pas encore implÃ©mentÃ©e." },
+            { ELanguage::Spanish,  "Esta opciÃ³n aÃºn no estÃ¡ implementada." },
+            { ELanguage::Italian,  "Questa opzione non Ã¨ ancora implementata." }
         }
     },
     {
@@ -227,11 +227,11 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Desc_NotAvailableFullscreen",
         {
             { ELanguage::English,  "This option is not available in fullscreen mode." },
-            { ELanguage::Japanese, "このオプションはフルスクリーンモードでは変更できません" },
-            { ELanguage::German,   "Diese Option ist im Vollbildmodus nicht verfügbar." },
-            { ELanguage::French,   "Cette option n'est pas disponible en mode plein écran." },
-            { ELanguage::Spanish,  "Esta opción no está disponible en modo pantalla completa." },
-            { ELanguage::Italian,  "Questa opzione non è disponibile in modalità schermo pieno." }
+            { ELanguage::Japanese, "ã“ã®ã‚ªãƒ—ã‚·ãƒ§ãƒ³ã¯ãƒ•ãƒ«ã‚¹ã‚¯ãƒªãƒ¼ãƒ³ãƒ¢ãƒ¼ãƒ‰ã§ã¯å¤‰æ›´ã§ãã¾ã›ã‚“" },
+            { ELanguage::German,   "Diese Option ist im Vollbildmodus nicht verfÃ¼gbar." },
+            { ELanguage::French,   "Cette option n'est pas disponible en mode plein Ã©cran." },
+            { ELanguage::Spanish,  "Esta opciÃ³n no estÃ¡ disponible en modo pantalla completa." },
+            { ELanguage::Italian,  "Questa opzione non Ã¨ disponibile in modalitÃ  schermo pieno." }
         }
     },
     {
@@ -239,11 +239,11 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Desc_NotAvailableWindowed",
         {
             { ELanguage::English,  "This option is not available in windowed mode." },
-            { ELanguage::Japanese, "このオプションはウィンドウモードでは変更できません" },
-            { ELanguage::German,   "Diese Option ist im Fenstermodus nicht verfügbar." },
-            { ELanguage::French,   "Cette option n'est pas disponible en mode fenêtré." },
-            { ELanguage::Spanish,  "Esta opción no está disponible en modo ventana." },
-            { ELanguage::Italian,  "Questa opzione non è disponibile in modalità finestra." }
+            { ELanguage::Japanese, "ã“ã®ã‚ªãƒ—ã‚·ãƒ§ãƒ³ã¯ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ¢ãƒ¼ãƒ‰ã§ã¯å¤‰æ›´ã§ãã¾ã›ã‚“" },
+            { ELanguage::German,   "Diese Option ist im Fenstermodus nicht verfÃ¼gbar." },
+            { ELanguage::French,   "Cette option n'est pas disponible en mode fenÃªtrÃ©." },
+            { ELanguage::Spanish,  "Esta opciÃ³n no estÃ¡ disponible en modo ventana." },
+            { ELanguage::Italian,  "Questa opzione non Ã¨ disponibile in modalitÃ  finestra." }
         }
     },
     {
@@ -251,11 +251,11 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Desc_NotAvailableHardware",
         {
             { ELanguage::English,  "This option is not available with your current hardware configuration." },
-            { ELanguage::Japanese, "このオプションは現在のハードウェア構成で変更できません" },
-            { ELanguage::German,   "Diese Option ist mit der momentanen Hardwarekonfiguration nicht verfügbar." },
-            { ELanguage::French,   "Cette option n'est pas disponible avec votre configuration matérielle actuelle." },
-            { ELanguage::Spanish,  "Esta opción no está disponible con tu configuración actual de hardware." },
-            { ELanguage::Italian,  "Questa opzione non è disponibile con l'hardware in tuo possesso." }
+            { ELanguage::Japanese, "ã“ã®ã‚ªãƒ—ã‚·ãƒ§ãƒ³ã¯ç¾åœ¨ã®ãƒãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢æ§‹æˆã§å¤‰æ›´ã§ãã¾ã›ã‚“" },
+            { ELanguage::German,   "Diese Option ist mit der momentanen Hardwarekonfiguration nicht verfÃ¼gbar." },
+            { ELanguage::French,   "Cette option n'est pas disponible avec votre configuration matÃ©rielle actuelle." },
+            { ELanguage::Spanish,  "Esta opciÃ³n no estÃ¡ disponible con tu configuraciÃ³n actual de hardware." },
+            { ELanguage::Italian,  "Questa opzione non Ã¨ disponibile con l'hardware in tuo possesso." }
         }
     },
     {
@@ -263,11 +263,11 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Desc_NotAvailableMSAA",
         {
             { ELanguage::English,  "This option is not available without MSAA." },
-            { ELanguage::Japanese, "このオプションはMSAAなしで変更できません" },
-            { ELanguage::German,   "Diese Option ist ohne MSAA nicht verfügbar." },
+            { ELanguage::Japanese, "ã“ã®ã‚ªãƒ—ã‚·ãƒ§ãƒ³ã¯MSAAãªã—ã§å¤‰æ›´ã§ãã¾ã›ã‚“" },
+            { ELanguage::German,   "Diese Option ist ohne MSAA nicht verfÃ¼gbar." },
             { ELanguage::French,   "Cette option n'est pas disponible sans MSAA." },
-            { ELanguage::Spanish,  "Esta opción no está disponible sin MSAA." },
-            { ELanguage::Italian,  "Questa opzione non è disponibile senza MSAA." }
+            { ELanguage::Spanish,  "Esta opciÃ³n no estÃ¡ disponible sin MSAA." },
+            { ELanguage::Italian,  "Questa opzione non Ã¨ disponibile senza MSAA." }
         }
     },
     {
@@ -275,21 +275,21 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Options_Desc_OSNotSupported",
         {
             { ELanguage::English,  "This option is not supported by your operating system." },
-            { ELanguage::Japanese, "このオプションは現在のOSで変更できません" },
-            { ELanguage::German,   "Diese Option wird von diesem Betriebssystem nicht unterstützt." },
-            { ELanguage::French,   "Cette option n'est pas prise en charge par votre système d'exploitation." },
-            { ELanguage::Spanish,  "Esta opción no es compatible con tu sistema operativo." },
-            { ELanguage::Italian,  "Questa opzione non è disponibile con il tuo sistema operativo." }
+            { ELanguage::Japanese, "ã“ã®ã‚ªãƒ—ã‚·ãƒ§ãƒ³ã¯ç¾åœ¨ã®OSã§å¤‰æ›´ã§ãã¾ã›ã‚“" },
+            { ELanguage::German,   "Diese Option wird von diesem Betriebssystem nicht unterstÃ¼tzt." },
+            { ELanguage::French,   "Cette option n'est pas prise en charge par votre systÃ¨me d'exploitation." },
+            { ELanguage::Spanish,  "Esta opciÃ³n no es compatible con tu sistema operativo." },
+            { ELanguage::Italian,  "Questa opzione non Ã¨ disponibile con il tuo sistema operativo." }
         }
     },
     {
         "Options_Message_Restart",
         {
             { ELanguage::English,  "The game needs to restart to apply\nthe following changes. OK?\n" },
-            { ELanguage::Japanese, "以下の変更を適用するには\nゲームを再起動する必要があります\nよろしいですか？\n" },
-            { ELanguage::German,   "Das Spiel muss neu gestartet werden um die\nfolgenden Änderungen zu speichern. OK?\n" },
-            { ELanguage::French,   "Le jeu doit redémarrer pour appliquer\nles modifications suivantes. OK ?\n" },
-            { ELanguage::Spanish,  "Se necesita reiniciar el juego para\naplicar los siguientes cambios. ¿OK?\n" },
+            { ELanguage::Japanese, "ä»¥ä¸‹ã®å¤‰æ›´ã‚’é©ç”¨ã™ã‚‹ã«ã¯\nã‚²ãƒ¼ãƒ ã‚’å†èµ·å‹•ã™ã‚‹å¿…è¦ãŒã‚ã‚Šã¾ã™\nã‚ˆã‚ã—ã„ã§ã™ã‹ï¼Ÿ\n" },
+            { ELanguage::German,   "Das Spiel muss neu gestartet werden um die\nfolgenden Ã„nderungen zu speichern. OK?\n" },
+            { ELanguage::French,   "Le jeu doit redÃ©marrer pour appliquer\nles modifications suivantes. OK ?\n" },
+            { ELanguage::Spanish,  "Se necesita reiniciar el juego para\naplicar los siguientes cambios. Â¿OK?\n" },
             { ELanguage::Italian,  "Il gioco deve essere riavviato per\napplicare le seguenti modifiche. OK?\n" }
         }
     },
@@ -298,9 +298,9 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Achievements_Name",
         {
             { ELanguage::English,  "Achievements" },
-            { ELanguage::Japanese, "実績" },
+            { ELanguage::Japanese, "å®Ÿç¸¾" },
             { ELanguage::German,   "Erfolge" },
-            { ELanguage::French,   "Succès" },
+            { ELanguage::French,   "SuccÃ¨s" },
             { ELanguage::Spanish,  "Logros" },
             { ELanguage::Italian,  "Obiettivi" }
         }
@@ -310,9 +310,9 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Achievements_Name_Uppercase",
         {
             { ELanguage::English,  "ACHIEVEMENTS" },
-            { ELanguage::Japanese, "実績" },
+            { ELanguage::Japanese, "å®Ÿç¸¾" },
             { ELanguage::German,   "ERFOLGE" },
-            { ELanguage::French,   "SUCCÈS" },
+            { ELanguage::French,   "SUCCÃˆS" },
             { ELanguage::Spanish,  "LOGROS" },
             { ELanguage::Italian,  "OBIETTIVI" }
         }
@@ -321,10 +321,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Achievements_Unlock",
         {
             { ELanguage::English,  "Achievement Unlocked!" },
-            { ELanguage::Japanese, "実績のロックが解除されました" },
+            { ELanguage::Japanese, "å®Ÿç¸¾ã®ãƒ­ãƒƒã‚¯ãŒè§£é™¤ã•ã‚Œã¾ã—ãŸ" },
             { ELanguage::German,   "Erfolg Freigeschaltet!" },
-            { ELanguage::French,   "Succès déverrouillé !" },
-            { ELanguage::Spanish,  "¡Logro desbloqueado!" },
+            { ELanguage::French,   "SuccÃ¨s dÃ©verrouillÃ© !" },
+            { ELanguage::Spanish,  "Â¡Logro desbloqueado!" },
             { ELanguage::Italian,  "Obiettivo sbloccato!" }
         }
     },
@@ -354,8 +354,8 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Page_SelectLanguage",
         {
             { ELanguage::English,  "Please select a language." },
-            { ELanguage::Japanese, "言語を選択してください" },
-            { ELanguage::German,   "Bitte eine Sprache auswählen." },
+            { ELanguage::Japanese, "è¨€èªžã‚’é¸æŠžã—ã¦ãã ã•ã„" },
+            { ELanguage::German,   "Bitte eine Sprache auswÃ¤hlen." },
             { ELanguage::French,   "Choisissez une langue." },
             { ELanguage::Spanish,  "Selecciona un idioma." },
             { ELanguage::Italian,  "Seleziona una lingua." }
@@ -365,10 +365,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Page_Introduction",
         {
             { ELanguage::English,  "Welcome to Liberty Recompiled!\n\nYou'll need an Xbox 360 copy of\nGRAND THEFT AUTO IV in order to proceed with the installation." },
-            { ELanguage::Japanese, "Liberty Recompiledへようこそ！\nインストールにはXbox 360版の\n「グランド・セフト・オートIV」\nが必要です" },
-            { ELanguage::German,   "Willkommen zu Liberty Recompiled!\n\nEs wird eine Xbox 360 Kopie von\nGRAND THEFT AUTO IV benötigt um mit der Installation fortfahren zu können." },
-            { ELanguage::French,   "Bienvenue sur Liberty Recompiled !\n\nVous aurez besoin d'une copie de\nGRAND THEFT AUTO IV pour\nXbox 360 pour procéder à l'installation." },
-            { ELanguage::Spanish,  "¡Bienvenido a Liberty Recompiled!\n\nNecesitas una copia de\nGRAND THEFT AUTO IV de\nXbox 360 para continuar con la instalación." },
+            { ELanguage::Japanese, "Liberty Recompiledã¸ã‚ˆã†ã“ãï¼\nã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã«ã¯Xbox 360ç‰ˆã®\nã€Œã‚°ãƒ©ãƒ³ãƒ‰ãƒ»ã‚»ãƒ•ãƒˆãƒ»ã‚ªãƒ¼ãƒˆIVã€\nãŒå¿…è¦ã§ã™" },
+            { ELanguage::German,   "Willkommen zu Liberty Recompiled!\n\nEs wird eine Xbox 360 Kopie von\nGRAND THEFT AUTO IV benÃ¶tigt um mit der Installation fortfahren zu kÃ¶nnen." },
+            { ELanguage::French,   "Bienvenue sur Liberty Recompiled !\n\nVous aurez besoin d'une copie de\nGRAND THEFT AUTO IV pour\nXbox 360 pour procÃ©der Ã  l'installation." },
+            { ELanguage::Spanish,  "Â¡Bienvenido a Liberty Recompiled!\n\nNecesitas una copia de\nGRAND THEFT AUTO IV de\nXbox 360 para continuar con la instalaciÃ³n." },
             { ELanguage::Italian,  "Benvenuto a Liberty Recompiled!\n\nDovrai avere una copia di\nGRAND THEFT AUTO IV per la\nXbox 360 per proseguire con l'installazione." }
         }
     },
@@ -376,10 +376,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Page_SelectGame",
         {
             { ELanguage::English,  "Add the sources for the game." },
-            { ELanguage::Japanese, "ゲームのソースを追加" },
-            { ELanguage::German,   "Füge die Quellen für das Spiel." },
+            { ELanguage::Japanese, "ã‚²ãƒ¼ãƒ ã®ã‚½ãƒ¼ã‚¹ã‚’è¿½åŠ " },
+            { ELanguage::German,   "FÃ¼ge die Quellen fÃ¼r das Spiel." },
             { ELanguage::French,   "Ajouter les fichiers du jeu." },
-            { ELanguage::Spanish,  "Añade las fuentes para el juego." },
+            { ELanguage::Spanish,  "AÃ±ade las fuentes para el juego." },
             { ELanguage::Italian,  "Aggiungi le fonti per il gioco." }
         }
     },
@@ -387,10 +387,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Page_SelectTitleUpdate",
         {
             { ELanguage::English,  "Select a Title Update to apply.\nUpdates contain bug fixes and improvements." },
-            { ELanguage::Japanese, "適用するタイトルアップデートを選択\nアップデートにはバグ修正と改善が含まれます" },
-            { ELanguage::German,   "Wähle ein Title Update aus.\nUpdates enthalten Fehlerbehebungen und Verbesserungen." },
-            { ELanguage::French,   "Sélectionner une mise à jour.\nLes mises à jour contiennent des correctifs." },
-            { ELanguage::Spanish,  "Selecciona una actualización.\nLas actualizaciones contienen correcciones." },
+            { ELanguage::Japanese, "é©ç”¨ã™ã‚‹ã‚¿ã‚¤ãƒˆãƒ«ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆã‚’é¸æŠž\nã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆã«ã¯ãƒã‚°ä¿®æ­£ã¨æ”¹å–„ãŒå«ã¾ã‚Œã¾ã™" },
+            { ELanguage::German,   "WÃ¤hle ein Title Update aus.\nUpdates enthalten Fehlerbehebungen und Verbesserungen." },
+            { ELanguage::French,   "SÃ©lectionner une mise Ã  jour.\nLes mises Ã  jour contiennent des correctifs." },
+            { ELanguage::Spanish,  "Selecciona una actualizaciÃ³n.\nLas actualizaciones contienen correcciones." },
             { ELanguage::Italian,  "Seleziona un aggiornamento.\nGli aggiornamenti contengono correzioni." }
         }
     },
@@ -398,10 +398,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_TitleUpdate_None",
         {
             { ELanguage::English,  "No Update (Original v1.0)" },
-            { ELanguage::Japanese, "アップデートなし（オリジナルv1.0）" },
+            { ELanguage::Japanese, "ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆãªã—ï¼ˆã‚ªãƒªã‚¸ãƒŠãƒ«v1.0ï¼‰" },
             { ELanguage::German,   "Kein Update (Original v1.0)" },
-            { ELanguage::French,   "Pas de mise à jour (Original v1.0)" },
-            { ELanguage::Spanish,  "Sin actualización (Original v1.0)" },
+            { ELanguage::French,   "Pas de mise Ã  jour (Original v1.0)" },
+            { ELanguage::Spanish,  "Sin actualizaciÃ³n (Original v1.0)" },
             { ELanguage::Italian,  "Nessun aggiornamento (Originale v1.0)" }
         }
     },
@@ -409,10 +409,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Page_SelectDLC",
         {
             { ELanguage::English,  "Add the sources for the DLC." },
-            { ELanguage::Japanese, "DLCのソースを追加" },
-            { ELanguage::German,   "Füge die Quellen für die Erweiterungen des Spiels hinzu." },
+            { ELanguage::Japanese, "DLCã®ã‚½ãƒ¼ã‚¹ã‚’è¿½åŠ " },
+            { ELanguage::German,   "FÃ¼ge die Quellen fÃ¼r die Erweiterungen des Spiels hinzu." },
             { ELanguage::French,   "Ajouter les fichiers pour les DLCs." },
-            { ELanguage::Spanish,  "Añade las fuentes para el DLC." },
+            { ELanguage::Spanish,  "AÃ±ade las fuentes para el DLC." },
             { ELanguage::Italian,  "Aggiungi le fonti per i DLC." }
         }
     },
@@ -420,18 +420,18 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Page_CheckSpace",
         {
             { ELanguage::English,  "The content will be installed to the program's folder.\n\n" },
-            { ELanguage::Japanese, "コンテンツはプログラムのフォルダに\nインストールされます\n" },
+            { ELanguage::Japanese, "ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã¯ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã®ãƒ•ã‚©ãƒ«ãƒ€ã«\nã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã•ã‚Œã¾ã™\n" },
             { ELanguage::German,   "Der Inhalt wird in dem Ordner des Programms installiert.\n" },
-            { ELanguage::French,   "Le contenu sera installé dans le même dossier que le programme.\n" },
-            { ELanguage::Spanish,  "El contenido será instalado a la carpeta del programa.\n\n" },
-            { ELanguage::Italian,  "Il contenuto verrà installato nella cartella di questo programma.\n\n" }
+            { ELanguage::French,   "Le contenu sera installÃ© dans le mÃªme dossier que le programme.\n" },
+            { ELanguage::Spanish,  "El contenido serÃ¡ instalado a la carpeta del programa.\n\n" },
+            { ELanguage::Italian,  "Il contenuto verrÃ  installato nella cartella di questo programma.\n\n" }
         }
     },
     {
         "Installer_Page_Installing",
         {
             { ELanguage::English,  "Please wait while the content is being installed..." },
-            { ELanguage::Japanese, "コンテンツのインストール中はお待ち\nください" },
+            { ELanguage::Japanese, "ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã®ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ä¸­ã¯ãŠå¾…ã¡\nãã ã•ã„" },
             { ELanguage::German,   "Bitte warten. Der Inhalt wird installiert..." },
             { ELanguage::French,   "Veuillez patienter pendant l'installation du contenu..." },
             { ELanguage::Spanish,  "Por favor, espera mientras el contenido se instala... " },
@@ -442,21 +442,21 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Page_InstallSucceeded",
         {
             { ELanguage::English,  "Installation complete!\nThis project is brought to you by:" },
-            { ELanguage::Japanese, "インストール完了！\nプロジェクト制作：" },
-            { ELanguage::German,   "Installation abgeschlossen!\nDieses Projekt wird präsentiert von:" },
-            { ELanguage::French,   "Installation terminée !\nCe projet vous est présenté\npar :" },
-            { ELanguage::Spanish,  "¡Instalación completada!\nEste proyecto ha sido posible gracias a:" },
-            { ELanguage::Italian,  "Installazione completata!\nQuesto progetto è stato creato da:" }
+            { ELanguage::Japanese, "ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«å®Œäº†ï¼\nãƒ—ãƒ­ã‚¸ã‚§ã‚¯ãƒˆåˆ¶ä½œï¼š" },
+            { ELanguage::German,   "Installation abgeschlossen!\nDieses Projekt wird prÃ¤sentiert von:" },
+            { ELanguage::French,   "Installation terminÃ©e !\nCe projet vous est prÃ©sentÃ©\npar :" },
+            { ELanguage::Spanish,  "Â¡InstalaciÃ³n completada!\nEste proyecto ha sido posible gracias a:" },
+            { ELanguage::Italian,  "Installazione completata!\nQuesto progetto Ã¨ stato creato da:" }
         }
     },
     {
         "Installer_Page_InstallFailed",
         {
             { ELanguage::English,  "Installation failed.\n\nError: " },
-            { ELanguage::Japanese, "インストールに失敗しました\n\nエラー： " },
+            { ELanguage::Japanese, "ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã«å¤±æ•—ã—ã¾ã—ãŸ\n\nã‚¨ãƒ©ãƒ¼ï¼š " },
             { ELanguage::German,   "Installation fehlgeschlagen.\n\nFehler: " },
-            { ELanguage::French,   "L'installation a échoué.\n\nErreur : " },
-            { ELanguage::Spanish,  "La instalación falló.\n\nError: " },
+            { ELanguage::French,   "L'installation a Ã©chouÃ©.\n\nErreur : " },
+            { ELanguage::Spanish,  "La instalaciÃ³n fallÃ³.\n\nError: " },
             { ELanguage::Italian,  "Installazione fallita.\n\nErrore: " }
         }
     },
@@ -464,7 +464,7 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Step_Game",
         {
             { ELanguage::English,  "GAME" },
-            { ELanguage::Japanese, "ゲーム" },
+            { ELanguage::Japanese, "ã‚²ãƒ¼ãƒ " },
             { ELanguage::German,   "SPIEL" },
             { ELanguage::French,   "JEU" },
             { ELanguage::Spanish,  "JUEGO" },
@@ -475,9 +475,9 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Step_RequiredSpace",
         {
             { ELanguage::English,  "Required space: %2.2f GiB" },
-            { ELanguage::Japanese, "必要な容量: %2.2f GiB" },
-            { ELanguage::German,   "Benötigter Speicherplatz:\n%2.2f GiB" },
-            { ELanguage::French,   "Espace nécessaire :\n%2.2f Gio" },
+            { ELanguage::Japanese, "å¿…è¦ãªå®¹é‡: %2.2f GiB" },
+            { ELanguage::German,   "BenÃ¶tigter Speicherplatz:\n%2.2f GiB" },
+            { ELanguage::French,   "Espace nÃ©cessaire :\n%2.2f Gio" },
             { ELanguage::Spanish,  "Espacio necesario: %2.2f GiB" },
             { ELanguage::Italian,  "Spazio necessario: %2.2f GiB" }
         }
@@ -486,8 +486,8 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Step_AvailableSpace",
         {
             { ELanguage::English,  "Available space: %2.2f GiB" },
-            { ELanguage::Japanese, "使用可能な容量: %2.2f GiB" },
-            { ELanguage::German,   "Verfügbarer Speicherplatz:\n%2.2f GiB" },
+            { ELanguage::Japanese, "ä½¿ç”¨å¯èƒ½ãªå®¹é‡: %2.2f GiB" },
+            { ELanguage::German,   "VerfÃ¼gbarer Speicherplatz:\n%2.2f GiB" },
             { ELanguage::French,   "Espace disponible :\n%2.2f Gio" },
             { ELanguage::Spanish,  "Espacio disponible: %2.2f GiB" },
             { ELanguage::Italian,  "Spazio disponibile: %2.2f GiB" }
@@ -497,7 +497,7 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Button_Next",
         {
             { ELanguage::English,  "NEXT" },
-            { ELanguage::Japanese, "次へ" },
+            { ELanguage::Japanese, "æ¬¡ã¸" },
             { ELanguage::German,   "WEITER" },
             { ELanguage::French,   "SUIVANT" },
             { ELanguage::Spanish,  "SIGUIENTE" },
@@ -508,8 +508,8 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Button_Skip",
         {
             { ELanguage::English,  "SKIP" },
-            { ELanguage::Japanese, "スキップ" },
-            { ELanguage::German,   "ÜBERSPRINGEN" },
+            { ELanguage::Japanese, "ã‚¹ã‚­ãƒƒãƒ—" },
+            { ELanguage::German,   "ÃœBERSPRINGEN" },
             { ELanguage::French,   "IGNORER" },
             { ELanguage::Spanish,  "SALTAR" },
             { ELanguage::Italian,  "SALTA" }
@@ -519,9 +519,9 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Button_Retry",
         {
             { ELanguage::English,  "RETRY" },
-            { ELanguage::Japanese, "リトライ" },
+            { ELanguage::Japanese, "ãƒªãƒˆãƒ©ã‚¤" },
             { ELanguage::German,   "ERNEUT VERSUCHEN" },
-            { ELanguage::French,   "RÉESSAYER" },
+            { ELanguage::French,   "RÃ‰ESSAYER" },
             { ELanguage::Spanish,  "REINTENTAR" },
             { ELanguage::Italian,  "RIPROVA" }
         }
@@ -530,10 +530,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Button_AddFiles",
         {
             { ELanguage::English,  "ADD FILES" },
-            { ELanguage::Japanese, "ファイルを追加" },
-            { ELanguage::German,   "DATEIEN HINZUFÜGEN" },
+            { ELanguage::Japanese, "ãƒ•ã‚¡ã‚¤ãƒ«ã‚’è¿½åŠ " },
+            { ELanguage::German,   "DATEIEN HINZUFÃœGEN" },
             { ELanguage::French,   "AJOUTER DES FICHIERS" },
-            { ELanguage::Spanish,  "AÑADIR ARCHIVOS" },
+            { ELanguage::Spanish,  "AÃ‘ADIR ARCHIVOS" },
             { ELanguage::Italian,  "AGGIUNGI FILE" }
         }
     },
@@ -541,10 +541,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Button_AddFolder",
         {
             { ELanguage::English,  "ADD FOLDER" },
-            { ELanguage::Japanese, "フォルダを追加" },
-            { ELanguage::German,   "ORDNER HINZUFÜGEN" },
+            { ELanguage::Japanese, "ãƒ•ã‚©ãƒ«ãƒ€ã‚’è¿½åŠ " },
+            { ELanguage::German,   "ORDNER HINZUFÃœGEN" },
             { ELanguage::French,   "AJOUTER UN DOSSIER" },
-            { ELanguage::Spanish,  "AÑADIR CARPETA" },
+            { ELanguage::Spanish,  "AÃ‘ADIR CARPETA" },
             { ELanguage::Italian,  "AGGIUNGI CARTELLA" }
         }
     },
@@ -553,10 +553,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Message_InvalidFilesList",
         {
             { ELanguage::English,  "The following selected files are invalid:" },
-            { ELanguage::Japanese, "選択した次のファイルは無効です：" },
-            { ELanguage::German,   "Die folgenden Dateien sind ungültig:" },
+            { ELanguage::Japanese, "é¸æŠžã—ãŸæ¬¡ã®ãƒ•ã‚¡ã‚¤ãƒ«ã¯ç„¡åŠ¹ã§ã™ï¼š" },
+            { ELanguage::German,   "Die folgenden Dateien sind ungÃ¼ltig:" },
             { ELanguage::French,   "Les fichiers suivants ne sont pas valides :" },
-            { ELanguage::Spanish,  "Los siguientes archivos no son válidos:" },
+            { ELanguage::Spanish,  "Los siguientes archivos no son vÃ¡lidos:" },
             { ELanguage::Italian,  "I seguenti file non sono validi:" }
         }
     },
@@ -565,10 +565,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Message_InvalidFiles",
         {
             { ELanguage::English,  "Some of the files that have\nbeen provided are not valid.\n\nPlease make sure all the\nspecified files are correct\nand try again." },
-            { ELanguage::Japanese, "提供されたファイルの一部が有効ではありません\n指定されたファイルがすべて正しいことを確認して\nもう一度お試しください" },
-            { ELanguage::German,   "Einige Dateien, die bereitgestellt\nwurden sind ungültig.\n\nBitte stelle sicher, dass\ndie angegebenen Dateien korrekt\nsind und versuche es erneut." },
-            { ELanguage::French,   "Certains fichiers fournis ne\nsont pas valides.\n\nVeuillez vous assurer que tous\nles fichiers spécifiés sont\ncorrects et réessayez." },
-            { ELanguage::Spanish,  "Algunos de los archivos\nseleccionados no son válidos.\n\nPor favor, asegúrate de que\ntodos los archivos son correctos\ne inténtalo de nuevo.\n" },
+            { ELanguage::Japanese, "æä¾›ã•ã‚ŒãŸãƒ•ã‚¡ã‚¤ãƒ«ã®ä¸€éƒ¨ãŒæœ‰åŠ¹ã§ã¯ã‚ã‚Šã¾ã›ã‚“\næŒ‡å®šã•ã‚ŒãŸãƒ•ã‚¡ã‚¤ãƒ«ãŒã™ã¹ã¦æ­£ã—ã„ã“ã¨ã‚’ç¢ºèªã—ã¦\nã‚‚ã†ä¸€åº¦ãŠè©¦ã—ãã ã•ã„" },
+            { ELanguage::German,   "Einige Dateien, die bereitgestellt\nwurden sind ungÃ¼ltig.\n\nBitte stelle sicher, dass\ndie angegebenen Dateien korrekt\nsind und versuche es erneut." },
+            { ELanguage::French,   "Certains fichiers fournis ne\nsont pas valides.\n\nVeuillez vous assurer que tous\nles fichiers spÃ©cifiÃ©s sont\ncorrects et rÃ©essayez." },
+            { ELanguage::Spanish,  "Algunos de los archivos\nseleccionados no son vÃ¡lidos.\n\nPor favor, asegÃºrate de que\ntodos los archivos son correctos\ne intÃ©ntalo de nuevo.\n" },
             { ELanguage::Italian,  "Alcuni dei file che sono stati\nselezionati non sono validi.\n\nAssicurati che tutti\ni file sono quelli corretti\ne riprova." }
         }
     },
@@ -577,9 +577,9 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Message_WrongGame",
         {
             { ELanguage::English,  "WRONG GAME DETECTED" },
-            { ELanguage::Japanese, "異なるゲームが検出されました" },
+            { ELanguage::Japanese, "ç•°ãªã‚‹ã‚²ãƒ¼ãƒ ãŒæ¤œå‡ºã•ã‚Œã¾ã—ãŸ" },
             { ELanguage::German,   "FALSCHES SPIEL ERKANNT" },
-            { ELanguage::French,   "MAUVAIS JEU DÉTECTÉ" },
+            { ELanguage::French,   "MAUVAIS JEU DÃ‰TECTÃ‰" },
             { ELanguage::Spanish,  "JUEGO INCORRECTO DETECTADO" },
             { ELanguage::Italian,  "GIOCO SBAGLIATO RILEVATO" }
         }
@@ -589,10 +589,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Message_WrongRegion",
         {
             { ELanguage::English,  "WRONG REGION DETECTED\n\nThis version of the game is from\na region that is not supported.\n\nPlease use the NTSC-U (US) version\nof Grand Theft Auto IV." },
-            { ELanguage::Japanese, "非対応の地域版です\n\nこのゲームのバージョンは\nサポートされていない地域のものです\n\nグランド・セフト・オート IV の\nNTSC-U（US）版をご使用ください" },
-            { ELanguage::German,   "FALSCHE REGION ERKANNT\n\nDiese Version des Spiels stammt\naus einer nicht unterstützten Region.\n\nBitte verwende die NTSC-U (US)\nVersion von Grand Theft Auto IV." },
-            { ELanguage::French,   "MAUVAISE RÉGION DÉTECTÉE\n\nCette version du jeu provient\nd'une région non supportée.\n\nVeuillez utiliser la version NTSC-U (US)\nde Grand Theft Auto IV." },
-            { ELanguage::Spanish,  "REGIÓN INCORRECTA DETECTADA\n\nEsta versión del juego es de\nuna región no compatible.\n\nPor favor, usa la versión NTSC-U (US)\nde Grand Theft Auto IV." },
+            { ELanguage::Japanese, "éžå¯¾å¿œã®åœ°åŸŸç‰ˆã§ã™\n\nã“ã®ã‚²ãƒ¼ãƒ ã®ãƒãƒ¼ã‚¸ãƒ§ãƒ³ã¯\nã‚µãƒãƒ¼ãƒˆã•ã‚Œã¦ã„ãªã„åœ°åŸŸã®ã‚‚ã®ã§ã™\n\nã‚°ãƒ©ãƒ³ãƒ‰ãƒ»ã‚»ãƒ•ãƒˆãƒ»ã‚ªãƒ¼ãƒˆ IV ã®\nNTSC-Uï¼ˆUSï¼‰ç‰ˆã‚’ã”ä½¿ç”¨ãã ã•ã„" },
+            { ELanguage::German,   "FALSCHE REGION ERKANNT\n\nDiese Version des Spiels stammt\naus einer nicht unterstÃ¼tzten Region.\n\nBitte verwende die NTSC-U (US)\nVersion von Grand Theft Auto IV." },
+            { ELanguage::French,   "MAUVAISE RÃ‰GION DÃ‰TECTÃ‰E\n\nCette version du jeu provient\nd'une rÃ©gion non supportÃ©e.\n\nVeuillez utiliser la version NTSC-U (US)\nde Grand Theft Auto IV." },
+            { ELanguage::Spanish,  "REGIÃ“N INCORRECTA DETECTADA\n\nEsta versiÃ³n del juego es de\nuna regiÃ³n no compatible.\n\nPor favor, usa la versiÃ³n NTSC-U (US)\nde Grand Theft Auto IV." },
             { ELanguage::Italian,  "REGIONE SBAGLIATA RILEVATA\n\nQuesta versione del gioco proviene\nda una regione non supportata.\n\nUtilizza la versione NTSC-U (US)\ndi Grand Theft Auto IV." }
         }
     },
@@ -601,9 +601,9 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Message_DetectedRegion",
         {
             { ELanguage::English,  "Detected" },
-            { ELanguage::Japanese, "検出された地域" },
+            { ELanguage::Japanese, "æ¤œå‡ºã•ã‚ŒãŸåœ°åŸŸ" },
             { ELanguage::German,   "Erkannt" },
-            { ELanguage::French,   "Détectée" },
+            { ELanguage::French,   "DÃ©tectÃ©e" },
             { ELanguage::Spanish,  "Detectada" },
             { ELanguage::Italian,  "Rilevata" }
         }
@@ -613,7 +613,7 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Message_RequiredRegion",
         {
             { ELanguage::English,  "Required" },
-            { ELanguage::Japanese, "必要な地域" },
+            { ELanguage::Japanese, "å¿…è¦ãªåœ°åŸŸ" },
             { ELanguage::German,   "Erforderlich" },
             { ELanguage::French,   "Requise" },
             { ELanguage::Spanish,  "Requerida" },
@@ -625,10 +625,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Message_FilePickerTutorial",
         {
             { ELanguage::English,  "Select a digital dump with\ncontent from the game.\n\nThese files can be obtained from\nyour Xbox 360 hard drive by\nfollowing the instructions on\nthe GitHub page.\n\nFor choosing a folder with extracted\nand unmodified game files, use\nthe \"Add Folder\" option instead." },
-            { ELanguage::Japanese, "ゲームのコンテンツを含む デジタルダンプを選択してください\n\nこれらのファイルは GitHubページの指示に従って\nXbox 360ハードドライブから取得できます\n\n抽出された変更されていない\nゲームファイルを含むフォルダーを選択するには\n代わりに「フォルダの追加」オプションを使用してください" },
-            { ELanguage::German,   "Wähle einen digitalen Dump von dem Spiel.\n\nDie Dateien können über die Festplatte deiner\nXbox 360 erlangt werden.\nFolge hierfür den Anweisungen auf der GitHub Seite.\n\nUm einen Ordner mit unmodifizierten Spieldateien auszuwählen, benutze die \"Ordner Hinzufügen\" Option stattdessen." },
-            { ELanguage::French,   "Sélectionnez une copie\ndématérialisée avec le contenu du\njeu de base.\n\nCes fichiers peuvent être obtenus\nà partir du disque dur de votre\nXbox 360 en suivant les\ninstructions de la page GitHub.\n\nPour choisir un dossier contenant\nles fichiers de jeu extraits et\nnon modifiés, utilisez plutôt\nl'option \"Ajouter un dossier\"." },
-            { ELanguage::Spanish,  "Selecciona una copia digital\ncon contenido del juego.\n\nPuedes obtener los archivos\nde tu disco duro de Xbox 360\nsiguiendo las instrucciones de\nla página de GitHub.\n\nPara elegir una carpeta con\narchivos extraídos sin modificar,\nutiliza la opción \"Añadir Carpeta\"." },
+            { ELanguage::Japanese, "ã‚²ãƒ¼ãƒ ã®ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã‚’å«ã‚€ ãƒ‡ã‚¸ã‚¿ãƒ«ãƒ€ãƒ³ãƒ—ã‚’é¸æŠžã—ã¦ãã ã•ã„\n\nã“ã‚Œã‚‰ã®ãƒ•ã‚¡ã‚¤ãƒ«ã¯ GitHubãƒšãƒ¼ã‚¸ã®æŒ‡ç¤ºã«å¾“ã£ã¦\nXbox 360ãƒãƒ¼ãƒ‰ãƒ‰ãƒ©ã‚¤ãƒ–ã‹ã‚‰å–å¾—ã§ãã¾ã™\n\næŠ½å‡ºã•ã‚ŒãŸå¤‰æ›´ã•ã‚Œã¦ã„ãªã„\nã‚²ãƒ¼ãƒ ãƒ•ã‚¡ã‚¤ãƒ«ã‚’å«ã‚€ãƒ•ã‚©ãƒ«ãƒ€ãƒ¼ã‚’é¸æŠžã™ã‚‹ã«ã¯\nä»£ã‚ã‚Šã«ã€Œãƒ•ã‚©ãƒ«ãƒ€ã®è¿½åŠ ã€ã‚ªãƒ—ã‚·ãƒ§ãƒ³ã‚’ä½¿ç”¨ã—ã¦ãã ã•ã„" },
+            { ELanguage::German,   "WÃ¤hle einen digitalen Dump von dem Spiel.\n\nDie Dateien kÃ¶nnen Ã¼ber die Festplatte deiner\nXbox 360 erlangt werden.\nFolge hierfÃ¼r den Anweisungen auf der GitHub Seite.\n\nUm einen Ordner mit unmodifizierten Spieldateien auszuwÃ¤hlen, benutze die \"Ordner HinzufÃ¼gen\" Option stattdessen." },
+            { ELanguage::French,   "SÃ©lectionnez une copie\ndÃ©matÃ©rialisÃ©e avec le contenu du\njeu de base.\n\nCes fichiers peuvent Ãªtre obtenus\nÃ  partir du disque dur de votre\nXbox 360 en suivant les\ninstructions de la page GitHub.\n\nPour choisir un dossier contenant\nles fichiers de jeu extraits et\nnon modifiÃ©s, utilisez plutÃ´t\nl'option \"Ajouter un dossier\"." },
+            { ELanguage::Spanish,  "Selecciona una copia digital\ncon contenido del juego.\n\nPuedes obtener los archivos\nde tu disco duro de Xbox 360\nsiguiendo las instrucciones de\nla pÃ¡gina de GitHub.\n\nPara elegir una carpeta con\narchivos extraÃ­dos sin modificar,\nutiliza la opciÃ³n \"AÃ±adir Carpeta\"." },
             { ELanguage::Italian,  "Seleziona una copia digitale\ncon i contenuti del gioco.\n\nQuesti file possono essere ottenuti\ndall'hard drive della tua Xbox 360\nseguendo le istruzioni\nsulla pagina GitHub.\n\nPer selezionare una cartella\ncon file estratti e non modificati\nusa l'opzione \"Aggiungi cartella\"." }
         }
     },
@@ -637,10 +637,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Message_FolderPickerTutorial",
         {
             { ELanguage::English,  "Select a folder that contains the\nunmodified files that have been\nextracted from the game.\n\nThese files can be obtained from\nyour Xbox 360 hard drive by\nfollowing the instructions on\nthe GitHub page.\n\nFor choosing a digital dump,\nuse the \"Add Files\" option instead." },
-            { ELanguage::Japanese, "ゲームから抽出された変更されていない\nファイルを含むフォルダを選択してください\n\nこれらのファイルは GitHubページの指示に従って\nXbox 360ハードドライブから取得できます\n\nデジタルダンプを選択するには\n代わりに「ファイルの追加」オプションを使用してください" },
-            { ELanguage::German,   "Wähle einen Ordner, der unmodifizierte Dateien, die vom Spiel extrahiert wurden enthält.\n\nDie Dateien können über die Festplatte deiner\nXbox 360 erlangt werden.\nFolge hierfür den Anweisungen auf der GitHub Seite.\n\nUm einen digitalen Dump auszuwählen, benutze die \"Datei Hinzufügen\" Option stattdessen." },
-            { ELanguage::French,   "Sélectionnez un dossier contenant\nles fichiers extraits du jeu de\nbase.\n\nCes fichiers peuvent être obtenus\nà partir du disque dur de votre\nXbox 360 en suivant les\ninstructions de la page GitHub.\n\nPour choisir une copie\ndématérialisée, utilisez plutôt\nl'option \"Ajouter des fichiers\"." },
-            { ELanguage::Spanish,  "Selecciona una carpeta que\ncontenga los archivos sin\nmodificar extraídos del juego.\n\nPuedes obtener los archivos\nde tu disco duro de Xbox 360\nsiguiendo las instrucciones de\nla página de GitHub.\n\nPara elegir una copia digital,\nutiliza la opción \"Añadir Archivos\"." },
+            { ELanguage::Japanese, "ã‚²ãƒ¼ãƒ ã‹ã‚‰æŠ½å‡ºã•ã‚ŒãŸå¤‰æ›´ã•ã‚Œã¦ã„ãªã„\nãƒ•ã‚¡ã‚¤ãƒ«ã‚’å«ã‚€ãƒ•ã‚©ãƒ«ãƒ€ã‚’é¸æŠžã—ã¦ãã ã•ã„\n\nã“ã‚Œã‚‰ã®ãƒ•ã‚¡ã‚¤ãƒ«ã¯ GitHubãƒšãƒ¼ã‚¸ã®æŒ‡ç¤ºã«å¾“ã£ã¦\nXbox 360ãƒãƒ¼ãƒ‰ãƒ‰ãƒ©ã‚¤ãƒ–ã‹ã‚‰å–å¾—ã§ãã¾ã™\n\nãƒ‡ã‚¸ã‚¿ãƒ«ãƒ€ãƒ³ãƒ—ã‚’é¸æŠžã™ã‚‹ã«ã¯\nä»£ã‚ã‚Šã«ã€Œãƒ•ã‚¡ã‚¤ãƒ«ã®è¿½åŠ ã€ã‚ªãƒ—ã‚·ãƒ§ãƒ³ã‚’ä½¿ç”¨ã—ã¦ãã ã•ã„" },
+            { ELanguage::German,   "WÃ¤hle einen Ordner, der unmodifizierte Dateien, die vom Spiel extrahiert wurden enthÃ¤lt.\n\nDie Dateien kÃ¶nnen Ã¼ber die Festplatte deiner\nXbox 360 erlangt werden.\nFolge hierfÃ¼r den Anweisungen auf der GitHub Seite.\n\nUm einen digitalen Dump auszuwÃ¤hlen, benutze die \"Datei HinzufÃ¼gen\" Option stattdessen." },
+            { ELanguage::French,   "SÃ©lectionnez un dossier contenant\nles fichiers extraits du jeu de\nbase.\n\nCes fichiers peuvent Ãªtre obtenus\nÃ  partir du disque dur de votre\nXbox 360 en suivant les\ninstructions de la page GitHub.\n\nPour choisir une copie\ndÃ©matÃ©rialisÃ©e, utilisez plutÃ´t\nl'option \"Ajouter des fichiers\"." },
+            { ELanguage::Spanish,  "Selecciona una carpeta que\ncontenga los archivos sin\nmodificar extraÃ­dos del juego.\n\nPuedes obtener los archivos\nde tu disco duro de Xbox 360\nsiguiendo las instrucciones de\nla pÃ¡gina de GitHub.\n\nPara elegir una copia digital,\nutiliza la opciÃ³n \"AÃ±adir Archivos\"." },
             { ELanguage::Italian,  "Seleziona una cartella che contiene\ni file non modificati che sono stati\nestratti dal gioco.\n\nQuesti file possono essere ottenuti\ndall'hard drive della tua Xbox 360\nseguendo le istruzioni\nsulla pagina GitHub.\n\nPer selezionare una copia digitale\nusa l'opzione \"Aggiungi file\"." }
         }
     },
@@ -649,10 +649,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Message_TitleMissingDLC",
         {
             { ELanguage::English,  "This will restart the game to\nallow you to install any DLC\nthat you are missing.\n\nWould you like to install missing\ncontent?" },
-            { ELanguage::Japanese, "これによりゲームが再起動し不足しているDLCを\nインストールできるようになります\n\n不足しているコンテンツを\nインストールしますか？" },
-            { ELanguage::German,   "Das Spiel wird neu gestartet\num die Installation einer fehlenden\nErweiterung zu ermöglichen.\n\nMöchtest du den fehlenden\nInhalt installieren?" },
-            { ELanguage::French,   "Cela redémarrera le jeu pour vous\npermettre d'installer les DLC\nmanquants.\n\nSouhaitez-vous installer le\ncontenu manquant ?" },
-            { ELanguage::Spanish,  "Esta opción reiniciará el juego\npara permitirte instalar los DLC\nque falten.\n\n¿Quieres instalar el contenido\nque falta?" },
+            { ELanguage::Japanese, "ã“ã‚Œã«ã‚ˆã‚Šã‚²ãƒ¼ãƒ ãŒå†èµ·å‹•ã—ä¸è¶³ã—ã¦ã„ã‚‹DLCã‚’\nã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã§ãã‚‹ã‚ˆã†ã«ãªã‚Šã¾ã™\n\nä¸è¶³ã—ã¦ã„ã‚‹ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã‚’\nã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã—ã¾ã™ã‹ï¼Ÿ" },
+            { ELanguage::German,   "Das Spiel wird neu gestartet\num die Installation einer fehlenden\nErweiterung zu ermÃ¶glichen.\n\nMÃ¶chtest du den fehlenden\nInhalt installieren?" },
+            { ELanguage::French,   "Cela redÃ©marrera le jeu pour vous\npermettre d'installer les DLC\nmanquants.\n\nSouhaitez-vous installer le\ncontenu manquant ?" },
+            { ELanguage::Spanish,  "Esta opciÃ³n reiniciarÃ¡ el juego\npara permitirte instalar los DLC\nque falten.\n\nÂ¿Quieres instalar el contenido\nque falta?" },
             { ELanguage::Italian,  "Questa opzione riavviera il gioco\nper farti installare qualsiasi DLC\nche non hai installato.\n\nVuoi installare i DLC mancanti?" }
         }
     },
@@ -661,11 +661,11 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Message_Title",
         {
             { ELanguage::English,  "This restarts the game to\nallow you to install any DLC\nthat you may be missing.\n\nYou are not currently\nmissing any DLC.\n\nWould you like to proceed\nanyway?" },
-            { ELanguage::Japanese, "これによりゲームが再起動され\n不足しているDLCを\nインストールできるようになります\n\n現在 不足しているDLCはありません\n\nそれでも続行しますか？" },
-            { ELanguage::German,   "Das Spiel wird neu gestartet\num die Installation einer fehlenden\nErweiterung zu ermöglichen.\n\nEs kann keine weitere Erweiterung\ninstalliert werden.\n\nMöchtest du trotzdem fortfahren?" },
-            { ELanguage::French,   "Cela redémarrera le jeu pour vous\npermettre d'installer les DLC\nmanquants.\n\nIl ne vous manque aucun DLC.\n\nVoulez-vous quand même continuer ?" },
-            { ELanguage::Spanish,  "Esto reiniciará el juego\npara permitirte instalar\nlos DLC que falten.\n\nActualmente, no falta ningún\nDLC por instalarse.\n\n¿Quieres continuar de todos\nmodos?" },
-            { ELanguage::Italian,  "Questa opzione riavviera il gioco\nper farti installare qualsiasi DLC\nche non hai installato.\n\nHai già installato tutti i DLC.\n\nVuoi procedere comunque?" }
+            { ELanguage::Japanese, "ã“ã‚Œã«ã‚ˆã‚Šã‚²ãƒ¼ãƒ ãŒå†èµ·å‹•ã•ã‚Œ\nä¸è¶³ã—ã¦ã„ã‚‹DLCã‚’\nã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã§ãã‚‹ã‚ˆã†ã«ãªã‚Šã¾ã™\n\nç¾åœ¨ ä¸è¶³ã—ã¦ã„ã‚‹DLCã¯ã‚ã‚Šã¾ã›ã‚“\n\nãã‚Œã§ã‚‚ç¶šè¡Œã—ã¾ã™ã‹ï¼Ÿ" },
+            { ELanguage::German,   "Das Spiel wird neu gestartet\num die Installation einer fehlenden\nErweiterung zu ermÃ¶glichen.\n\nEs kann keine weitere Erweiterung\ninstalliert werden.\n\nMÃ¶chtest du trotzdem fortfahren?" },
+            { ELanguage::French,   "Cela redÃ©marrera le jeu pour vous\npermettre d'installer les DLC\nmanquants.\n\nIl ne vous manque aucun DLC.\n\nVoulez-vous quand mÃªme continuer ?" },
+            { ELanguage::Spanish,  "Esto reiniciarÃ¡ el juego\npara permitirte instalar\nlos DLC que falten.\n\nActualmente, no falta ningÃºn\nDLC por instalarse.\n\nÂ¿Quieres continuar de todos\nmodos?" },
+            { ELanguage::Italian,  "Questa opzione riavviera il gioco\nper farti installare qualsiasi DLC\nche non hai installato.\n\nHai giÃ  installato tutti i DLC.\n\nVuoi procedere comunque?" }
         }
     },
     {
@@ -673,10 +673,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Message_Quit",
         {
             { ELanguage::English,  "Exit the installer.\nOK?" },
-            { ELanguage::Japanese, "インストーラーを終了します\nよろしいですか？" },
+            { ELanguage::Japanese, "ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ©ãƒ¼ã‚’çµ‚äº†ã—ã¾ã™\nã‚ˆã‚ã—ã„ã§ã™ã‹ï¼Ÿ" },
             { ELanguage::German,   "Die Installation verlassen.\nOK?" },
             { ELanguage::French,   "Quitter l'installateur.\nOK ?" },
-            { ELanguage::Spanish,  "¿Salir del instalador?" },
+            { ELanguage::Spanish,  "Â¿Salir del instalador?" },
             { ELanguage::Italian,  "Esci dall'installatore.\nOK?" }
         }
     },
@@ -685,10 +685,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Installer_Message_Cancel",
         {
             { ELanguage::English,  "Cancel the installation.\nOK?" },
-            { ELanguage::Japanese, "インストールをキャンセルします\nよろしいですか？" },
+            { ELanguage::Japanese, "ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã‚’ã‚­ãƒ£ãƒ³ã‚»ãƒ«ã—ã¾ã™\nã‚ˆã‚ã—ã„ã§ã™ã‹ï¼Ÿ" },
             { ELanguage::German,   "Die Installation abbrechen.\nOK?" },
             { ELanguage::French,   "Annuler l'installation.\nOK ?" },
-            { ELanguage::Spanish,  "¿Cancelar la instalación?" },
+            { ELanguage::Spanish,  "Â¿Cancelar la instalaciÃ³n?" },
             { ELanguage::Italian,  "Annulla l'installazione.\nOK?" }
         }
     },
@@ -697,10 +697,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Title_Message_Quit",
         {
             { ELanguage::English,  "Exit the game.\nOK?" },
-            { ELanguage::Japanese, "ゲームを終了します\nよろしいですか？" },
+            { ELanguage::Japanese, "ã‚²ãƒ¼ãƒ ã‚’çµ‚äº†ã—ã¾ã™\nã‚ˆã‚ã—ã„ã§ã™ã‹ï¼Ÿ" },
             { ELanguage::German,   "Das Spiel verlassen.\nOK?" },
             { ELanguage::French,   "Quitter le jeu.\nOK ?" },
-            { ELanguage::Spanish,  "¿Salir del juego?" },
+            { ELanguage::Spanish,  "Â¿Salir del juego?" },
             { ELanguage::Italian,  "Esci dal gioco.\nOK?" }
         }
     },
@@ -710,10 +710,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Title_Message_AchievementDataCorrupt",
         {
             { ELanguage::English,  "The achievement data appears to be\ncorrupted and cannot be loaded.\n\nProceeding from this point will\nclear your achievement data." },
-            { ELanguage::Japanese, "実績データが破損しているため\n読み込むことができません\n\nこの先に進むと実績データが\n消去されます" },
-            { ELanguage::German,   "Die Erfolgsdaten sind möglicherweise\nfehlerhaft und können nicht\ngeladen werden.\n\nDurch das Fortfahren werden\ndeine bisherigen Erfolgsdaten gelöscht." },
-            { ELanguage::French,   "Les données des succès semblent être\nendommagées et ne peuvent être\nchargées.\n\nSi vous continuez, vos données\nseront écrasées." },
-            { ELanguage::Spanish,  "Los datos de logros parecen estar\ncorruptos y no pueden cargarse.\n\nContinuar a partir de este punto\neliminará los datos de logros." },
+            { ELanguage::Japanese, "å®Ÿç¸¾ãƒ‡ãƒ¼ã‚¿ãŒç ´æã—ã¦ã„ã‚‹ãŸã‚\nèª­ã¿è¾¼ã‚€ã“ã¨ãŒã§ãã¾ã›ã‚“\n\nã“ã®å…ˆã«é€²ã‚€ã¨å®Ÿç¸¾ãƒ‡ãƒ¼ã‚¿ãŒ\næ¶ˆåŽ»ã•ã‚Œã¾ã™" },
+            { ELanguage::German,   "Die Erfolgsdaten sind mÃ¶glicherweise\nfehlerhaft und kÃ¶nnen nicht\ngeladen werden.\n\nDurch das Fortfahren werden\ndeine bisherigen Erfolgsdaten gelÃ¶scht." },
+            { ELanguage::French,   "Les donnÃ©es des succÃ¨s semblent Ãªtre\nendommagÃ©es et ne peuvent Ãªtre\nchargÃ©es.\n\nSi vous continuez, vos donnÃ©es\nseront Ã©crasÃ©es." },
+            { ELanguage::Spanish,  "Los datos de logros parecen estar\ncorruptos y no pueden cargarse.\n\nContinuar a partir de este punto\neliminarÃ¡ los datos de logros." },
             { ELanguage::Italian,  "I file degli obiettivi sembrano danneggiati\ne non possono essere caricati.\n\nSe prosegui da questo punto\ni tuoi obiettivi verranno cancellati." }
         }
     },
@@ -723,10 +723,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Title_Message_AchievementDataIOError",
         {
             { ELanguage::English,  "The achievement data could not be loaded.\nYour achievements will not be saved." },
-            { ELanguage::Japanese, "実績データを読み込めませんでした\n実績は保存されません" },
+            { ELanguage::Japanese, "å®Ÿç¸¾ãƒ‡ãƒ¼ã‚¿ã‚’èª­ã¿è¾¼ã‚ã¾ã›ã‚“ã§ã—ãŸ\nå®Ÿç¸¾ã¯ä¿å­˜ã•ã‚Œã¾ã›ã‚“" },
             { ELanguage::German,   "Die Erfolgsdaten konnten nicht geladen werden.\nDeine Erfolge werden nicht gespeichert." },
-            { ELanguage::French,   "Les données des succès ne\npeuvent être chargées.\nVos succès ne seront pas\nsauvegardés." },
-            { ELanguage::Spanish,  "Los datos de logros no pueden cargarse.\nTus logros no serán guardados." },
+            { ELanguage::French,   "Les donnÃ©es des succÃ¨s ne\npeuvent Ãªtre chargÃ©es.\nVos succÃ¨s ne seront pas\nsauvegardÃ©s." },
+            { ELanguage::Spanish,  "Los datos de logros no pueden cargarse.\nTus logros no serÃ¡n guardados." },
             { ELanguage::Italian,  "I file degli obiettivi non possono essere caricati.\nI tuoi obiettivi non verranno salvati." }
         }
     },
@@ -734,21 +734,21 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Title_Message_UpdateAvailable",
         {
             { ELanguage::English,  "An update is available!\n\nWould you like to visit the\nreleases page to download it?" },
-            { ELanguage::Japanese, "アップデートが利用可能です\n\nリリースページにアクセスして\nダウンロードしますか？" },
-            { ELanguage::German,   "Ein Update ist verfügbar!\n\nMöchtest du die Release-Seite\nbesuchen um es herunterzuladen?" },
-            { ELanguage::French,   "Une mise à jour est disponible !\n\nVoulez-vous visiter la page\ndes mises à jour pour la\ntélécharger ?" },
-            { ELanguage::Spanish,  "¡Hay una actualización disponible!\n\n¿Quieres ir a la página\npara descargarla?" },
-            { ELanguage::Italian,  "È disponibile un aggiornamento!\n\nVuoi visitare la pagina releases\nper scaricarlo?" }
+            { ELanguage::Japanese, "ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆãŒåˆ©ç”¨å¯èƒ½ã§ã™\n\nãƒªãƒªãƒ¼ã‚¹ãƒšãƒ¼ã‚¸ã«ã‚¢ã‚¯ã‚»ã‚¹ã—ã¦\nãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰ã—ã¾ã™ã‹ï¼Ÿ" },
+            { ELanguage::German,   "Ein Update ist verfÃ¼gbar!\n\nMÃ¶chtest du die Release-Seite\nbesuchen um es herunterzuladen?" },
+            { ELanguage::French,   "Une mise Ã  jour est disponible !\n\nVoulez-vous visiter la page\ndes mises Ã  jour pour la\ntÃ©lÃ©charger ?" },
+            { ELanguage::Spanish,  "Â¡Hay una actualizaciÃ³n disponible!\n\nÂ¿Quieres ir a la pÃ¡gina\npara descargarla?" },
+            { ELanguage::Italian,  "Ãˆ disponibile un aggiornamento!\n\nVuoi visitare la pagina releases\nper scaricarlo?" }
         }
     },
     {
         "Video_BackendError",
         {
             { ELanguage::English,  "Unable to create a D3D12 (Windows) or Vulkan backend.\n\nPlease make sure that:\n\n- Your system meets the minimum requirements.\n- Your GPU drivers are up to date.\n- Your operating system is on the latest version available." },
-            { ELanguage::Japanese, "D3D12 (Windows)または\nVulkanバックエンドを作成できません\n\n次の点を確認してください：\n\n※システムが最小要件を満たしている\n※GPUドライバーが最新である\n※オペレーティングシステムが最新バージョンである" },
-            { ELanguage::German,   "Es ist nicht möglich, ein D3D12 (Windows) oder Vulkan-Backend zu erstellen.\n\nBitte stelle sicher, dass:\n\n- Dein System die Mindestanforderungen erfüllt.\n- Deine GPU-Treiber auf dem neuesten Stand sind.\n- Dein Betriebssystem auf der neuesten verfügbaren Version ist." },
-            { ELanguage::French,   "Impossible de créer un backend D3D12 (Windows) ou Vulkan.\n\nVeuillez vous assurer que :\n\n- Votre système répond aux critères minimums requis.\n- Les pilotes de votre processeur graphique sont à jour.\n- Votre système d'exploitation est à jour." },
-            { ELanguage::Spanish,  "No se puede crear un entorno de D3D12 (Windows) o de Vulkan.\n\nPor favor, asegúrate de que:\n\n- Tu equipo cumple con los requisitos mínimos.\n- Los drivers de tu tarjeta gráfica están actualizados.\n- Tu sistema operativo está actualizado a la última versión.\n" },
+            { ELanguage::Japanese, "D3D12 (Windows)ã¾ãŸã¯\nVulkanãƒãƒƒã‚¯ã‚¨ãƒ³ãƒ‰ã‚’ä½œæˆã§ãã¾ã›ã‚“\n\næ¬¡ã®ç‚¹ã‚’ç¢ºèªã—ã¦ãã ã•ã„ï¼š\n\nâ€»ã‚·ã‚¹ãƒ†ãƒ ãŒæœ€å°è¦ä»¶ã‚’æº€ãŸã—ã¦ã„ã‚‹\nâ€»GPUãƒ‰ãƒ©ã‚¤ãƒãƒ¼ãŒæœ€æ–°ã§ã‚ã‚‹\nâ€»ã‚ªãƒšãƒ¬ãƒ¼ãƒ†ã‚£ãƒ³ã‚°ã‚·ã‚¹ãƒ†ãƒ ãŒæœ€æ–°ãƒãƒ¼ã‚¸ãƒ§ãƒ³ã§ã‚ã‚‹" },
+            { ELanguage::German,   "Es ist nicht mÃ¶glich, ein D3D12 (Windows) oder Vulkan-Backend zu erstellen.\n\nBitte stelle sicher, dass:\n\n- Dein System die Mindestanforderungen erfÃ¼llt.\n- Deine GPU-Treiber auf dem neuesten Stand sind.\n- Dein Betriebssystem auf der neuesten verfÃ¼gbaren Version ist." },
+            { ELanguage::French,   "Impossible de crÃ©er un backend D3D12 (Windows) ou Vulkan.\n\nVeuillez vous assurer que :\n\n- Votre systÃ¨me rÃ©pond aux critÃ¨res minimums requis.\n- Les pilotes de votre processeur graphique sont Ã  jour.\n- Votre systÃ¨me d'exploitation est Ã  jour." },
+            { ELanguage::Spanish,  "No se puede crear un entorno de D3D12 (Windows) o de Vulkan.\n\nPor favor, asegÃºrate de que:\n\n- Tu equipo cumple con los requisitos mÃ­nimos.\n- Los drivers de tu tarjeta grÃ¡fica estÃ¡n actualizados.\n- Tu sistema operativo estÃ¡ actualizado a la Ãºltima versiÃ³n.\n" },
             { ELanguage::Italian,  "Impossibile creare un backend D3D12 (Windows) o Vulkan.\n\nAssicurati che:\n\n- Il tuo sistema soddisfi i requisiti minimi.\n- I driver della scheda grafica siano aggiornati.\n- Il tuo sistema operativo sia aggiornato." }
         }
     },
@@ -756,10 +756,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "System_Win32_MissingDLLs",
         {
             { ELanguage::English,  "The module \"%s\" could not be found.\n\nPlease make sure that:\n\n- You extracted this copy of Liberty Recompiled fully and not just the *.exe file.\n- You are not running Liberty Recompiled from a *.zip file." },
-            { ELanguage::Japanese, "モジュール\"%s\"が見つかりませんでした\n\n次の点を確認してください：\n\n※Liberty Recompiledの*.exeファイルだけを抽出していなく、 コピーを完全に抽出してること\n※Liberty Recompiledを*.zipファイルから実行していないこと" },
-            { ELanguage::German,   "Das Modul \"%s\" konnte nicht gefunden werden.\n\nBitte stelle sicher, dass:\n\n- Diese Kopie von Liberty Recompiled vollständig entpackt wurde und nicht nur die *.exe-Datei.\n- Liberty Recompiled nicht direkt aus einer *.zip-Datei ausgeführt wird." },
-            { ELanguage::French,   "Le module \"%s\" n'a pas pu être trouvé.\n\nVeuillez vous assurer que :\n\n- Vous avez extrait Liberty Recompiled dans son entièreté et pas seulement le fichier *.exe.\n- Vous n'exécutez pas Liberty Recompiled à partir d'un fichier *.zip." },
-            { ELanguage::Spanish,  "No se pudo encontrar el módulo \"%s\".\n\nAsegúrese de que:\n\n- Ha extraido esta copia de Liberty Recompiled por completo y no solo el archivo *.exe.\n- No está ejecutando Liberty Recompiled desde un archivo *.zip." },
+            { ELanguage::Japanese, "ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«\"%s\"ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ã§ã—ãŸ\n\næ¬¡ã®ç‚¹ã‚’ç¢ºèªã—ã¦ãã ã•ã„ï¼š\n\nâ€»Liberty Recompiledã®*.exeãƒ•ã‚¡ã‚¤ãƒ«ã ã‘ã‚’æŠ½å‡ºã—ã¦ã„ãªãã€ ã‚³ãƒ”ãƒ¼ã‚’å®Œå…¨ã«æŠ½å‡ºã—ã¦ã‚‹ã“ã¨\nâ€»Liberty Recompiledã‚’*.zipãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰å®Ÿè¡Œã—ã¦ã„ãªã„ã“ã¨" },
+            { ELanguage::German,   "Das Modul \"%s\" konnte nicht gefunden werden.\n\nBitte stelle sicher, dass:\n\n- Diese Kopie von Liberty Recompiled vollstÃ¤ndig entpackt wurde und nicht nur die *.exe-Datei.\n- Liberty Recompiled nicht direkt aus einer *.zip-Datei ausgefÃ¼hrt wird." },
+            { ELanguage::French,   "Le module \"%s\" n'a pas pu Ãªtre trouvÃ©.\n\nVeuillez vous assurer que :\n\n- Vous avez extrait Liberty Recompiled dans son entiÃ¨retÃ© et pas seulement le fichier *.exe.\n- Vous n'exÃ©cutez pas Liberty Recompiled Ã  partir d'un fichier *.zip." },
+            { ELanguage::Spanish,  "No se pudo encontrar el mÃ³dulo \"%s\".\n\nAsegÃºrese de que:\n\n- Ha extraido esta copia de Liberty Recompiled por completo y no solo el archivo *.exe.\n- No estÃ¡ ejecutando Liberty Recompiled desde un archivo *.zip." },
             { ELanguage::Italian,  "Impossibile trovare il modulo \"%s\".\n\nAssicurati che:\n\n- Hai estratto questa copia di Liberty Recompiled correttamente e non solo il file *.exe.\n- Non stai eseguendo Liberty Recompiled da un file *.zip." }
         }
     },
@@ -767,10 +767,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "System_MemoryAllocationFailed",
         {
             { ELanguage::English,  "Failed to allocate game memory.\n\nPlease make sure that:\n\n- You meet the minimum system requirements (8 GB).\n- Your page file is configured with at least 4-8 GB of virtual memory." },
-            { ELanguage::Japanese, "ゲームメモリの割り当てに失敗しました\n\n次の点を確認してください：\n\n※最小システム要件（8 GB）を満たしていること\n※ページファイルに少なくとも4～8 GBの仮想メモリが設定されていること" },
-            { ELanguage::German,   "Fehler beim Zuweisen des Spielspeichers.\n\nBitte stelle sicher, dass:\n\n- Die Mindestanforderungen für das System erfüllt sind (8 GB).\n- Die Auslagerungsdatei mit mindestens 4-8 GB virtuellem Speicher konfiguriert ist." },
-            { ELanguage::French,   "Échec d'allocation de la mémoire du jeu.\n\nVeuillez vous assurer que :\n\n- Vous disposez de la configuration minimale requise (8 Go).\n- Votre fichier d'échange est configuré avec au moins 4 à 8 Go de mémoire virtuelle." },
-            { ELanguage::Spanish,  "Fallo al asignar memoria del juego.\n\nPor favor, asegúrate de que:\n\n- Cumples los requisitos mínimos del sistema (8 GB).\n- Tu archivo de páginación está configurado con al menos 4 u 8 GB de memoria virtual." },
+            { ELanguage::Japanese, "ã‚²ãƒ¼ãƒ ãƒ¡ãƒ¢ãƒªã®å‰²ã‚Šå½“ã¦ã«å¤±æ•—ã—ã¾ã—ãŸ\n\næ¬¡ã®ç‚¹ã‚’ç¢ºèªã—ã¦ãã ã•ã„ï¼š\n\nâ€»æœ€å°ã‚·ã‚¹ãƒ†ãƒ è¦ä»¶ï¼ˆ8 GBï¼‰ã‚’æº€ãŸã—ã¦ã„ã‚‹ã“ã¨\nâ€»ãƒšãƒ¼ã‚¸ãƒ•ã‚¡ã‚¤ãƒ«ã«å°‘ãªãã¨ã‚‚4ï½ž8 GBã®ä»®æƒ³ãƒ¡ãƒ¢ãƒªãŒè¨­å®šã•ã‚Œã¦ã„ã‚‹ã“ã¨" },
+            { ELanguage::German,   "Fehler beim Zuweisen des Spielspeichers.\n\nBitte stelle sicher, dass:\n\n- Die Mindestanforderungen fÃ¼r das System erfÃ¼llt sind (8 GB).\n- Die Auslagerungsdatei mit mindestens 4-8 GB virtuellem Speicher konfiguriert ist." },
+            { ELanguage::French,   "Ã‰chec d'allocation de la mÃ©moire du jeu.\n\nVeuillez vous assurer que :\n\n- Vous disposez de la configuration minimale requise (8 Go).\n- Votre fichier d'Ã©change est configurÃ© avec au moins 4 Ã  8 Go de mÃ©moire virtuelle." },
+            { ELanguage::Spanish,  "Fallo al asignar memoria del juego.\n\nPor favor, asegÃºrate de que:\n\n- Cumples los requisitos mÃ­nimos del sistema (8 GB).\n- Tu archivo de pÃ¡ginaciÃ³n estÃ¡ configurado con al menos 4 u 8 GB de memoria virtual." },
             { ELanguage::Italian,  "Impossibile allocare la memoria per il gioco.\n\nAssicurati che:\n\n- Soddisfi i requisiti minimi di sistema (8 GB).\n- Il tuo file di paging sia configurato con almeno 4 o 8 GB di memoria virtuale." }
         }
     },
@@ -778,22 +778,22 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "IntegrityCheck_Success",
         {
             { ELanguage::English,  "Installation check has finished.\n\nAll files seem to be correct.\n\nThe game will now close. Remove the launch argument to play the game." },
-            { ELanguage::Japanese, "インストールチェックが終了しました\n\nすべてのファイルは正しいようです\n\nゲームは終了します、ゲームをプレイするには起動引数を削除してください" },
-            { ELanguage::German,  "Die Installation wurde überprüft.\n\nAlle Dateien scheinen korrekt zu sein.\n\nDas Spiel wird nun geschlossen. Entferne die Startoption, um das Spiel zu spielen." },
-            { ELanguage::French,  "La vérification de l'installation est terminée.\n\nTous les fichiers semblent corrects.\n\nL'application va maintenant se fermer. Retirez l'argument de lancement pour pouvoir lancer le jeu." },
-            { ELanguage::Spanish,  "La verificación de la instalación ha terminado.\n\nTodos los archivos parecen correctos.\n\nEl juego se cerrará ahora. Elimina el argumento de lanzamiento para jugar al juego." },
-            { ELanguage::Italian,  "La verifica dei file d'installazione è terminata.\n\nTutti i file sembrano corretti.\n\nIl gioco si chiuderà. Rimuovi l'argomento di avvio per poter giocare." }
+            { ELanguage::Japanese, "ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ãƒã‚§ãƒƒã‚¯ãŒçµ‚äº†ã—ã¾ã—ãŸ\n\nã™ã¹ã¦ã®ãƒ•ã‚¡ã‚¤ãƒ«ã¯æ­£ã—ã„ã‚ˆã†ã§ã™\n\nã‚²ãƒ¼ãƒ ã¯çµ‚äº†ã—ã¾ã™ã€ã‚²ãƒ¼ãƒ ã‚’ãƒ—ãƒ¬ã‚¤ã™ã‚‹ã«ã¯èµ·å‹•å¼•æ•°ã‚’å‰Šé™¤ã—ã¦ãã ã•ã„" },
+            { ELanguage::German,  "Die Installation wurde Ã¼berprÃ¼ft.\n\nAlle Dateien scheinen korrekt zu sein.\n\nDas Spiel wird nun geschlossen. Entferne die Startoption, um das Spiel zu spielen." },
+            { ELanguage::French,  "La vÃ©rification de l'installation est terminÃ©e.\n\nTous les fichiers semblent corrects.\n\nL'application va maintenant se fermer. Retirez l'argument de lancement pour pouvoir lancer le jeu." },
+            { ELanguage::Spanish,  "La verificaciÃ³n de la instalaciÃ³n ha terminado.\n\nTodos los archivos parecen correctos.\n\nEl juego se cerrarÃ¡ ahora. Elimina el argumento de lanzamiento para jugar al juego." },
+            { ELanguage::Italian,  "La verifica dei file d'installazione Ã¨ terminata.\n\nTutti i file sembrano corretti.\n\nIl gioco si chiuderÃ . Rimuovi l'argomento di avvio per poter giocare." }
         }
     },
     {
         "IntegrityCheck_Failed",
         {
             { ELanguage::English,  "Installation check has failed.\n\nError: %s\n\nThe game will now close. Try reinstalling the game by using the --install launch argument." },
-            { ELanguage::Japanese, "インストールチェックに失敗しました\n\nエラー：%s\n\nゲームは終了します、--install 起動引数を使用してゲームを再インストールしてください" },
-            { ELanguage::German,  "Die Installationsprüfung ist fehlgeschlagen.\n\nFehler: %s\n\nDas Spiel wird nun geschlossen. Versuche das Spiel durch Verwendung der Startoption --install neu zu installieren." },
-            { ELanguage::French,  "La vérification de l'installation a échoué.\n\nErreur : %s\n\nL'application va maintenant se fermer. Essayez de réinstaller le jeu en utilisant l'argument de lancement --install." },
-            { ELanguage::Spanish,  "La verificación de la instalación ha fallado.\n\nError: %s\n\nEl juego se cerrará ahora. Intenta reinstalar el juego utilizando el argumento de lanzamiento --install." },
-            { ELanguage::Italian,  "La verifica dei file d'installazione non è andata a buon fine.\n\nErrore: %s\n\nIl gioco si chiuderà. Prova a reinstallare il gioco utilizzando l'argomento di avvio --install." }
+            { ELanguage::Japanese, "ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ãƒã‚§ãƒƒã‚¯ã«å¤±æ•—ã—ã¾ã—ãŸ\n\nã‚¨ãƒ©ãƒ¼ï¼š%s\n\nã‚²ãƒ¼ãƒ ã¯çµ‚äº†ã—ã¾ã™ã€--install èµ·å‹•å¼•æ•°ã‚’ä½¿ç”¨ã—ã¦ã‚²ãƒ¼ãƒ ã‚’å†ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã—ã¦ãã ã•ã„" },
+            { ELanguage::German,  "Die InstallationsprÃ¼fung ist fehlgeschlagen.\n\nFehler: %s\n\nDas Spiel wird nun geschlossen. Versuche das Spiel durch Verwendung der Startoption --install neu zu installieren." },
+            { ELanguage::French,  "La vÃ©rification de l'installation a Ã©chouÃ©.\n\nErreur : %s\n\nL'application va maintenant se fermer. Essayez de rÃ©installer le jeu en utilisant l'argument de lancement --install." },
+            { ELanguage::Spanish,  "La verificaciÃ³n de la instalaciÃ³n ha fallado.\n\nError: %s\n\nEl juego se cerrarÃ¡ ahora. Intenta reinstalar el juego utilizando el argumento de lanzamiento --install." },
+            { ELanguage::Italian,  "La verifica dei file d'installazione non Ã¨ andata a buon fine.\n\nErrore: %s\n\nIl gioco si chiuderÃ . Prova a reinstallare il gioco utilizzando l'argomento di avvio --install." }
         }
     },
     {
@@ -811,18 +811,18 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Common_On",
         {
             { ELanguage::English,  "On" },
-            { ELanguage::Japanese, "オン" },
+            { ELanguage::Japanese, "ã‚ªãƒ³" },
             { ELanguage::German,   "An" },
             { ELanguage::French,   "Oui" },
             { ELanguage::Spanish,  "Act." },
-            { ELanguage::Italian,  "Sì" }
+            { ELanguage::Italian,  "SÃ¬" }
         }
     },
     {
         "Common_Off",
         {
             { ELanguage::English,  "Off" },
-            { ELanguage::Japanese, "オフ" },
+            { ELanguage::Japanese, "ã‚ªãƒ•" },
             { ELanguage::German,   "Aus" },
             { ELanguage::French,   "Non" },
             { ELanguage::Spanish,  "Desact." },
@@ -833,18 +833,18 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Common_Yes",
         {
             { ELanguage::English,  "Yes" },
-            { ELanguage::Japanese, "はい" },
+            { ELanguage::Japanese, "ã¯ã„" },
             { ELanguage::German,   "Ja" },
             { ELanguage::French,   "Oui" },
-            { ELanguage::Spanish,  "Sí" },
-            { ELanguage::Italian,  "Sì" }
+            { ELanguage::Spanish,  "SÃ­" },
+            { ELanguage::Italian,  "SÃ¬" }
         }
     },
     {
         "Common_No",
         {
             { ELanguage::English,  "No" },
-            { ELanguage::Japanese, "いいえ" },
+            { ELanguage::Japanese, "ã„ã„ãˆ" },
             { ELanguage::German,   "Nein" },
             { ELanguage::French,   "Non" },
             { ELanguage::Spanish,  "No" },
@@ -855,7 +855,7 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Common_Next",
         {
             { ELanguage::English,  "Next" },
-            { ELanguage::Japanese, "次へ" },
+            { ELanguage::Japanese, "æ¬¡ã¸" },
             { ELanguage::German,   "Weiter" },
             { ELanguage::French,   "Suivant" },
             { ELanguage::Spanish,  "Siguiente" },
@@ -866,9 +866,9 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Common_Select",
         {
             { ELanguage::English,  "Select" },
-            { ELanguage::Japanese, "決定" },
-            { ELanguage::German,   "Auswählen" },
-            { ELanguage::French,   "Sélectionner" },
+            { ELanguage::Japanese, "æ±ºå®š" },
+            { ELanguage::German,   "AuswÃ¤hlen" },
+            { ELanguage::French,   "SÃ©lectionner" },
             { ELanguage::Spanish,  "Seleccionar" },
             { ELanguage::Italian,  "Seleziona" }
         }
@@ -877,10 +877,10 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Common_Back",
         {
             { ELanguage::English,  "Back" },
-            { ELanguage::Japanese, "戻る" },
-            { ELanguage::German,   "Zurück" },
+            { ELanguage::Japanese, "æˆ»ã‚‹" },
+            { ELanguage::German,   "ZurÃ¼ck" },
             { ELanguage::French,   "Retour" },
-            { ELanguage::Spanish,  "Atrás" },
+            { ELanguage::Spanish,  "AtrÃ¡s" },
             { ELanguage::Italian,  "Indietro" }
         }
     },
@@ -888,7 +888,7 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Common_Quit",
         {
             { ELanguage::English,  "Quit" },
-            { ELanguage::Japanese, "やめる" },
+            { ELanguage::Japanese, "ã‚„ã‚ã‚‹" },
             { ELanguage::German,   "Abbrechen" },
             { ELanguage::French,   "Annuler" },
             { ELanguage::Spanish,  "Cancelar" },
@@ -899,7 +899,7 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Common_Cancel",
         {
             { ELanguage::English,  "Cancel" },
-            { ELanguage::Japanese, "キャンセル" },
+            { ELanguage::Japanese, "ã‚­ãƒ£ãƒ³ã‚»ãƒ«" },
             { ELanguage::German,   "Abbrechen" },
             { ELanguage::French,   "Annuler" },
             { ELanguage::Spanish,  "Cancelar" },
@@ -910,9 +910,9 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Common_Reset",
         {
             { ELanguage::English,  "Reset" },
-            { ELanguage::Japanese, "リセット" },
-            { ELanguage::German,   "Zurücksetzen" },
-            { ELanguage::French,   "Par défaut" },
+            { ELanguage::Japanese, "ãƒªã‚»ãƒƒãƒˆ" },
+            { ELanguage::German,   "ZurÃ¼cksetzen" },
+            { ELanguage::French,   "Par dÃ©faut" },
             { ELanguage::Spanish,  "Restablecer" },
             { ELanguage::Italian,  "Ripristina" }
         }
@@ -921,7 +921,7 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Common_Switch",
         {
             { ELanguage::English,  "Switch" },
-            { ELanguage::Japanese, "きりかえ" },
+            { ELanguage::Japanese, "ãã‚Šã‹ãˆ" },
             { ELanguage::German,   "Wechseln" },
             { ELanguage::French,   "Changer" },
             { ELanguage::Spanish,  "Cambiar" },
@@ -953,7 +953,7 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Button_SelectQuit",
         {
             { ELanguage::English, "${picture(button_a)}${locale(Common_Select)}  ${picture(button_b)}${locale(Common_Quit)}" },
-            { ELanguage::German,  "${picture(button_a)}${locale(Common_Select)}　　${picture(button_b)}${locale(Common_Quit)}" },
+            { ELanguage::German,  "${picture(button_a)}${locale(Common_Select)}ã€€ã€€${picture(button_b)}${locale(Common_Quit)}" },
             { ELanguage::Spanish, "${picture(button_a)} ${locale(Common_Select)}  ${picture(button_b)} ${locale(Common_Quit)}" },
         }
     },
@@ -961,7 +961,7 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Button_SelectBack",
         {
             { ELanguage::English, "${picture(button_a)}${locale(Common_Select)}  ${picture(button_b)}${locale(Common_Back)}" },
-            { ELanguage::German,  "${picture(button_a)}${locale(Common_Select)}　　${picture(button_b)}${locale(Common_Back)}" },
+            { ELanguage::German,  "${picture(button_a)}${locale(Common_Select)}ã€€ã€€${picture(button_b)}${locale(Common_Back)}" },
             { ELanguage::Spanish, "${picture(button_a)} ${locale(Common_Select)}  ${picture(button_b)} ${locale(Common_Back)}" },
         }
     },
@@ -969,7 +969,7 @@ std::unordered_map<std::string_view, std::unordered_map<ELanguage, std::string>>
         "Button_ResetSelectBack",
         {
             { ELanguage::English, "${picture(button_x)}${locale(Common_Reset)}  ${picture(button_a)}${locale(Common_Select)}  ${picture(button_b)}${locale(Common_Back)}" },
-            { ELanguage::German,  "${picture(button_x)}${locale(Common_Reset)}　　${picture(button_a)}${locale(Common_Select)}　　${picture(button_b)}${locale(Common_Back)}" },
+            { ELanguage::German,  "${picture(button_x)}${locale(Common_Reset)}ã€€ã€€${picture(button_a)}${locale(Common_Select)}ã€€ã€€${picture(button_b)}${locale(Common_Back)}" },
             { ELanguage::Spanish, "${picture(button_x)} ${locale(Common_Reset)}  ${picture(button_a)} ${locale(Common_Select)}  ${picture(button_b)} ${locale(Common_Back)}" },
         }
     },
@@ -990,3 +990,4 @@ std::string& Localise(const std::string_view& key)
 
     return g_localeMissing;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

@@ -1,4 +1,4 @@
-// iOS process helpers — sandboxed app environment
+// iOS process helpers â€” sandboxed app environment
 #include <os/process.h>
 
 #include <dlfcn.h>
@@ -58,3 +58,4 @@ void os::process::ShowConsole()
 {
     // No-op on iOS
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

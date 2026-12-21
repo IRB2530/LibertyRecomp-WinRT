@@ -79,3 +79,4 @@ PPC_FUNC_HOOK(sub_82477920)
 
     __imp__sub_82477920(ctx, base);
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

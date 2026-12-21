@@ -195,8 +195,8 @@ bool StfsParser::ParseHeader()
     //   +0x10: execution_info (0x18)
     //   +0x28: console_id (5)
     //   +0x2D: profile_id (8)
-    //   +0x35: volume_descriptor (0x24) ← here
-    // Verified: descriptor_length at file offset 0x379 reads 0x24 ✓
+    //   +0x35: volume_descriptor (0x24) â† here
+    // Verified: descriptor_length at file offset 0x379 reads 0x24 âœ“
     constexpr uint64_t kVolumeDescOffset = kMetadataOffset + 0x35;
 
     uint8_t descriptorLength;
@@ -500,3 +500,4 @@ bool StfsParser::ExtractFileToDisk(const std::string& fileName, const std::files
 
 } // namespace install
 } // namespace liberty
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

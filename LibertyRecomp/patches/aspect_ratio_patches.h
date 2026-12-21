@@ -1,6 +1,6 @@
 #pragma once
 
-// Shim header — original aspect_ratio_patches.cpp was Sonicteam-specific
+// Shim header â€” original aspect_ratio_patches.cpp was Sonicteam-specific
 // and removed. gta4_aspect_ratio_patches.cpp provides the live implementation.
 // This header declares every symbol both the live .cpp and all UI consumers
 // still reference.
@@ -51,3 +51,4 @@ namespace AspectRatioPatches
     inline float GetAspectRatio() { return g_aspectRatio; }
     inline bool  IsWidescreen()   { return g_aspectRatio >= WIDE_ASPECT_RATIO; }
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

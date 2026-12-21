@@ -4,10 +4,10 @@
 //
 // Save data layout on disk (inside the SCE container):
 //
-//   /savedata0/          ← mount point returned to caller
-//     GTAIV00/           ← dir_name passed in
-//       saves/           ← GTA IV autosave / manual save files
-//       settings.bin     ← LibertyRecomp config that must persist across sessions
+//   /savedata0/          â† mount point returned to caller
+//     GTAIV00/           â† dir_name passed in
+//       saves/           â† GTA IV autosave / manual save files
+//       settings.bin     â† LibertyRecomp config that must persist across sessions
 //
 // The mount point is a plain POSIX directory after sceSaveDataMount2() returns.
 // HostPathDevice wraps it directly; no special file-handle magic is needed.
@@ -29,7 +29,7 @@ namespace os::savedata {
 
 std::string MountSaveData(int32_t user_id, const char* dir_name)
 {
-    // ── 1. Initialize the SaveData library ─────────────────────────────────
+    // â”€â”€ 1. Initialize the SaveData library â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     // sceSaveDataInitialize3(0): 0 = use default init parameters (no flags).
     int32_t rc = sceSaveDataInitialize3(0);
     // SCE_SAVE_DATA_ERROR_ALREADY_INITIALIZED is not fatal; continue.
@@ -37,7 +37,7 @@ std::string MountSaveData(int32_t user_id, const char* dir_name)
         return {};
     }
 
-    // ── 2. Populate the mount request ──────────────────────────────────────
+    // â”€â”€ 2. Populate the mount request â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     OrbisSaveDataMount2 mount = {};
     mount.userId     = user_id;
     mount.blocks     = kSaveDataBlocks;
@@ -51,7 +51,7 @@ std::string MountSaveData(int32_t user_id, const char* dir_name)
     strncpy(dir_name_struct.data, dir_name, sizeof(dir_name_struct.data) - 1);
     mount.dirName = &dir_name_struct;
 
-    // ── 3. Mount ───────────────────────────────────────────────────────────
+    // â”€â”€ 3. Mount â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     OrbisSaveDataMountResult result = {};
     rc = sceSaveDataMount2(&mount, &result);
     if (rc != 0) {
@@ -74,3 +74,4 @@ void UmountSaveData(const std::string& mount_point)
 
 }  // namespace os::savedata
 #endif // LIBERTY_RECOMP_PS4
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

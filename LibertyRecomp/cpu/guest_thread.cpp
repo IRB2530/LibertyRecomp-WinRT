@@ -383,3 +383,4 @@ GUEST_FUNCTION_HOOK(sub_82537F80, SetThreadIdealProcessorImpl);
 
 // GUEST_FUNCTION_STUB(sub_82BD58F8); // Some function that updates the TEB,
 // don't really care since the field is not set
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

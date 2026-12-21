@@ -8,7 +8,7 @@ os::version::OSVersion os::version::GetOSVersion()
     int32_t rc = sceKernelGetSystemSwVersion(&ver);
     if (rc < 0)
     {
-        // Failed to query firmware version — return 0.0.0 as unknown
+        // Failed to query firmware version â€” return 0.0.0 as unknown
         return { 0, 0, 0 };
     }
     // Version string like "09.00"
@@ -17,3 +17,4 @@ os::version::OSVersion os::version::GetOSVersion()
     return { major, minor, 0 };
 }
 #endif // LIBERTY_RECOMP_PS4
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

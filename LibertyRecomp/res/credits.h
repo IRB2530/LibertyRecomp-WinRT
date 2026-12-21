@@ -5,7 +5,7 @@ inline std::array<const char*, 17> g_credits =
     "Skyth",
     "Sajid",
     "Hyper",
-    "Darío",
+    "DarÃ­o",
     "DeaThProj",
     "RadiantDerg",
     "PTKay",
@@ -20,3 +20,4 @@ inline std::array<const char*, 17> g_credits =
     "brianuuuSonic",
     "Kitzuku"
 };
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

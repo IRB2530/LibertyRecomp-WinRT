@@ -45,3 +45,4 @@ void os::process::ShowConsole()
     // No console window on PS4 homebrew
 }
 #endif // LIBERTY_RECOMP_PS4
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

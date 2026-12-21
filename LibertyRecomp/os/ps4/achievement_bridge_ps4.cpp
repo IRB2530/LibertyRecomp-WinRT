@@ -1,9 +1,9 @@
-// achievement_bridge_ps4.cpp — Xbox achievement ID → PS4 NP trophy bridge
+// achievement_bridge_ps4.cpp â€” Xbox achievement ID â†’ PS4 NP trophy bridge
 //
 // Xbox GTA IV has 65 scoreable achievements (IDs 1..65, 1-indexed).
 // PS4 trophy set LBTY00001_00 has 66 trophies (IDs 0..65, 0-indexed):
-//   TROP000..TROP064  → non-platinum (maps 1:1 from xbox_id 1..65)
-//   TROP065           → Platinum     (no Xbox equivalent; auto-granted here)
+//   TROP000..TROP064  â†’ non-platinum (maps 1:1 from xbox_id 1..65)
+//   TROP065           â†’ Platinum     (no Xbox equivalent; auto-granted here)
 //
 // Platinum logic:
 //   Xbox 360 has no platinum trophy concept.  We implement it manually:
@@ -26,16 +26,16 @@
 extern int32_t g_np_context;
 extern int32_t g_np_handle;
 
-// ── constants ────────────────────────────────────────────────────────────────
+// â”€â”€ constants â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 // Total non-platinum trophies (= total Xbox achievements).
 static constexpr int kNonPlatinumCount = 65;
 // PS4 trophy ID of the Platinum.
 static constexpr int kPlatinumTrophyId = 65;
-// SCE error returned when a trophy was already unlocked — not a hard error.
+// SCE error returned when a trophy was already unlocked â€” not a hard error.
 static constexpr int32_t kAlreadyUnlocked = static_cast<int32_t>(0x80551604);
 
-// ── helpers ──────────────────────────────────────────────────────────────────
+// â”€â”€ helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 // Unlock a PS4 trophy by its 0-indexed ID.
 // Returns true if the unlock succeeded or the trophy was already unlocked.
@@ -70,7 +70,7 @@ static bool AllNonPlatinumUnlocked()
     return true;
 }
 
-// ── public API ────────────────────────────────────────────────────────────────
+// â”€â”€ public API â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 void LibertyPS4OnXboxAchievementUnlocked(uint32_t xbox_id)
 {
@@ -96,3 +96,4 @@ void LibertyPS4OnXboxAchievementUnlocked(uint32_t xbox_id)
 }
 
 #endif  // LIBERTY_RECOMP_PS4
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

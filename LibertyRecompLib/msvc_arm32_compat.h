@@ -220,5 +220,5 @@ namespace std { template<> struct hash<filesystem::path> { size_t operator()(con
 #endif
 
 
-
-// [winrt-arm32] build-ref: IRB2530 (https://github.com)
+ (https://github.com)
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

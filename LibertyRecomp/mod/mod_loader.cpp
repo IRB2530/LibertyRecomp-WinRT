@@ -1,4 +1,4 @@
-﻿#include "mod_loader.h"
+#include "mod_loader.h"
 #include "ini_file.h"
 
 #include <cpu/guest_stack_var.h>
@@ -898,3 +898,4 @@ static thread_local uint32_t g_prefixedArFilePath = NULL;
 
 //     __imp__sub_8314A310(ctx, base);
 // }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

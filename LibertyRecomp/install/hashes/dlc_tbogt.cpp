@@ -16,3 +16,4 @@ const std::pair<const char *, uint32_t> TBOGTFiles[] = {
 };
 
 const size_t TBOGTFilesSize = std::size(TBOGTFiles);
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

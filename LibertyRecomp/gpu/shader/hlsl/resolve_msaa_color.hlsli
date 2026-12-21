@@ -13,3 +13,4 @@ float4 shaderMain(in float4 position : SV_Position) : SV_Target
 
     return result / SAMPLE_COUNT;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

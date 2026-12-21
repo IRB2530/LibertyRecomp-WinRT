@@ -22,3 +22,4 @@ void os::logger::PlatformShutdownSinks()
 {
     // spdlog handles sink cleanup on shutdown; nothing to do here.
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

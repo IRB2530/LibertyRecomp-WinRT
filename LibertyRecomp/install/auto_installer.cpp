@@ -69,7 +69,7 @@ static void WriteMarker(const std::filesystem::path& p, const std::string& v)
 }
 
 // --------------------------------------------------------------------------
-// DLC — runs on a background thread (large zips, slow extraction)
+// DLC â€” runs on a background thread (large zips, slow extraction)
 // --------------------------------------------------------------------------
 
 static void DLCWorker(std::filesystem::path dlcSourceDir, std::filesystem::path gamePath)
@@ -123,12 +123,12 @@ static void DLCWorker(std::filesystem::path dlcSourceDir, std::filesystem::path 
 
     bool tladOk  = Installer::checkDLCInstall(gamePath, DLC::TheLostAndDamned);
     bool tbogtOk = Installer::checkDLCInstall(gamePath, DLC::TheBalladOfGayTony);
-    DIAG_EMIT("[AutoInstall] Background DLC install done — TLAD=%d TBOGT=%d\n",
+    DIAG_EMIT("[AutoInstall] Background DLC install done â€” TLAD=%d TBOGT=%d\n",
               (int)tladOk, (int)tbogtOk);
 }
 
 // --------------------------------------------------------------------------
-// Title update — extract STFS content to game dir.
+// Title update â€” extract STFS content to game dir.
 // RexGlue handles delta patching at runtime (looks for default.xexp next
 // to default.xex, just like Xenia).  We only need to get the files on disk.
 // --------------------------------------------------------------------------
@@ -244,16 +244,17 @@ AutoInstallResult AutoInstaller::Run(const std::filesystem::path& gamePath)
     if (!updateDir.empty())
         ApplyLatestUpdate(updateDir, gamePath);
 
-    // DLC: slow (1.8GB zips), run in background — game continues loading
+    // DLC: slow (1.8GB zips), run in background â€” game continues loading
     if (!dlcDir.empty() &&
         (!Installer::checkDLCInstall(gamePath, DLC::TheLostAndDamned) ||
          !Installer::checkDLCInstall(gamePath, DLC::TheBalladOfGayTony)))
     {
         DIAG_EMIT("[AutoInstall] Spawning background DLC install thread.\n");
         std::thread(DLCWorker, dlcDir, gamePath).detach();
-        result.tladInstalled  = false; // not yet — happens in background
+        result.tladInstalled  = false; // not yet â€” happens in background
         result.tbogtInstalled = false;
     }
 
     return result;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

@@ -13,3 +13,4 @@ const TitleUpdateInfo TitleUpdates[] = {
 };
 
 const size_t TitleUpdatesSize = std::size(TitleUpdates);
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

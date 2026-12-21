@@ -202,5 +202,5 @@ PPC_FUNC_HOOK(sub_82347B08)
 
 
 
-
-// [winrt-arm32] build-ref: IRB2530 (https://github.com)
+ (https://github.com)
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

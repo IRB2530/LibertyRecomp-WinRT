@@ -1,11 +1,11 @@
 #pragma once
 
 // =============================================================================
-// Guest-memory allocator — thin wrapper around RexGlue's Memory system.
+// Guest-memory allocator â€” thin wrapper around RexGlue's Memory system.
 // Liberty uses this to place data structures in guest-addressable memory
 // (GPU resources, audio buffers, mod data, stdx containers, etc.).
 // Game code's own malloc (sub_8218BF20) runs natively through RexGlue's
-// NtAllocateVirtualMemory — it is NOT hooked here.
+// NtAllocateVirtualMemory â€” it is NOT hooked here.
 // =============================================================================
 
 struct Heap
@@ -36,3 +36,4 @@ struct Heap
 };
 
 extern Heap g_userHeap;
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

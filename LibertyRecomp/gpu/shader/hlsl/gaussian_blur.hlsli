@@ -15,3 +15,4 @@ float4 shaderMain(in float4 position : SV_Position, in float2 texCoord : TEXCOOR
     sum += g_Texture.Sample(g_Sampler, texCoord - float2(0.0, g_TexelSize.y)) * 0.15;
     return sum;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

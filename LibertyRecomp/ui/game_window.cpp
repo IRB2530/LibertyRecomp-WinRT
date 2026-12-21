@@ -175,17 +175,17 @@ bool Window_OnSDLEvent(void*, SDL_Event* event)
         // CheckSwapChain() handles the swapchain resize on the next valid
         // acquireTexture.
         case SDL_EVENT_DID_ENTER_BACKGROUND:
-            LOGFN("Mobile: entered background — pausing rendering");
+            LOGFN("Mobile: entered background â€” pausing rendering");
             GameWindow::s_isFocused = false;
             break;
 
         case SDL_EVENT_DID_ENTER_FOREGROUND:
-            LOGFN("Mobile: entered foreground — resuming rendering");
+            LOGFN("Mobile: entered foreground â€” resuming rendering");
             GameWindow::s_isFocused = (SDL_GetWindowFlags(GameWindow::s_pWindow) & SDL_WINDOW_INPUT_FOCUS) != 0;
             break;
 
         case SDL_EVENT_TERMINATING:
-            LOGFN("Mobile: OS terminating — exiting");
+            LOGFN("Mobile: OS terminating â€” exiting");
             App::Exit();
             break;
 #endif
@@ -811,7 +811,7 @@ bool GameWindow::IsPositionValid()
 #include <orbis/_types/video.h>
 #include <orbis/_types/user.h>
 
-// PS4 video-out state. On PS4 there is no window system — the TV is the display
+// PS4 video-out state. On PS4 there is no window system â€” the TV is the display
 // and it is always fullscreen. We open a single video-out handle (the "main"
 // bus) at startup and expose that handle as the render surface. plume's PS4
 // backend consumes the handle in place of an HWND/NSWindow*/X11 Window.
@@ -891,7 +891,7 @@ bool GameWindow::Init(const char* /*sdlVideoDriver*/)
 
 void GameWindow::Update()
 {
-    // PS4 has no window events to pump here — resolution is fixed for the
+    // PS4 has no window events to pump here â€” resolution is fixed for the
     // lifetime of the video-out handle, the HID layer handles pad events
     // directly via scePadReadState, and there is no focus/resize/move to
     // track. Left as a no-op on purpose.
@@ -901,7 +901,7 @@ void GameWindow::Update()
 
 #if REX_PLATFORM_NX
 
-// Nintendo Switch windowing backend — libnx NWindow / vi layer.
+// Nintendo Switch windowing backend â€” libnx NWindow / vi layer.
 // The default NWindow created at application startup is used as the surface
 // for VK_NN_vi_surface (Vulkan). Switch has no concept of a windowed mode:
 // the compositor always presents full-screen, at 1920x1080 in docked mode and
@@ -1121,7 +1121,7 @@ namespace GameWindowNX
 
 #if defined(LIBERTY_RECOMP_WINRT)
 
-// Windows 8.1 RT (ARM32, MSVC, Windows 8.1 SDK) windowing backend — pure Win32.
+// Windows 8.1 RT (ARM32, MSVC, Windows 8.1 SDK) windowing backend â€” pure Win32.
 // SDL3 is not used on this target. A borderless, full-screen WS_POPUP window is
 // created on the primary display and its HWND is handed to plume as the render
 // window. ImGui input is routed through ImGui_ImplWin32_WndProcHandler.
@@ -1275,3 +1275,4 @@ void GameWindow::Update()
 }
 
 #endif // LIBERTY_RECOMP_WINRT
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

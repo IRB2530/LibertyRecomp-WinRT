@@ -196,3 +196,4 @@ std::unique_ptr<ISOFileSystem> ISOFileSystem::create(const std::filesystem::path
         return nullptr;
     }
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

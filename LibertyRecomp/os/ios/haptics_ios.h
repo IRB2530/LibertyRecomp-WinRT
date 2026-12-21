@@ -19,7 +19,7 @@
 #include <TargetConditionals.h>
 #endif
 
-// Opaque handle type — the actual Objective-C++ IOSHapticsEngine class
+// Opaque handle type â€” the actual Objective-C++ IOSHapticsEngine class
 // is only visible to haptics_ios.mm. Consumers (e.g. sdl_hid.cpp) hold
 // a void* and drive it through the C API below.
 typedef void* LRHapticsHandle;
@@ -40,7 +40,7 @@ namespace lr::haptics {
 //
 // Must be called on the main thread, or will internally dispatch sync
 // to the main queue. Safe to call multiple times for different
-// controllers — each returns an independent handle.
+// controllers â€” each returns an independent handle.
 LRHapticsHandle Create(GCController* controller);
 
 // Start a continuous rumble on both motors for `durationSec` seconds.
@@ -64,7 +64,7 @@ void Destroy(LRHapticsHandle handle);
 
 } // namespace lr::haptics
 
-#else // not iOS/tvOS — stub out so callers compile on every platform
+#else // not iOS/tvOS â€” stub out so callers compile on every platform
 
 namespace lr::haptics {
 inline LRHapticsHandle Create(void*) { return nullptr; }
@@ -74,3 +74,4 @@ inline void Destroy(LRHapticsHandle) {}
 } // namespace lr::haptics
 
 #endif
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

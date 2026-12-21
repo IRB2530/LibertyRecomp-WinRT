@@ -326,3 +326,4 @@ const BYTE g_csd_vs_dxbc[] =
      79,  79,  82,  68,   0, 171, 
     171, 171
 };
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

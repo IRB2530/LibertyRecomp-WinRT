@@ -1088,3 +1088,4 @@ Interpolators shaderMain(
 	output.oPos.xy += g_HalfPixelOffset * output.oPos.w;
 	return output;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

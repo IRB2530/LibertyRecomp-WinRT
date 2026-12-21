@@ -255,11 +255,11 @@ enum class EChromaticAberration : uint32_t
 enum class EUpscaler : uint32_t
 {
     Off,        // Native resolution (all platforms)
-    FSR1,       // AMD FSR 1.0 — portable shader, works on PS4 and Switch too
-    FSR3,       // AMD FSR 3.0 + Frame Gen — desktop only
-    DLSS,       // NVIDIA DLSS — desktop only (RTX GPUs)
-    XeSS,       // Intel XeSS — desktop only
-    MetalFX     // Apple MetalFX — macOS only (Apple Silicon / Intel Mac)
+    FSR1,       // AMD FSR 1.0 â€” portable shader, works on PS4 and Switch too
+    FSR3,       // AMD FSR 3.0 + Frame Gen â€” desktop only
+    DLSS,       // NVIDIA DLSS â€” desktop only (RTX GPUs)
+    XeSS,       // Intel XeSS â€” desktop only
+    MetalFX     // Apple MetalFX â€” macOS only (Apple Silicon / Intel Mac)
 };
 
 enum class EUpscaleQuality : uint32_t
@@ -398,3 +398,4 @@ public:
     static bool IsControllerIconsPS3();
     static std::string GetButtonPromptsSubdir();
 };
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

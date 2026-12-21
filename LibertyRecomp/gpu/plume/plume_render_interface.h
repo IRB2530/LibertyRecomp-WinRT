@@ -1086,3 +1086,4 @@ namespace plume
     // ------------------------------------------------------------------
     std::unique_ptr<RenderInterface> CreateD3D11Interface();
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

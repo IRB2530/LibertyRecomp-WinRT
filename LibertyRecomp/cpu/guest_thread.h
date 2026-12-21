@@ -157,3 +157,4 @@ struct GuestThread
     static void SetThreadName(uint32_t threadId, const char* name);
 #endif
 };
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

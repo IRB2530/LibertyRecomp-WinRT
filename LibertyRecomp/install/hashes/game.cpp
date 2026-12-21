@@ -10,7 +10,7 @@ extern const size_t GameFilesSize;
 // XXH3-64 hashes for GTA IV Xbox 360 disc content
 // Hash count per file allows multiple valid versions (NTSC, PAL, etc.)
 const uint64_t GameHashes[] = {
-    2823947441600373906ULL,  // default.xex — USA retail 1.00
+    2823947441600373906ULL,  // default.xex â€” USA retail 1.00
 };
 
 // GTA IV Xbox 360 base game files
@@ -24,3 +24,4 @@ const std::pair<const char *, uint32_t> GameFiles[] = {
 };
 
 const size_t GameFilesSize = std::size(GameFiles);
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

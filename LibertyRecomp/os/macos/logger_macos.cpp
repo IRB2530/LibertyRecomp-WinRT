@@ -61,7 +61,7 @@ void os::logger::PlatformInitSinks()
     auto console_sink = std::make_shared<spdlog::sinks::ansicolor_stdout_sink_mt>();
     rex::AddSink(console_sink);
 
-    // Apple unified logging — visible in Console.app under the
+    // Apple unified logging â€” visible in Console.app under the
     // "com.liberty.recomp" subsystem.
     auto os_sink = std::make_shared<OsLogSink>();
     rex::AddSink(os_sink);
@@ -82,7 +82,7 @@ void os::logger::PlatformShutdownSinks()
 // log output we were seeing (short form + long form on every line).
 //
 // Call rex::InitLogging() here with log_to_console=false so rex evicts the
-// early sink but does not install its own console sink — PlatformInitSinks
+// early sink but does not install its own console sink â€” PlatformInitSinks
 // then owns the single ansicolor stdout sink + Apple os_log sink.
 void os::logger::Init()
 {
@@ -101,3 +101,4 @@ void os::logger::Shutdown()
 {
     PlatformShutdownSinks();
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

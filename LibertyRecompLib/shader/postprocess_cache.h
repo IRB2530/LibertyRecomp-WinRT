@@ -17,3 +17,4 @@ struct PostProcessShaderEntry
 
 extern PostProcessShaderEntry g_postprocessShaderEntries[];
 extern const size_t g_postprocessShaderCount;
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

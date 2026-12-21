@@ -66,3 +66,4 @@ float3 FusionForwardFog(float3 color, float4 position) {
   return lerp(color, fog_color, amount);
 }
 #endif
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

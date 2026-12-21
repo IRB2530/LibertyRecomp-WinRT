@@ -38,10 +38,10 @@ static const int BLUR_RADIUS = 4;
 static const float gaussianWeights[5] = 
 {
     0.227027027,  // center
-    0.194594595,  // Â±1
-    0.121621622,  // Â±2
-    0.054054054,  // Â±3
-    0.016216216   // Â±4
+    0.194594595,  // Ã‚Â±1
+    0.121621622,  // Ã‚Â±2
+    0.054054054,  // Ã‚Â±3
+    0.016216216   // Ã‚Â±4
 };
 
 float4 shaderMain(PSInput input) : SV_Target
@@ -137,3 +137,4 @@ float4 shaderMain(PSInput input) : SV_Target
     
     return float4(blurredAO, centerPackedDepth, 0.0, 1.0);
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

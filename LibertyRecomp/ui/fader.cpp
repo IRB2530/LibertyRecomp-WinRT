@@ -77,3 +77,4 @@ void Fader::FadeOut(float duration, std::function<void()> endCallback, float end
 {
     DoFade(false, duration, endCallback, endCallbackDelay);
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

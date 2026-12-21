@@ -387,3 +387,4 @@ const BYTE g_gaussian_blur_5x5_dxbc[] =
      83,  86,  95,  84,  97, 114, 
     103, 101, 116,   0, 171, 171
 };
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

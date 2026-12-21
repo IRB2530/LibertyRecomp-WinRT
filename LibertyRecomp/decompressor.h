@@ -7,3 +7,4 @@ inline std::unique_ptr<uint8_t[]> decompressZstd(const uint8_t(&data)[N], size_t
     ZSTD_decompress(decompressedData.get(), decompressedSize, data, N);
     return decompressedData;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

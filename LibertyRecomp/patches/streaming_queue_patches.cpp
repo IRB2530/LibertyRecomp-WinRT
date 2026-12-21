@@ -69,7 +69,7 @@ static constexpr uint32_t STATE_LOADING    = 3;
 static constexpr uint32_t QF_BASE       = 0;   // a1[0]
 static constexpr uint32_t QF_SENTINEL   = 4;   // a1[4]
 static constexpr uint32_t QF_END        = 5;   // a1[5]
-static constexpr uint32_t QF_COMPLETED  = 2;   // a1[2] — completed list head (used by sub_82512BF0)
+static constexpr uint32_t QF_COMPLETED  = 2;   // a1[2] â€” completed list head (used by sub_82512BF0)
 static constexpr uint32_t QF_PENDING    = 14;  // a1[14]
 static constexpr uint32_t QF_NONDEP     = 15;  // a1[15]
 static constexpr uint32_t QF_PRIORITY   = 16;  // a1[16]
@@ -130,7 +130,7 @@ static inline uint32_t EntryFileOffset(uint32_t entry_ptr) {
 }
 
 // =============================================================================
-// PPC_FUNC_HOOK: sub_825132D0 — Iterative ProcessQueue
+// PPC_FUNC_HOOK: sub_825132D0 â€” Iterative ProcessQueue
 // =============================================================================
 //
 // Signature: int ProcessQueue(int* a1, uint32_t min_offset, uint8_t check_priority)
@@ -419,3 +419,4 @@ done:
     ctx.r1.u32 = saved_r1;
     ctx.r3.u32 = static_cast<uint32_t>(final_result);
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

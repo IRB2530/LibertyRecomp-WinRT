@@ -11,3 +11,4 @@ struct InstallerWizard
     static void Shutdown();
     static bool Run(std::filesystem::path installPath, bool skipGame);
 };
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

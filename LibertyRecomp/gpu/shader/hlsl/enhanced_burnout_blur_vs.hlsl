@@ -35,3 +35,4 @@ void shaderMain(
     oVelScale.x = scaledVec.x * 0.00002;
     oVelScale.y = -scaledVec.y * 0.00001;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

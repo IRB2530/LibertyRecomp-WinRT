@@ -63,3 +63,4 @@ namespace IsoExtractor
      */
     std::vector<std::string> ListContents(const std::filesystem::path& isoPath);
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

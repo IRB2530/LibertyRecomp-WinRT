@@ -1,4 +1,4 @@
-﻿cmake_minimum_required(VERSION 3.24)
+cmake_minimum_required(VERSION 3.24)
 
 set(LIBERTY_RECOMP_THIRDPARTY_ROOT "${CMAKE_SOURCE_DIR}/thirdparty")
 set(LIBERTY_RECOMP_TOOLS_ROOT "${CMAKE_SOURCE_DIR}/tools")
@@ -37,3 +37,4 @@ endif()
 # Subproyectos principales
 add_subdirectory("LibertyRecompLib")
 add_subdirectory("LibertyRecomp")
+# [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

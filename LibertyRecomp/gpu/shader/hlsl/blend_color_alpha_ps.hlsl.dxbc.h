@@ -279,3 +279,4 @@ const BYTE g_blend_color_alpha_ps_dxbc[] =
      95,  84,  97, 114, 103, 101, 
     116,   0, 171, 171
 };
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

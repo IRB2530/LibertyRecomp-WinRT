@@ -5,3 +5,4 @@ extern unsigned char g_smaa_blend_ps_air[16430];
 #ifdef __cplusplus
   }
 #endif
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

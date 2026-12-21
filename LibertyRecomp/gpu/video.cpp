@@ -2241,7 +2241,7 @@ static uint32_t CreateDevice(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
     memset(device, 0, sizeof(*device));
 
     // NOTE: GTA IV's renderstate funnel (sub_828C19C0) is an inline `bctr`
-    // switch against a rodata jump table — it does NOT dispatch through
+    // switch against a rodata jump table â€” it does NOT dispatch through
     // per-device function-pointer LUTs like Sonic/Unleashed do. Liberty's
     // old Unleashed-style LUT install at 0x82B79868 / 0x82B79CFC landed on
     // non-symbol addresses and was dead. It has been removed. Render-state
@@ -2254,7 +2254,7 @@ static uint32_t CreateDevice(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
 }
 
 // =============================================================================
-// Video::OnGuestDeviceCreated — called from the sub_82A50890 post-hook in
+// Video::OnGuestDeviceCreated â€” called from the sub_82A50890 post-hook in
 // imports.cpp after the recomp's Xbox D3D CreateDevice has run.
 // Performs the host-side bookkeeping that the dead CreateDevice() above would
 // have done: move the back-buffer from host heap into guest-visible memory and
@@ -2275,14 +2275,14 @@ void Video::OnGuestDeviceCreated()
     // --- Move back-buffer from host heap to guest-visible memory ---
     if (g_backBufferHolder == nullptr)
     {
-        LOG_WARNING("[OnGuestDeviceCreated] g_backBufferHolder already consumed — skipping");
+        LOG_WARNING("[OnGuestDeviceCreated] g_backBufferHolder already consumed â€” skipping");
         return;
     }
 
     assert(!g_memory.IsInMemoryRange(g_backBuffer) && g_backBufferHolder != nullptr);
     g_backBuffer = g_userHeap.AllocPhysical<GuestSurface>(std::move(*g_backBufferHolder));
 
-    // Fix stale references — BeginCommandList() may have cached the old host pointer.
+    // Fix stale references â€” BeginCommandList() may have cached the old host pointer.
     if (g_renderTarget == g_backBufferHolder.get()) g_renderTarget = g_backBuffer;
     if (g_depthStencil == g_backBufferHolder.get()) g_depthStencil = g_backBuffer;
 
@@ -3139,7 +3139,7 @@ void Video::Present()
         g_renderQueue.enqueue(clearCmd);
     }
     
-    // Test draw disabled — resource creation hooks are off, so no valid shaders/vertex decls
+    // Test draw disabled â€” resource creation hooks are off, so no valid shaders/vertex decls
     // to use. Once resource creation is working, re-enable test draws here.
 
     RenderCommand cmd;
@@ -4320,7 +4320,7 @@ static void SanitizePipelineState(PipelineState& pipelineState)
     // failed to populate these. Log the first N occurrences + a rough
     // identifier so we can trace back to which SetVertexDeclaration /
     // CreateVertexShader hook should have run. Skipping the bad deref isn't
-    // masking — it's a diagnostic guard we'll remove once the root cause is
+    // masking â€” it's a diagnostic guard we'll remove once the root cause is
     // identified.
     if (pipelineState.vertexDeclaration == nullptr)
     {
@@ -4506,7 +4506,7 @@ static std::unique_ptr<RenderPipeline> CreateGraphicsPipeline(const PipelineStat
     return pipeline;
 }
 
-// Forward declaration — defined at line ~7425, needed by CreateGraphicsPipelineInRenderThread.
+// Forward declaration â€” defined at line ~7425, needed by CreateGraphicsPipelineInRenderThread.
 static xxHashMap<PipelineState> g_asyncPipelineStates;
 
 static RenderPipeline* CreateGraphicsPipelineInRenderThread(PipelineState pipelineState)
@@ -5033,7 +5033,7 @@ static RenderPrimitiveTopology ConvertPrimitiveType(uint32_t primitiveType)
         return RenderPrimitiveTopology::LINE_STRIP;
     case D3DPT_TRIANGLELIST:
     case D3DPT_QUADLIST:
-    case D3DPT_RECTLIST:   // Xenos 3-vertex screen-aligned quad — treat as triangle list
+    case D3DPT_RECTLIST:   // Xenos 3-vertex screen-aligned quad â€” treat as triangle list
         return RenderPrimitiveTopology::TRIANGLE_LIST;
     case D3DPT_TRIANGLESTRIP:
         return RenderPrimitiveTopology::TRIANGLE_STRIP;
@@ -5051,7 +5051,7 @@ static void SetPrimitiveType(uint32_t primitiveType)
 }
 
 // D3D9 / Xenos DrawPrimitive passes a *primitive count* (not vertex count).
-// Host drawInstanced() needs vertex count — convert here.
+// Host drawInstanced() needs vertex count â€” convert here.
 static uint32_t PrimCountToVertexCount(uint32_t primitiveType, uint32_t primitiveCount)
 {
     switch (primitiveType)
@@ -6911,7 +6911,7 @@ struct PipelineTaskTokenPair
 
 // Having this separate, because I don't want to lock a mutex in the render thread before
 // every single draw. Might be worth profiling to see if it actually has an impact and merge them.
-// (Moved to earlier in the file — see forward declaration above CreateGraphicsPipelineInRenderThread)
+// (Moved to earlier in the file â€” see forward declaration above CreateGraphicsPipelineInRenderThread)
 
 static void EnqueueGraphicsPipelineCompilation(
     const PipelineState& pipelineState,
@@ -8091,7 +8091,7 @@ static int CreateShadersForFxc(const char* fxcBaseName)
 }
 
 // =============================================================================
-// RAGE Shader Loading — VFS pass-through
+// RAGE Shader Loading â€” VFS pass-through
 // sub_8285E048 (batch FXC loader) reads common:/shaders/preload.list and calls
 // sub_82858758 for each FXC name.  sub_82858758 opens the .fxc file, parses
 // the binary container, and calls CreateShader (sub_82A42BA8) for each VS/PS
@@ -8101,30 +8101,30 @@ static int CreateShadersForFxc(const char* fxcBaseName)
 // Previously these were stubbed because the game entered an infinite loop
 // opening "game:\(null).sps".  Now that the SPS DB is populated (no more
 // NULL shader names) and RexGlue handles VFS, we let the native FXC loading
-// run so CreateShader is called for all 1132 shader variants — giving each
+// run so CreateShader is called for all 1132 shader variants â€” giving each
 // material the correct per-FXC vertex/pixel shader pair.
 // =============================================================================
 
-// sub_828574A0 — REMOVED: address does not exist in GTA IV generated code.
+// sub_828574A0 â€” REMOVED: address does not exist in GTA IV generated code.
 // Was a shader reload stub. Let rexglue handle it.
 
-// sub_8285BDC8 — Opens a shader .fxc file via RAGE VFS and parses it.
+// sub_8285BDC8 â€” Opens a shader .fxc file via RAGE VFS and parses it.
 // UN-STUBBED (2026-03-31): Let recompiled code run. It parses .fxc files
 // from RPF archives and calls sub_82A42BA8 (CreateShaderFromBytecode) for
 // each VS/PS fragment. sub_82A42BA8 IS hooked to intercept with shader cache.
 
-// sub_8285DF10 — Shader fixup processor (vtable[5] of shader factory).
+// sub_8285DF10 â€” Shader fixup processor (vtable[5] of shader factory).
 // UN-STUBBED: depends on FXC loading which is now active.
 
-// sub_82858758 — Individual shader preload from file. Called by the
+// sub_82858758 â€” Individual shader preload from file. Called by the
 // batch loader (sub_8285E048) with each FXC name from preload.list.
 // UN-STUBBED: Let recompiled code open .fxc files and create shaders.
 
-// sub_82869F30 — REMOVED: address does not exist in GTA IV generated code.
+// sub_82869F30 â€” REMOVED: address does not exist in GTA IV generated code.
 // Was a SPS database scanner replacement. Let rexglue handle it.
 
 // =============================================================================
-// RAGE VFS Diagnostic Hooks — REMOVED
+// RAGE VFS Diagnostic Hooks â€” REMOVED
 // These were read-through logging hooks for debugging VFS mount/file-open
 // failures caused by the xex_header_data overwrite corrupting .data values.
 // Now that RexGlue's PE is authoritative, VFS runs natively without hooks.
@@ -8132,7 +8132,7 @@ static int CreateShadersForFxc(const char* fxcBaseName)
 //   sub_827E8180, sub_827E0898, sub_827E04F0, sub_827EF2F8, sub_827EF938
 // =============================================================================
 
-// sub_828E02E8 — Render state dispatch: hooked as safety net.
+// sub_828E02E8 â€” Render state dispatch: hooked as safety net.
 // The device's function pointer table is populated at CreateDevice time
 // (in sub_82A50890 hook in imports.cpp), but this no-op catches any
 // cases where the table doesn't cover all offsets or the device pointer
@@ -8141,7 +8141,7 @@ PPC_FUNC_HOOK(sub_828E02E8) {
     // No-op: render state changes silently discarded.
 }
 
-// sub_82869620 — REMOVED: was hooking the WRONG FUNCTION.
+// sub_82869620 â€” REMOVED: was hooking the WRONG FUNCTION.
 // This address is a VMX128 geometry intersection test (ray-box or similar),
 // called by 6 physics/collision functions with vector pointers in r3-r6.
 // The hook was interpreting vector pointers as SPS database indices,
@@ -8149,7 +8149,7 @@ PPC_FUNC_HOOK(sub_828E02E8) {
 // Let the recompiled VMX geometry function run.
 
 // =============================================================================
-// RAGE fiStream NULL-Handle Safety Layer — REMOVED (Phase 4)
+// RAGE fiStream NULL-Handle Safety Layer â€” REMOVED (Phase 4)
 //
 // These band-aid hooks (sub_82273988, sub_827E8420, sub_827E87A0, sub_827E8730,
 // sub_827E7F98) are no longer needed.  The root cause was the RAGE allocator
@@ -8227,7 +8227,7 @@ PPC_FUNC_HOOK(sub_82A42BA8)
                         LOGF_WARNING("CreateShaderFromBytecode #{}: CACHE MISS hash=0x{:X} size={} flags=0x{:08X}",
                                      s_createShaderFromBytecodeCount, hash, totalSize, flags);
                     }
-                    // Return a dummy shader — do NOT fall through to original
+                    // Return a dummy shader â€” do NOT fall through to original
                     // GPU code which contains td assertions that trap.
                     GuestShader* dummy = CreateHostOnlyShader(ResourceType::PixelShader);
                     ctx.r3.u32 = CreateGuestShaderToken(dummy);
@@ -8246,7 +8246,7 @@ PPC_FUNC_HOOK(sub_82A42BA8)
                      s_createShaderFromBytecodeCount, s_createShaderHits, s_createShaderMisses);
     }
     
-    // Return dummy shader for any uncategorized case — never fall through
+    // Return dummy shader for any uncategorized case â€” never fall through
     // to original GPU code which contains td assertions that trap.
     GuestShader* fallback = CreateHostOnlyShader(ResourceType::PixelShader);
     if (g_defaultPixelShader == nullptr)
@@ -8423,7 +8423,7 @@ GUEST_FUNCTION_HOOK(sub_82A50F28, GpuMemAllocStub);
 // structures that caused crashes. Instead, we stub the low-level GPU memory
 // allocator (sub_82A50F28) which lets the game's own initialization code run.
 // =============================================================================
-// ENABLED — resource creation hooks allocate proper Guest* objects and register
+// ENABLED â€” resource creation hooks allocate proper Guest* objects and register
 // them in the resource registry so binding hooks can validate pointers.
 static GuestBuffer* GTAIV_CreateVertexBuffer(uint32_t device, uint32_t length, uint32_t usage, uint32_t pool, uint32_t unknown)
 {
@@ -8506,7 +8506,7 @@ GUEST_FUNCTION_HOOK(sub_82A44970, GTAIV_CreateVertexBuffer);
 GUEST_FUNCTION_HOOK(sub_82A44850, GTAIV_CreateTexture);
 
 // =============================================================================
-// RAGE CreateRenderTarget hook — sub_828BEC78
+// RAGE CreateRenderTarget hook â€” sub_828BEC78
 // =============================================================================
 // RAGE's own render target factory. It normally dispatches to sub_82A55538
 // (core Xenos GPU texture allocator) which contains twllei traps that fire
@@ -8545,7 +8545,7 @@ PPC_FUNC_HOOK(sub_828BEC78)
                      fmtCode, type, msaa, outPtr);
 
     if (type == 1 || type == 3) {
-        // Render-target texture (2D or cube) — create via existing CreateTexture path
+        // Render-target texture (2D or cube) â€” create via existing CreateTexture path
         const ResourceType resType = ResourceType::Texture;
         const auto texture = g_userHeap.AllocPhysical<GuestTexture>(resType);
         if (!texture) { ctx.r3.s32 = -1; return; }
@@ -8585,9 +8585,9 @@ PPC_FUNC_HOOK(sub_828BEC78)
         if (outPtr) PPC_STORE_U32(outPtr, handle);
         ctx.r3.s32 = 0;
     } else {
-        // Render target or depth/stencil surface — reuse existing CreateSurface.
+        // Render target or depth/stencil surface â€” reuse existing CreateSurface.
         // Compressed formats (DXT1/BC1, DXT4/BC3, DXT5/BC4/BC5) cannot be
-        // multisampled — Metal/Vulkan will assert/crash if MSAA > 1 is requested.
+        // multisampled â€” Metal/Vulkan will assert/crash if MSAA > 1 is requested.
         // Also treat fmt=0 as RGBA8 (1x1 placeholder surface).
         static auto IsCompressedFmt = [](uint32_t fmt) {
             switch (fmt) {
@@ -8600,7 +8600,7 @@ PPC_FUNC_HOOK(sub_828BEC78)
             default: return false;
             }
         };
-        const uint32_t safeFmt  = (fmtCode == 0) ? 0x1A200186u : fmtCode; // 0→RGBA8
+        const uint32_t safeFmt  = (fmtCode == 0) ? 0x1A200186u : fmtCode; // 0â†’RGBA8
         const uint32_t safeMsaa = (IsCompressedFmt(safeFmt)) ? 0u : (msaa > 0 ? 1u : 0u);
         GuestSurface* surface = CreateSurface(
             std::max(1u, width), std::max(1u, height),
@@ -8638,7 +8638,7 @@ GUEST_FUNCTION_HOOK(sub_82A47E28, UnlockVertexBuffer);
 #endif
 
 // NOTE(GTAIV): Hook the game's D3D Present wrapper.
-// Render path: sub_82856F08 → sub_828529B0 → sub_828507F8 → sub_82A467D8 → Video::Present
+// Render path: sub_82856F08 â†’ sub_828529B0 â†’ sub_828507F8 â†’ sub_82A467D8 â†’ Video::Present
 // 
 // CRITICAL: The original sub_82A467D8 increments device[16544] (FrameCounter), which
 // sub_828507F8 uses for frame pacing: "if (submitted - presented >= 2) skip Present".
@@ -8650,7 +8650,7 @@ PPC_FUNC_HOOK(sub_82A467D8)
     ++s_hookCount;
 
     // Diagnostic: trace the render dispatch path in sub_828C15C8
-    // Gate: *(0x82B0B48C) > 0 → enter render dispatch
+    // Gate: *(0x82B0B48C) > 0 â†’ enter render dispatch
     // Scene ptr: r11=0x831C2458, r3=*(r11), vtable=*(r3), func=vtable[64]
     if (s_hookCount <= 10 || s_hookCount % 2000 == 0) {
         uint32_t gateVal = PPC_LOAD_U32(0x82B0B48C);
@@ -8707,7 +8707,7 @@ PPC_FUNC_HOOK(sub_82A467D8)
     // sets this positive each frame. That kernel function is stubbed, so we
     // write 1 here after each present to unblock the render dispatch loop.
     // sub_828C1228 resets it to -1 after rendering, so the cycle is:
-    //   VdSwap writes 1 → render reads 1 → render body → writes -1 → repeat
+    //   VdSwap writes 1 â†’ render reads 1 â†’ render body â†’ writes -1 â†’ repeat
     {
         int32_t before = (int32_t)PPC_LOAD_U32(0x82B0B48C);
         PPC_STORE_U32(0x82B0B48C, 1);
@@ -8718,9 +8718,9 @@ PPC_FUNC_HOOK(sub_82A467D8)
     }
 }
 
-// PM4 buffer flush — defined via PPC_FUNC above (sub_82A499B8)
+// PM4 buffer flush â€” defined via PPC_FUNC above (sub_82A499B8)
 // PPC_FUNC(name) auto-registers as a guest function hook, no GUEST_FUNCTION_HOOK needed.
-// sub_82A4AA38 (ring buffer write loop) runs as original PPC code — it calls
+// sub_82A4AA38 (ring buffer write loop) runs as original PPC code â€” it calls
 // sub_82A499B8 internally, which now properly resets the buffer.
 
 // =============================================================================
@@ -8789,7 +8789,7 @@ GUEST_FUNCTION_HOOK(sub_826FE5C0, DrawPrimitiveUP);
 // to prevent Xbox 360-specific GPU commands from being executed.
 // =============================================================================
 
-// Texture/RT Surface Allocation — sub_82A55DC0
+// Texture/RT Surface Allocation â€” sub_82A55DC0
 // Creates a GPU texture/render-target by allocating memory (sub_821B3608),
 // then writing inline PM4 commands to set up texture descriptors.
 // Since we render natively (no GPU emulation), skip the PM4 commands.
@@ -8799,11 +8799,11 @@ extern "C" void __imp__sub_821B3608(PPCContext &ctx, uint8_t *base);
 PPC_FUNC_HOOK(sub_82A55DC0)
 {
     // r3 = first param (saved as r18), r4 = width, r5 = height,
-    // r9 = rect descriptor ptr (or 0 to use r4/r5), r10 = format (→ r31)
+    // r9 = rect descriptor ptr (or 0 to use r4/r5), r10 = format (â†’ r31)
     //
     // Original logic (gta4_recomp.71.cpp:67563-67576):
-    //   if (r9 != 0) → read rect {left(0), top(4), right(8), bottom(12)} from r9
-    //   else         → build rect {0, 0, r4, r5} on stack
+    //   if (r9 != 0) â†’ read rect {left(0), top(4), right(8), bottom(12)} from r9
+    //   else         â†’ build rect {0, 0, r4, r5} on stack
     //   width  = rect.right  - rect.left
     //   height = rect.bottom - rect.top
     uint32_t width, height;
@@ -8829,7 +8829,7 @@ PPC_FUNC_HOOK(sub_82A55DC0)
     // In headless mode, sub_82A56560 can pass garbage dimensions computed from
     // Xenos GPU register state that doesn't exist. If dimensions are clearly invalid,
     // substitute a small fallback (32x32) so allocation succeeds and the error/cleanup
-    // path (which triggers double-frees → heap corruption → hang) is never entered.
+    // path (which triggers double-frees â†’ heap corruption â†’ hang) is never entered.
     constexpr uint32_t kMaxTexDim = 16384;
     if (width > kMaxTexDim || height > kMaxTexDim) {
         static int s_clampLog = 0;
@@ -8899,14 +8899,14 @@ PPC_FUNC_HOOK(sub_82A55DC0)
     ctx.r3.u32 = physAddr;
 }
 
-// sub_82A56560 hook REMOVED — it is NOT a thin wrapper. The real function
+// sub_82A56560 hook REMOVED â€” it is NOT a thin wrapper. The real function
 // performs ~200 lines of dimension/format computation (calls sub_82A57240,
 // sub_82A57090) before calling sub_82A55DC0 with computed r4=width, r5=height,
 // r10=format. The old hook passed raw caller registers through, causing Metal
 // to crash in validateWithDevice with garbage dimensions/format.
 // The recompiled code handles this correctly.
 
-// PM4 Packet Builder stub — sub_82A492A8(device, cmdPtr, flags, param1, param2)
+// PM4 Packet Builder stub â€” sub_82A492A8(device, cmdPtr, flags, param1, param2)
 // This is called for EVERY draw call (from DrawPrimitive + UnifiedDraw paths).
 // We bypass it (return cmdPtr unchanged) but log first calls to confirm
 // which paths are active.
@@ -8917,11 +8917,11 @@ PPC_FUNC_HOOK(sub_82A492A8)
     if (s_count <= 20 || s_count % 5000 == 0)
         LOGF_WARNING("[PM4Builder] #{} device={:#x} flags={:#x} p1={:#x} p2={:#x}",
                      s_count, ctx.r3.u32, ctx.r5.u32, ctx.r6.u32, ctx.r7.u32);
-    // Return cmdPtr (r4) unchanged — skip PM4 packet building
+    // Return cmdPtr (r4) unchanged â€” skip PM4 packet building
     ctx.r3.u64 = ctx.r4.u64;
 }
 
-// PM4 Buffer Flush — simulates sub_82A49830 buffer pointer reset.
+// PM4 Buffer Flush â€” simulates sub_82A49830 buffer pointer reset.
 // Original function submits PM4 commands to Xenos hardware then resets
 // the write pointer. We skip the hardware submission (no Xenos) but must
 // properly reset pointers so callers see available buffer space.
@@ -8959,7 +8959,7 @@ PPC_FUNC_HOOK(sub_82A499B8)
                 GTAIV::SetDeviceU32(devicePtr, GTAIV::DeviceOffset::CommandBufferPtr, bufBase - 4);
                 // device[52] and device[56] retain their original init values
             } else {
-                // bufBase not initialized — advance writePtr minimally
+                // bufBase not initialized â€” advance writePtr minimally
                 GTAIV::SetDeviceU32(devicePtr, GTAIV::DeviceOffset::CommandBufferPtr, writePtr + 4);
             }
         }
@@ -8984,10 +8984,10 @@ PPC_FUNC_HOOK(sub_82A46578)
 // dedicated high-level hooks and never initializes or advances a Xenos ring.
 // =============================================================================
 
-// sub_82A49CB0 — PM4 resolve draw packet writer (no-op)
+// sub_82A49CB0 â€” PM4 resolve draw packet writer (no-op)
 PPC_FUNC_HOOK(sub_82A49CB0) { }
 
-// sub_82A3DF60 — dirty-state-to-PM4 flusher (no-op)
+// sub_82A3DF60 â€” dirty-state-to-PM4 flusher (no-op)
 //
 // Source proof: generated gta4_recomp.82.cpp starts the function at
 // sub_82A3DF60 and routes through device+13232 to sub_82A49458 when the
@@ -9240,7 +9240,7 @@ static void BindGTAIVVertexDeclaration(const char* source, uint32_t deviceAddr, 
     }
 }
 
-// sub_82A3A890 — GTA IV render-state vertex declaration setter.
+// sub_82A3A890 â€” GTA IV render-state vertex declaration setter.
 // Generated source proof: gta4_recomp.82.cpp stores r4 to device+10456 and
 // sets dirty qword device+16. Run it first, then bridge the resolved handle to
 // the host render queue.
@@ -9255,7 +9255,7 @@ PPC_FUNC_HOOK(sub_82A3A890)
     BindGTAIVVertexDeclaration("sub_82A3A890", deviceAddr, declarationHandle);
 }
 
-// sub_82A42930 — GTA IV device vertex declaration setter used by render
+// sub_82A42930 â€” GTA IV device vertex declaration setter used by render
 // wrapper callers such as sub_828C0688/sub_828C0848. Generated source proof:
 // gta4_recomp.82.cpp stores r4 to device+11812 and sets dirty qword device+16.
 PPC_FUNC_IMPL(__imp__sub_82A42930);
@@ -9270,7 +9270,7 @@ PPC_FUNC_HOOK(sub_82A42930)
 }
 
 // =============================================================================
-// Shader Binding Hooks — sub_82A42760 (SetVertexShader) / sub_82A424A8 (SetPixelShader)
+// Shader Binding Hooks â€” sub_82A42760 (SetVertexShader) / sub_82A424A8 (SetPixelShader)
 //
 // These functions bind a shader object to the device. On Xbox 360 they:
 //   1. Check if a deferred render context (device[2727]) intercepts the call
@@ -9939,9 +9939,9 @@ PPC_FUNC_HOOK(sub_82A3E348) {
 }
 
 // =============================================================================
-// Render State Hooks — REMOVED (2026-03-31)
+// Render State Hooks â€” REMOVED (2026-03-31)
 // The 31 SetRenderState<> hooks at 0x82541xxx-0x82543xxx were ALL Sonic '06
-// (MarathonRecomp) addresses — 0/31 exist in GTA IV's binary. They never fired.
+// (MarathonRecomp) addresses â€” 0/31 exist in GTA IV's binary. They never fired.
 // GTA IV sets render state via the RAGE device context dirty flags at 0x831C22A4.
 // The recompiled code handles this correctly; no hooks needed at this layer.
 // When RAGE wrapper hooks are fully implemented, render state will be captured
@@ -10032,3 +10032,4 @@ int D3DDevice_BeginShaderConstantF4(GuestDevice* device, uint32_t isPixelShader,
 }
 
 // GUEST_FUNCTION_HOOK(sub_825466E8, D3DDevice_BeginShaderConstantF4); // Disabled - Sonic 06 address
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

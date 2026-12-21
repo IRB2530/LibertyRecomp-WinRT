@@ -127,7 +127,7 @@ static std::array<std::string_view, 3> g_D3D12RequiredModules =
 
 // On Android, SDL3 runs the native entry point through SDLActivity.nativeRunMain,
 // which invokes SDL_main() rather than main(). Including <SDL3/SDL_main.h> in the
-// translation unit that defines main() aliases `main` → `SDL_main` at preprocess
+// translation unit that defines main() aliases `main` â†’ `SDL_main` at preprocess
 // time, so the existing main() body below gets picked up correctly. On desktop
 // this header is also a no-op unless SDL_MAIN_HANDLED is NOT defined; we leave
 // it mobile-only to preserve desktop entry points.
@@ -254,7 +254,7 @@ static void InstallRexGlueExceptionHandlers() {
     // RexGlue's ExceptionHandlerCallback already handles SIGBUS (macOS
     // delivers SIGBUS for PROT_NONE guard page writes). A raw handler
     // would override ExceptionHandlerCallback, preventing the MMIOHandler
-    // → AccessViolationCallback → stack guard expansion chain from working.
+    // â†’ AccessViolationCallback â†’ stack guard expansion chain from working.
     rex::arch::ExceptionHandler::Install(RexFallbackCrashHandler, nullptr);
     DIAG_EMIT("[RexGlue] Fallback exception handler installed (signal handlers active)\n");
 }
@@ -290,7 +290,7 @@ void HostStartup()
 // ----------------------------------------------------------------------------
 // Liberty watchdog: periodically dumps every XThread's lr/r1 so we can tell
 // where each guest thread is stuck when the game goes silent. Race-tolerant by
-// design — snapshots are approximate, but a stable repeated lr across ticks
+// design â€” snapshots are approximate, but a stable repeated lr across ticks
 // unambiguously identifies a hung thread.
 // ----------------------------------------------------------------------------
 static std::atomic<bool> g_libertyWatchdogRunning{false};
@@ -387,7 +387,7 @@ void KiSystemStartup()
     Debugger::Initialize();
     Debugger::StartCLIThread();
 
-    // NOTE: InitializeXenonMemoryRegions removed — RexGlue's LoadXexImage
+    // NOTE: InitializeXenonMemoryRegions removed â€” RexGlue's LoadXexImage
     // handles PE section initialization (writes .data, zeroes BSS).
     // The old call copied xex_header_data + zeroed BSS, but LoadXexImage
     // overwrites ALL of that.  Removing eliminates redundant work.
@@ -397,12 +397,12 @@ void KiSystemStartup()
     // rexcrt heap is now initialized in main() after Runtime::Setup(),
     // where runtime->memory() is available (matching rex_app.cpp pattern).
 
-    // SaveSystem removed — rexglue handles save/content via XAM.
+    // SaveSystem removed â€” rexglue handles save/content via XAM.
 
     // ---------------------------------------------------------------
     // REMOVED: Liberty's VFS, content registration, path cache, root
     // mappings.  RexGlue's VFS handles ALL file I/O now.
-    // RexGlue mounts game: → \Device\Harddisk0\Partition1 and the
+    // RexGlue mounts game: â†’ \Device\Harddisk0\Partition1 and the
     // GTA IV symlinks (common:, platform:, audio:, etc.) are
     // registered in main() after rex::Runtime::Setup().
     // ---------------------------------------------------------------
@@ -427,7 +427,7 @@ uint32_t LdrLoadModule(const std::filesystem::path &path)
 
     // Feed XDBFWrapper from the RAW FILE BYTES, not guest memory. Previously
     // Liberty memcpy'd the whole decompressed PE into guest memory just so
-    // XDBFWrapper could point at image.resource_offset inside g_memory.base —
+    // XDBFWrapper could point at image.resource_offset inside g_memory.base â€”
     // but rexglue's LoadXexImage then overwrote that same region immediately
     // afterwards, making the memcpy a pure waste (plus it was running before
     // rexglue finished setting up its own PE layout).
@@ -556,7 +556,7 @@ int main(int argc, char *argv[])
     if (rex::diagnostics::IsEnabled(rex::diagnostics::Category::kLogging))
         os::logger::Init();
 
-    // preload_executable.cpp removed — was Windows-only, NOP elsewhere.
+    // preload_executable.cpp removed â€” was Windows-only, NOP elsewhere.
 
     if (!useDefaultWorkingDirectory)
     {
@@ -627,7 +627,7 @@ int main(int argc, char *argv[])
     DIAG_EMIT("[Main] Content root: %s\n", rexContentRoot.string().c_str());
     DIAG_EMIT("[Main] Content root exists: %d\n", (int)std::filesystem::exists(rexContentRoot));
 
-    // Extract title update files BEFORE VFS init — HostPathDevice snapshots the
+    // Extract title update files BEFORE VFS init â€” HostPathDevice snapshots the
     // directory at mount time, so default.xexp must exist before rex::Runtime::Setup().
 #if !REX_PLATFORM_CONSOLE
     {
@@ -737,7 +737,7 @@ int main(int argc, char *argv[])
         // Let guest::initialize() (called inside Setup) install its SEH
         // signal handler normally.  After Setup(), we re-install
         // ExceptionHandler on top so the chain becomes:
-        //   ExceptionHandler (NULL-PC, MMIO) → SEH (data faults in __try)
+        //   ExceptionHandler (NULL-PC, MMIO) â†’ SEH (data faults in __try)
         // This matches standalone: ExceptionHandler saves SEH as its
         // "previous handler" and falls back to it for unhandled faults.
         // Give RexGlue full audio control via native CoreAudio on macOS and
@@ -822,10 +822,10 @@ int main(int argc, char *argv[])
         LibertyGCInit();
 #endif
 
-        // rexcrt heap init. Same reason as above — rex_app.cpp normally handles
+        // rexcrt heap init. Same reason as above â€” rex_app.cpp normally handles
         // this for ReXApp-derived apps, but Liberty owns its own main() so we
         // have to call it ourselves. Without this rexcrt_RtlAllocateHeap fails
-        // with "kernel memory is null" on every guest alloc → SIGBUS.
+        // with "kernel memory is null" on every guest alloc â†’ SIGBUS.
         if (!rex::kernel::crt::InitHeap(FLAGS_rexcrt_heap_size_mb, s_rexRuntime->memory())) {
             fprintf(stderr, "[Main] FATAL: rexcrt heap init failed\n");
             std::_Exit(1);
@@ -877,12 +877,12 @@ int main(int argc, char *argv[])
             fs->RegisterSymbolicLink("xbox360:", "\\Device\\Harddisk0\\Partition1\\xbox360");
             // X: drive prefix used by some game code
             fs->RegisterSymbolicLink("x:", "\\Device\\Harddisk0\\Partition1");
-            // update: symlink removed — rex::Runtime::SetupVfs()
+            // update: symlink removed â€” rex::Runtime::SetupVfs()
             // (runtime.cpp:272) already registers it. Liberty's override was
             // racing with rex's via std::multimap::insert (order-dependent
             // first-match in FindSymbolicLink).
             //
-            // cache:/cache1: devices removed — rexglue's runtime.cpp:292-294
+            // cache:/cache1: devices removed â€” rexglue's runtime.cpp:292-294
             // explicitly documents: "Do NOT register a device for cache:
             // paths... Games handle 'device not found' gracefully but don't
             // handle NAME_COLLISION well. Let cache: fail cleanly."
@@ -997,15 +997,15 @@ int main(int argc, char *argv[])
     std::filesystem::path modulePath;
 
 #if defined(LIBERTY_RECOMP_EMBEDDED_ASSETS)
-    // ── Embedded build (PS4 / Switch / iOS / Android) ────────────────────────
+    // â”€â”€ Embedded build (PS4 / Switch / iOS / Android) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     // Game files are already present in the package; skip installer wizard and
     // main menu entirely.  modulePath points directly at the embedded XEX.
     //
     // On Android we support two delivery modes:
-    //   (a) Folder picker — LibertySDLActivity pushes an already-extracted
+    //   (a) Folder picker â€” LibertySDLActivity pushes an already-extracted
     //       game directory via nativeSetGameRoot(). g_androidGameRoot is set,
     //       GetGameRoot() returns it verbatim, and there is no OBB to unpack.
-    //   (b) OBB expansion file — the APK ships alongside a .obb zip under
+    //   (b) OBB expansion file â€” the APK ships alongside a .obb zip under
     //       /sdcard/Android/obb/<pkg>/main.<versionCode>.<pkg>.obb. We locate
     //       the zip, unzip it into internal storage, and update the cached
     //       game root. Only runs when a .obb file actually exists; the env
@@ -1047,7 +1047,7 @@ int main(int argc, char *argv[])
         fflush(stdout);
         std::_Exit(1);
     }
-    DIAG_EMIT("[Main] Embedded build — game root: %s\n",
+    DIAG_EMIT("[Main] Embedded build â€” game root: %s\n",
               EmbeddedAssets::GetGameRoot().string().c_str());
 
     // Video device is still needed for rendering.
@@ -1058,7 +1058,7 @@ int main(int argc, char *argv[])
     const bool showMainMenu       = false;
 
 #else
-    // ── Desktop build ─────────────────────────────────────────────────────────
+    // â”€â”€ Desktop build â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     bool isGameInstalled = Installer::checkGameInstall(GetGamePath(), modulePath);
     bool runInstallerWizard = forceInstaller || forceDLCInstaller || !isGameInstalled;
 
@@ -1129,7 +1129,7 @@ int main(int argc, char *argv[])
     {
         auto* rt = rex::Runtime::instance();
 
-        // VFS setup removed — rex::Runtime::SetupVfs() (runtime.cpp:253-262)
+        // VFS setup removed â€” rex::Runtime::SetupVfs() (runtime.cpp:253-262)
         // already registers the HostPathDevice at \Device\Harddisk0\Partition1
         // plus symlinks for game: and d: during Runtime construction. Liberty's
         // duplicate block was re-inserting a second HostPathDevice + re-binding
@@ -1149,13 +1149,13 @@ int main(int argc, char *argv[])
             heap->Protect(PPC_IMAGE_BASE, PPC_IMAGE_SIZE,
                           rex::memory::kMemoryProtectRead | rex::memory::kMemoryProtectWrite);
         }
-        DIAG_EMIT("[Main] XEX loaded — PE data sections now authoritative\n");
+        DIAG_EMIT("[Main] XEX loaded â€” PE data sections now authoritative\n");
     }
 
-    // xex_header_data diff removed — was a diagnostic for an overlay
+    // xex_header_data diff removed â€” was a diagnostic for an overlay
     // we stopped applying. rexglue's LoadXexImage is authoritative.
     {
-        // GPU context GOT entry — keep this patch.
+        // GPU context GOT entry â€” keep this patch.
         // RexGlue may not resolve this specific import (ordinal 446).
         constexpr uint32_t GOT_GPU_CONTEXT = 0x82000768;
         constexpr uint32_t GPU_CONTEXT_GLOBAL = 0x83124900;
@@ -1213,7 +1213,7 @@ int main(int argc, char *argv[])
     });
 
     // ------------------------------------------------------------------
-    // Launch the game via RexGlue's LaunchModule — creates the main
+    // Launch the game via RexGlue's LaunchModule â€” creates the main
     // XThread with entry point, stack size, and TLS from the XEX header.
     // This is exactly how standalone RexGlue works.
     // ------------------------------------------------------------------
@@ -1309,4 +1309,5 @@ int main(int argc, char *argv[])
     return 0;
 }
 
-// String function stubs removed — RexGlue (xboxkrnl_strings) handles these.
+// String function stubs removed â€” RexGlue (xboxkrnl_strings) handles these.
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

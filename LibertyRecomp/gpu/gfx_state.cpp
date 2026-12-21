@@ -273,7 +273,7 @@ static uint32_t CalculateTriangleCount(D3DPrimitiveType primType, uint32_t count
 void EndDrawCall() {
     s_totalDrawCalls++;
     s_frameDrawCalls++;
-    // (removed duplicate s_frameDrawCalls++ that was here — stats were doubled)
+    // (removed duplicate s_frameDrawCalls++ that was here â€” stats were doubled)
     
     // Estimate triangle count based on primitive type
     uint32_t count = s_currentDrawCall.indexed ? 
@@ -445,3 +445,4 @@ void ShutdownGfxState() {
 }
 
 } // namespace GTAIV
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

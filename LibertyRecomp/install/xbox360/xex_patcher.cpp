@@ -305,3 +305,4 @@ bool XexPatcher::LzxDeltaApplyPatch(const uint8_t* patchData, uint32_t patchSize
 
 } // namespace install
 } // namespace liberty
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

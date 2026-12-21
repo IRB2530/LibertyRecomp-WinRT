@@ -119,3 +119,4 @@ float4 shaderMain(PSInput input) : SV_Target
     
     return float4(result, 1.0);
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

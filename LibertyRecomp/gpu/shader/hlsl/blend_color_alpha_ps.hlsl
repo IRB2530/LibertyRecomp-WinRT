@@ -14,3 +14,4 @@ float4 shaderMain(in float4 iPos : SV_Position, in float4 iTexCoord0 : TEXCOORD0
     color.a = g_SrcAlpha_DestAlpha.y + (1.0 - color.a) * g_SrcAlpha_DestAlpha.x;
     return color;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

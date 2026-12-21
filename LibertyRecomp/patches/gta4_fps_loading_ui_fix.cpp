@@ -64,3 +64,4 @@ PPC_FUNC_HOOK(sub_821F2FD8)
     PPC_STORE_U32(gta4::fps::loading_ui::kCdSpinnerLastFrameAddress,
                   advance ? (rawFrame ^ 1U) : rawFrame);
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

@@ -25,7 +25,7 @@ void Update();
 // ============================================================================
 
 // GET_MOTION_SENSOR_VALUES - Returns accelerometer values in PS3 SIXAXIS format
-// Values are in g-forces (1g = 9.81 m/s²)
+// Values are in g-forces (1g = 9.81 m/sÂ²)
 void GetMotionSensorValues(float* outX, float* outY, float* outZ);
 
 // GET_PAD_ORIENTATION / GET_PAD_PITCH_ROLL - Returns controller orientation
@@ -107,3 +107,4 @@ namespace VehicleState {
     bool IsAiming();
     bool IsOnMotorcycle();  // Phase 2
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

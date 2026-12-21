@@ -5,8 +5,8 @@
 // PS4 save data lives in a kernel-managed encrypted container.  Before any
 // file I/O can happen the container must be explicitly mounted via the SCE
 // SaveData API, which returns a POSIX mount point path (e.g. "/savedata0").
-// After mounting, that path behaves like a normal filesystem directory —
-// open/stat/readdir all work — so HostPathDevice can be pointed directly at it.
+// After mounting, that path behaves like a normal filesystem directory â€”
+// open/stat/readdir all work â€” so HostPathDevice can be pointed directly at it.
 //
 // Call MountSaveData() once during application startup (after ps4_main sets up
 // UserService and NP context) and pass the returned path to Runtime as the
@@ -21,7 +21,7 @@ namespace os::savedata {
 /// container for this title, and mounts it.
 ///
 /// @param user_id   SCE user ID (from sceUserServiceGetInitialUser).
-/// @param dir_name  Save data directory name inside the container (≤31 chars,
+/// @param dir_name  Save data directory name inside the container (â‰¤31 chars,
 ///                  e.g. "GTAIV00").  Used as a sub-directory so one container
 ///                  can hold multiple distinct save slots.
 ///
@@ -40,3 +40,4 @@ void UmountSaveData(const std::string& mount_point);
 
 }  // namespace os::savedata
 #endif // LIBERTY_RECOMP_PS4
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

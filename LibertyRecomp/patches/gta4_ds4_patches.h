@@ -140,3 +140,4 @@ void ClearCameraTogglePending();
 void CycleWeapon(int direction);
 
 } // namespace DS4Patches
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

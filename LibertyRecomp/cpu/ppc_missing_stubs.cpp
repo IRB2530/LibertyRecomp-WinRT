@@ -83,3 +83,4 @@ PPC_FUNC_IMPL(__imp__sub_82586680) { }
 PPC_FUNC_IMPL(__imp__sub_82596428) { }
 PPC_FUNC_IMPL(__imp__sub_82563E30) { }
 PPC_FUNC_IMPL(__imp__sub_825A2518) { }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

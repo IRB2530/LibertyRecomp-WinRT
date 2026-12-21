@@ -15,13 +15,13 @@
 // every allocation through RexGlue's SystemHeapAlloc / SystemHeapFree so
 // there is ONE memory manager for the entire address space.
 //
-// The game's own malloc (sub_8218BF20) is NOT hooked — it runs as
+// The game's own malloc (sub_8218BF20) is NOT hooked â€” it runs as
 // recompiled PPC code and calls NtAllocateVirtualMemory via RexGlue.
 // =============================================================================
 
 Heap g_userHeap;
 
-// Helper: get RexGlue Memory* — returns nullptr before RexGlue is up.
+// Helper: get RexGlue Memory* â€” returns nullptr before RexGlue is up.
 static rex::memory::Memory* rexmem() {
   auto* ks = rex::system::kernel_state();
   return ks ? ks->memory() : nullptr;
@@ -32,7 +32,7 @@ void Heap::Init() {
   // with SystemHeapAlloc) is brought up inside rex::Runtime::Setup() at
   // main.cpp:~567, and the rexcrt CRT heap is initialised at main.cpp:~594.
   // This function survives only as a symbol for the legacy bootstrap call
-  // path — it allocates nothing and owns no state. Do not log from here:
+  // path â€” it allocates nothing and owns no state. Do not log from here:
   // the old log line was misleading (it fired after Heap::Init was already
   // effectively complete, suggesting late heap init when there was none).
 }
@@ -94,3 +94,4 @@ size_t Heap::Size(void *ptr) {
   heap->QuerySize(guest, &sz);
   return sz;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

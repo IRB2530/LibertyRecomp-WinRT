@@ -51,7 +51,7 @@ namespace os::achievements::android
     // thread and writes the result via `callback` (optional). Returns false
     // immediately if not initialised or the ID is out of range.
     //
-    // callback may be nullptr — in that case the query is issued for its
+    // callback may be nullptr â€” in that case the query is issued for its
     // cache-refresh side-effect only. Invoked on the worker thread.
     bool QueryStatus(uint32_t xbox_id, void (*callback)(uint32_t xbox_id, bool unlocked, int32_t current_steps));
 }
@@ -61,3 +61,4 @@ namespace os::achievements::android
 void LibertyAndroidOnXboxAchievementUnlocked(uint32_t xbox_id);
 
 #endif // REX_PLATFORM_ANDROID
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

@@ -54,3 +54,4 @@ struct ISOFileSystem : VirtualFileSystem
 
     static std::unique_ptr<ISOFileSystem> create(const std::filesystem::path &isoPath);
 };
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

@@ -31,3 +31,4 @@ void ButtonWindow::Close()
     s_isVisible = false;
     g_buttonKey.clear();
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

@@ -489,12 +489,12 @@ static const int WIZARD_INSTALL_TEXTURE_INDEX[] =
 // These are ordered from bottom to top in a 3x2 grid.
 const char* LANGUAGE_TEXT[] =
 {
-    "FRANÇAIS", // French
+    "FRANÃ‡AIS", // French
     "DEUTSCH", // German
     "ENGLISH", // English
-    "ESPAÑOL", // Spanish
+    "ESPAÃ‘OL", // Spanish
     "ITALIANO", // Italian
-    "日本語", // Japanese
+    "æ—¥æœ¬èªž", // Japanese
 };
 
 const ELanguage LANGUAGE_ENUM[] =
@@ -2288,3 +2288,4 @@ bool InstallerWizard::Run(std::filesystem::path installPath, bool skipGame)
 }
 
 #endif // !LIBERTY_RECOMP_PS4 && !LIBERTY_RECOMP_NX
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

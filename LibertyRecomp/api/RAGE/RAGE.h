@@ -741,19 +741,19 @@ namespace GTA4
     // Pool System (for entity management)
     // ==========================================================================
 
-    // CPool<T> — GTA IV entity pool (verified from sub_8291E858 init, sub_8291E3C0 alloc)
+    // CPool<T> â€” GTA IV entity pool (verified from sub_8291E858 init, sub_8291E3C0 alloc)
     //
     // Layout at 0x831C8EC0 (global pool pointer target):
-    //   +0x00  m_pData          — base pointer to entity array (T-sized slots)
-    //   +0x04  m_pFlags         — base pointer to flags array (1 byte per slot)
-    //   +0x08  m_critSection    — RTL_CRITICAL_SECTION (32 bytes on Xbox 360)
-    //   +0x28  m_totalCount     — total number of slots
-    //   +0x2C  m_freeCount      — slots currently available
-    //   +0x30  m_lastAllocIndex — index of last successful allocation (-1 = none)
-    //   +0x34  m_initialized    — set to 1 after Init()
+    //   +0x00  m_pData          â€” base pointer to entity array (T-sized slots)
+    //   +0x04  m_pFlags         â€” base pointer to flags array (1 byte per slot)
+    //   +0x08  m_critSection    â€” RTL_CRITICAL_SECTION (32 bytes on Xbox 360)
+    //   +0x28  m_totalCount     â€” total number of slots
+    //   +0x2C  m_freeCount      â€” slots currently available
+    //   +0x30  m_lastAllocIndex â€” index of last successful allocation (-1 = none)
+    //   +0x34  m_initialized    â€” set to 1 after Init()
     //
     // Flag byte semantics: bit 7 (0x80) = free, cleared on alloc, set on release.
-    // Entity stride: sizeof(T) — the initializer allocates (count * sizeof(T)) bytes.
+    // Entity stride: sizeof(T) â€” the initializer allocates (count * sizeof(T)) bytes.
     // Allocator (sub_8291E3C0) scans flags from lastAllocIndex+1, wrapping once.
 
     template<typename T>
@@ -828,4 +828,4 @@ namespace GTA4
     inline f32 CTimer::m_timeScale = 1.0f;
     inline bool CTimer::m_paused = false;
 }
-
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

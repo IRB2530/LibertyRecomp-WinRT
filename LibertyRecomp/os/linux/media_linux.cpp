@@ -326,3 +326,4 @@ bool os::media::IsExternalMediaPlaying()
 
     return g_isPlaying;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

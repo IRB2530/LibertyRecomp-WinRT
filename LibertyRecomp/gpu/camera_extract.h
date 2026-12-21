@@ -192,3 +192,4 @@ void ExtractCameraFromGuest(uint8_t* guestBase);
 void ExtractCameraFromShaderConstants(const float* vsConstants, ExtractedCameraData& out);
 
 } // namespace Camera
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

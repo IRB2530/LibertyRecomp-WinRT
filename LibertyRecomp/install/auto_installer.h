@@ -15,7 +15,7 @@ struct AutoInstaller {
     // Silently installs any missing DLC and applies the latest title update.
     // Called once at startup before the wizard check.
     //
-    // gamePath: GetGamePath() — the game install root.
+    // gamePath: GetGamePath() â€” the game install root.
     //
     // Source directories are read from Config::DLCSourceDir and
     // Config::UpdateSourceDir. These are written automatically when the
@@ -30,3 +30,4 @@ struct AutoInstaller {
     // scanning any directories.
     static AutoInstallResult Run(const std::filesystem::path& gamePath);
 };
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

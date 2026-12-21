@@ -44,3 +44,4 @@ PPC_FUNC_HOOK(sub_825381C0)
         gta4::fps::vehicle_camera::ScalePerFrameForce(
             static_cast<float>(ctx.f1.f64), timeStep));
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

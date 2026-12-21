@@ -6,3 +6,4 @@ bool os::media::IsExternalMediaPlaying()
     return false;
 }
 #endif // LIBERTY_RECOMP_PS4
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

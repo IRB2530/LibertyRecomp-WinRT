@@ -1,6 +1,6 @@
 #include "postprocess_cache.h"
 
-// Post-process shader cache entries — populated with hashes from postprocess_aa.h ShaderHash namespace.
+// Post-process shader cache entries â€” populated with hashes from postprocess_aa.h ShaderHash namespace.
 // Actual shader binary loading is handled by PostProcessRenderer via embedded headers;
 // this cache is used for hash-based lookup/validation by the AA system.
 PostProcessShaderEntry g_postprocessShaderEntries[] = {
@@ -26,3 +26,4 @@ PostProcessShaderEntry g_postprocessShaderEntries[] = {
 };
 
 const size_t g_postprocessShaderCount = sizeof(g_postprocessShaderEntries) / sizeof(g_postprocessShaderEntries[0]);
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

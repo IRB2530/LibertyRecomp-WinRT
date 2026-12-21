@@ -173,3 +173,4 @@ void UpdateChecker::visitWebsite()
     static_assert(false, "Visit website not implemented for this platform.");
 #endif
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

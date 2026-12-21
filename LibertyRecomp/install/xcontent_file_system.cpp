@@ -646,3 +646,4 @@ bool XContentFileSystem::check(const std::filesystem::path &contentPath)
     XContentPackageType packageType = XContentPackageType(packageTypeUint);
     return packageType == XContentPackageType::CON || packageType == XContentPackageType::LIVE || packageType == XContentPackageType::PIRS;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

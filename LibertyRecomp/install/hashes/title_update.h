@@ -13,3 +13,4 @@ struct TitleUpdateInfo {
 
 extern const TitleUpdateInfo TitleUpdates[];
 extern const size_t TitleUpdatesSize;
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

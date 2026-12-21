@@ -11,3 +11,4 @@
 
 // NP age-rating (same as GTA IV retail: 18+)
 #define LIBERTY_PS4_NP_AGE_RATING       18
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

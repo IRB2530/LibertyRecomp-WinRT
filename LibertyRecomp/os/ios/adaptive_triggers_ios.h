@@ -16,19 +16,19 @@ extern "C" {
 // `controller` is an opaque (__bridge) GCController* pointer.
 bool ios_adaptive_trigger_is_dualsense(void* controller);
 
-// Mode: Feedback — uniform resistance from `start_pos` to full pull.
+// Mode: Feedback â€” uniform resistance from `start_pos` to full pull.
 //   start_pos : 0.0 .. 1.0   (trigger travel where resistance begins)
 //   strength  : 0.0 .. 1.0   (resistive strength)
 void ios_adaptive_trigger_set_feedback(void* controller, int side,
                                        float start_pos, float strength);
 
-// Mode: Weapon — gun-trigger snap between `start` and `end`.
+// Mode: Weapon â€” gun-trigger snap between `start` and `end`.
 //   start, end : 0.0 .. 1.0  (start < end)
 //   strength   : 0.0 .. 1.0
 void ios_adaptive_trigger_set_weapon(void* controller, int side,
                                      float start, float end, float strength);
 
-// Mode: Vibration — rapid pulses past `start`.
+// Mode: Vibration â€” rapid pulses past `start`.
 //   start     : 0.0 .. 1.0
 //   amplitude : 0.0 .. 1.0
 //   frequency : Hz (typical range 1..50)
@@ -62,3 +62,4 @@ void ios_adaptive_trigger_apply_vehicle_profile(void* controller,
 #endif
 
 #endif // REX_PLATFORM_IOS
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

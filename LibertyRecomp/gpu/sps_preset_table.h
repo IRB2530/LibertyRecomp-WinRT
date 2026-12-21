@@ -204,3 +204,4 @@ static const SpsPresetEntry g_spsPresetTable[] = {
 };
 
 static const size_t g_spsPresetTableCount = 131;
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

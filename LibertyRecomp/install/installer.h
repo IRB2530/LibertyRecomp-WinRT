@@ -146,3 +146,4 @@ struct Installer
     static constexpr const char* HashSkipWarning = 
         "File integrity validation is disabled during development.";
 };
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

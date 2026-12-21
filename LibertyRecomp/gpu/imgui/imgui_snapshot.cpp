@@ -212,3 +212,4 @@ ImFont* ImFontAtlasSnapshot::GetFont(const char* name)
 
     return fontAtlas->AddFontFromFileTTF(name, 24.0f, nullptr, g_glyphRanges.data());
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

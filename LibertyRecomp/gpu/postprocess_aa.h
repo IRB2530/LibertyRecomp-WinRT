@@ -98,3 +98,4 @@ const char* GetModeStatusString(EModernAA mode);
 extern AAState g_aaState;
 
 } // namespace PostProcess
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

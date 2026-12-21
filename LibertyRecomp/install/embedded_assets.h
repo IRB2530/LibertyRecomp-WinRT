@@ -1,6 +1,6 @@
 #pragma once
 
-// ─────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // embedded_assets.h
 //
 // Build-time asset manifest for platforms that cannot use the installer wizard
@@ -11,7 +11,7 @@
 // LIBERTY_RECOMP_EMBEDDED_GAME_PATH.  Runtime code should call
 // EmbeddedAssets::IsAvailable() first; if it returns true, the installer UI
 // should be skipped and EmbeddedAssets::GetGameRoot() used instead.
-// ─────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 #include <filesystem>
 #include <string>
@@ -33,10 +33,10 @@ namespace EmbeddedAssets
 
     /// Root directory where embedded game files live at runtime.
     /// Platform-specific:
-    ///   iOS    → <Bundle>/Resources/game/
-    ///   Android→ <internal_storage>/game/   (extracted from OBB on first boot)
-    ///   PS4    → /app0/game/
-    ///   Switch → romfs:/game/
+    ///   iOS    â†’ <Bundle>/Resources/game/
+    ///   Androidâ†’ <internal_storage>/game/   (extracted from OBB on first boot)
+    ///   PS4    â†’ /app0/game/
+    ///   Switch â†’ romfs:/game/
     std::filesystem::path GetGameRoot();
 
     /// Returns the path of the embedded DLC, or empty if not present.
@@ -50,3 +50,4 @@ namespace EmbeddedAssets
     bool ExtractObbIfNeeded(const std::filesystem::path& obbPath,
                             const std::filesystem::path& destPath);
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

@@ -258,3 +258,4 @@ CONFIG_DEFINE_HIDDEN("Network", std::string, VirtualIP, "192.168.100.2/24", fals
 CONFIG_DEFINE_HIDDEN("Network", int32_t, ListenPort, 4242, false);
 CONFIG_DEFINE_HIDDEN("Network", bool, AutoConnect, false, false);
 CONFIG_DEFINE_HIDDEN("Network", bool, ShowStatusOverlay, true, false);
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

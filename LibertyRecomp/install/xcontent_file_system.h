@@ -82,3 +82,4 @@ struct XContentFileSystem : VirtualFileSystem
     static std::unique_ptr<XContentFileSystem> create(const std::filesystem::path &contentPath);
     static bool check(const std::filesystem::path &contentPath);
 };
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

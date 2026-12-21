@@ -34,3 +34,4 @@ bool FusionModernEnabled() {
   return vk::RawBufferLoad<uint>(g_PushConstants.SharedConstants + 0x428) != 0;
 }
 #endif
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

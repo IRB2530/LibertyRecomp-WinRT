@@ -24,4 +24,4 @@ public:
     static void Restart(std::vector<std::string> restartArgs = {});
     static void Exit();
 };
-
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

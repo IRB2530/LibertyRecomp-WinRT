@@ -1,4 +1,4 @@
-// PS4 native HID driver — replaces sdl_hid.cpp on PlayStation 4
+// PS4 native HID driver â€” replaces sdl_hid.cpp on PlayStation 4
 // Uses OpenOrbis scePad API for DualShock 4 input
 
 #include <stdafx.h>
@@ -14,7 +14,7 @@
 #include <mutex>
 #include <queue>
 
-// ── Internal state ───────────────────────────────────────────────────────────
+// â”€â”€ Internal state â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 static int32_t g_padHandle = -1;
 static XAMINPUT_GAMEPAD g_gamepadState{};
@@ -38,7 +38,7 @@ static uint8_t g_lightBarR = 0, g_lightBarG = 0, g_lightBarB = 64;
 static std::queue<hid::KeystrokeEvent> s_keystrokeQueues[4];
 static std::mutex s_keystrokeMutex;
 
-// ── Button mapping: OrbisPadButton → XAMINPUT_GAMEPAD ────────────────────────
+// â”€â”€ Button mapping: OrbisPadButton â†’ XAMINPUT_GAMEPAD â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 static uint16_t MapButtons(uint32_t orbisButtons)
 {
@@ -58,7 +58,7 @@ static uint16_t MapButtons(uint32_t orbisButtons)
     if (orbisButtons & ORBIS_PAD_BUTTON_L1)       out |= XAMINPUT_GAMEPAD_LEFT_SHOULDER;
     if (orbisButtons & ORBIS_PAD_BUTTON_R1)       out |= XAMINPUT_GAMEPAD_RIGHT_SHOULDER;
 
-    // Face buttons — positional mapping (Cross=bottom=A, Circle=right=B, etc.)
+    // Face buttons â€” positional mapping (Cross=bottom=A, Circle=right=B, etc.)
     if (orbisButtons & ORBIS_PAD_BUTTON_CROSS)    out |= XAMINPUT_GAMEPAD_A;
     if (orbisButtons & ORBIS_PAD_BUTTON_CIRCLE)   out |= XAMINPUT_GAMEPAD_B;
     if (orbisButtons & ORBIS_PAD_BUTTON_SQUARE)   out |= XAMINPUT_GAMEPAD_X;
@@ -76,7 +76,7 @@ static int16_t ConvertStick(uint8_t raw)
     return static_cast<int16_t>(val);
 }
 
-// ── Poll current pad state ───────────────────────────────────────────────────
+// â”€â”€ Poll current pad state â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 static void PollPad()
 {
@@ -95,7 +95,7 @@ static void PollPad()
     auto& pad = g_gamepadState;
     pad.wButtons = MapButtons(data.buttons);
 
-    // Analog sticks (0-255, 128=center) → int16 (-32768..32767)
+    // Analog sticks (0-255, 128=center) â†’ int16 (-32768..32767)
     pad.sThumbLX = ConvertStick(data.leftStick.x);
     pad.sThumbLY = static_cast<int16_t>(~ConvertStick(data.leftStick.y)); // Y inverted
     pad.sThumbRX = ConvertStick(data.rightStick.x);
@@ -105,7 +105,7 @@ static void PollPad()
     pad.bLeftTrigger  = data.analogButtons.l2;
     pad.bRightTrigger = data.analogButtons.r2;
 
-    // Motion sensors — always available on DS4
+    // Motion sensors â€” always available on DS4
     if (g_motionSensorEnabled) {
         g_motionState.hasGyro = true;
         g_motionState.hasAccel = true;
@@ -173,7 +173,7 @@ static void PollPad()
     g_lastTouchTimestamp = data.timestamp;
 }
 
-// ── Public hid:: interface ───────────────────────────────────────────────────
+// â”€â”€ Public hid:: interface â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 namespace hid {
 
@@ -290,7 +290,7 @@ void ClearKeystrokeQueue(uint8_t userIndex)
             s_keystrokeQueues[userIndex].pop();
 }
 
-// ── Motion ───────────────────────────────────────────────────────────────────
+// â”€â”€ Motion â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 bool HasMotionSensor() { return true; } // DS4 always has motion
 
@@ -312,7 +312,7 @@ void ResetMotionOrientation()
     scePadResetOrientation(g_padHandle);
 }
 
-// ── Light Bar ────────────────────────────────────────────────────────────────
+// â”€â”€ Light Bar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 bool HasLightBar() { return true; } // DS4 always has light bar
 
@@ -324,7 +324,7 @@ void SetLightBarColor(uint8_t r, uint8_t g, uint8_t b)
     g_lightBarR = r; g_lightBarG = g; g_lightBarB = b;
 }
 
-// ── Touchpad ─────────────────────────────────────────────────────────────────
+// â”€â”€ Touchpad â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 bool HasTouchpad() { return true; } // DS4 always has touchpad
 
@@ -335,7 +335,7 @@ void UpdateTouchpadState()
     // Touchpad is already updated in PollPad()
 }
 
-// ── Adaptive Triggers (DS4 does NOT have adaptive triggers) ──────────────────
+// â”€â”€ Adaptive Triggers (DS4 does NOT have adaptive triggers) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 bool HasAdaptiveTriggers() { return false; }
 
@@ -346,3 +346,4 @@ void ShutdownDualSense() {}
 } // namespace hid
 
 #endif // LIBERTY_RECOMP_PS4
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

@@ -20,7 +20,8 @@ bool LibertyPS4UnlockTrophy(int trophy_id)
     int32_t ret = sceNpTrophyUnlockTrophy(g_np_context, g_np_handle,
                                            trophy_id, &platinum_id);
 
-    // 0x80551604 = SCE_NP_TROPHY_ERROR_ALREADY_UNLOCKED — not an error
+    // 0x80551604 = SCE_NP_TROPHY_ERROR_ALREADY_UNLOCKED â€” not an error
     return (ret == 0 || ret == 0x80551604);
 }
 #endif // LIBERTY_RECOMP_PS4
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

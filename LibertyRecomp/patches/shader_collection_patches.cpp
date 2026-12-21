@@ -24,7 +24,7 @@ static constexpr uint32_t STR_COMMON_SHADERS         = 0x820009D4;
 static constexpr uint32_t STR_UPDATE_SHADERS         = 0x820024F0;
 static constexpr uint32_t ADDR_RPF_MODE_FLAG         = 0x831B59F8;
 
-// sub_8285DD10 — removed. Was forcing RPF mode by overriding return value.
+// sub_8285DD10 â€” removed. Was forcing RPF mode by overriding return value.
 // Instead, set the RPF flag (0x831B59F8) in guest memory during init so the
 // recompiled code naturally takes the RPF path. See memory.cpp.
 
@@ -97,11 +97,11 @@ PPC_FUNC_HOOK(sub_828CAA60)
     // there, but on the recomp it is pure-zero, so sub_828CAA60's path-
     // build branch constructs `"/<name>.fxc"` (empty base) and the
     // downstream fiDevice lookup returns a null/invalid device pointer
-    // → vtable deref at guest 0 → SIGBUS.
+    // â†’ vtable deref at guest 0 â†’ SIGBUS.
     //
     // Detect the empty base-path and pre-populate it with the canonical
     // "common:/shaders" value (same string the game writes on the real
-    // hardware). This is a pre-call fix-up — the real sub_828C8D78 still
+    // hardware). This is a pre-call fix-up â€” the real sub_828C8D78 still
     // runs later under sub_821B3CE8 and overwrites with the identical
     // value, so no ordering assumption is broken.
     if (PPC_LOAD_U8(ADDR_TUNE_SHADERS_LIB) == 0)
@@ -127,3 +127,4 @@ PPC_FUNC_HOOK(sub_828CAA60)
         fflush(stderr);
     }
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

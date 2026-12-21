@@ -1,5 +1,5 @@
 // streaming_prefetch_patches.cpp
-// Predictive streaming prefetch for PC — increases effective streaming radius
+// Predictive streaming prefetch for PC â€” increases effective streaming radius
 // based on camera velocity so resources ahead of camera movement are loaded
 // before they're needed.
 //
@@ -17,7 +17,7 @@
 //
 // Strategy: track camera velocity, scale the distance parameter fed to the
 // original StreamAtDistance so the game naturally requests at a larger radius
-// when the player is moving fast. No new streaming requests are injected —
+// when the player is moving fast. No new streaming requests are injected â€”
 // we just inflate the distance the existing callers pass in.
 
 #include <kernel/function.h>
@@ -29,10 +29,10 @@
 // Guest memory addresses
 // =============================================================================
 
-// Camera position vec3 (float x, y, z) — written per-frame by scene state machine
+// Camera position vec3 (float x, y, z) â€” written per-frame by scene state machine
 static constexpr uint32_t ADDR_CAMERA_POS = 0x82AA89D0;
 
-// Scene state machine state dword — 0 = inactive, >2 = camera pos valid
+// Scene state machine state dword â€” 0 = inactive, >2 = camera pos valid
 static constexpr uint32_t ADDR_SCENE_STATE = 0x82B977F0;
 
 // =============================================================================
@@ -40,7 +40,7 @@ static constexpr uint32_t ADDR_SCENE_STATE = 0x82B977F0;
 // =============================================================================
 
 // Minimum camera speed (world units/frame) before prefetch activates.
-// Below this threshold the camera is essentially stationary — no prefetch needed.
+// Below this threshold the camera is essentially stationary â€” no prefetch needed.
 static constexpr float VELOCITY_THRESHOLD = 0.5f;
 
 // Maximum distance multiplier applied on top of the base distance.
@@ -131,7 +131,7 @@ static float GetDistanceScale()
 }
 
 // =============================================================================
-// Hook: sub_821D08A8 — StreamAtDistance
+// Hook: sub_821D08A8 â€” StreamAtDistance
 // =============================================================================
 // Original signature: void StreamAtDistance(uint32_t resource_id, double distance)
 //   r3  = resource_id
@@ -147,10 +147,11 @@ PPC_FUNC_HOOK(sub_821D08A8)
     float scale = GetDistanceScale();
 
     if (scale > 1.0f) {
-        // Scale the distance parameter — the original function reads f1
+        // Scale the distance parameter â€” the original function reads f1
         ctx.f1.f64 = ctx.f1.f64 * static_cast<double>(scale);
     }
 
     // Call the original StreamAtDistance with (potentially inflated) distance
     __imp__sub_821D08A8(ctx, base);
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

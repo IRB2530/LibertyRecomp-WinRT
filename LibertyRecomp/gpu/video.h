@@ -64,14 +64,14 @@ struct GuestSamplerState
     be<uint32_t> data[6];
 };
 
-// grcDevice — GTA IV v8 (default.xex). Size 0x5780, allocated 128-byte aligned
+// grcDevice â€” GTA IV v8 (default.xex). Size 0x5780, allocated 128-byte aligned
 // by sub_82A416B8. Name kept as "GuestDevice" for search-compat with the
 // UnleashedRecomp hook heritage; field offsets verified against PPC
-// addi/rlwinm/mulli index math in the recomp codegen — see
+// addi/rlwinm/mulli index math in the recomp codegen â€” see
 // docs/unleashed-mirror-research/03-grcdevice-header-spec.md.
 //
 // NOTE: GTA IV does NOT use Sonic/Unleashed's per-device
-// setRenderStateFunctions[] / setSamplerStateFunctions[] LUTs — its
+// setRenderStateFunctions[] / setSamplerStateFunctions[] LUTs â€” its
 // renderstate funnel sub_828C19C0 is an inline `bctr` switch against a
 // read-only jump table at .rodata:0x828C1A04. Those fields are absent here.
 struct GuestDevice
@@ -86,14 +86,14 @@ struct GuestDevice
     // ---- 0x0028..0x0480 : PM4 work-pointer pair + uncharted filler ----
     uint8_t padding0028[0x458];
 
-    // ---- 0x0480 : Sampler state array (24 × 24 bytes) ----
+    // ---- 0x0480 : Sampler state array (24 Ã— 24 bytes) ----
     GuestSamplerState samplerStates[24];        // +0x480..+0x6C0
     uint8_t padding06C0[0xC0];                  // +0x6C0..+0x780
 
-    // ---- 0x0780 : VS float constants [256 × vec4] (raw big-endian bytes) ----
+    // ---- 0x0780 : VS float constants [256 Ã— vec4] (raw big-endian bytes) ----
     uint32_t vertexShaderFloatConstants[256 * 4];   // +0x0780..+0x1780
 
-    // ---- 0x1780 : PS float constants [256 × vec4] (raw big-endian bytes) ----
+    // ---- 0x1780 : PS float constants [256 Ã— vec4] (raw big-endian bytes) ----
     uint32_t pixelShaderFloatConstants[256 * 4];    // +0x1780..+0x2780
 
     // ---- 0x2780 : VS/PS bool + int constants ----
@@ -156,7 +156,7 @@ struct GuestDevice
     be<uint32_t> cmdBufGpuAddr;                 // +0x35CC
     uint8_t padding35D0[0x80];                  // +0x35D0..+0x3650
 
-    // ---- 0x3650 : PM4 descriptor ring (112 × 8 B) ----
+    // ---- 0x3650 : PM4 descriptor ring (112 Ã— 8 B) ----
     struct { be<uint32_t> flags; be<uint32_t> gpuAddr; } pm4Ring[112];
                                                 // +0x3650..+0x39D0
 
@@ -707,3 +707,4 @@ inline bool g_needsResize;
 extern std::unique_ptr<GuestTexture> LoadTexture(const uint8_t* data, size_t dataSize, RenderComponentMapping componentMapping = RenderComponentMapping());
 
 extern void VideoConfigValueChangedCallback(class IConfigDef* config);
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

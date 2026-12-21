@@ -1,7 +1,7 @@
 #pragma once
 
 // LR's logging macros now forward to rexglue's spdlog-based logger.
-// Call sites keep working unchanged — each LOG_* / LOGF_* macro maps to the
+// Call sites keep working unchanged â€” each LOG_* / LOGF_* macro maps to the
 // appropriate REXLOG_* severity on the core category.
 //
 //   None     -> INFO    (default/plain info)
@@ -38,7 +38,7 @@
 #define LOGF_WARNING(fmt_str, ...) REXLOG_WARN (fmt_str, ##__VA_ARGS__)
 #define LOGF_ERROR(fmt_str, ...)   REXLOG_ERROR(fmt_str, ##__VA_ARGS__)
 
-// Legacy LOGF_IMPL(Severity, "func_name", fmt, args...) — maps to the
+// Legacy LOGF_IMPL(Severity, "func_name", fmt, args...) â€” maps to the
 // corresponding severity macro, dropping the func name (spdlog captures it).
 #define LOGF_IMPL_Utility(func, fmt_str, ...) REXLOG_DEBUG(fmt_str, ##__VA_ARGS__)
 #define LOGF_IMPL_Info(func, fmt_str, ...)    REXLOG_INFO (fmt_str, ##__VA_ARGS__)
@@ -49,7 +49,7 @@
 #define LOGF_IMPL_None(func, fmt_str, ...)    REXLOG_INFO (fmt_str, ##__VA_ARGS__)
 #define LOGF_IMPL(sev, func, fmt_str, ...)    LOGF_IMPL_##sev(func, fmt_str, ##__VA_ARGS__)
 
-// Non-function-specific ("*") variants — spdlog doesn't distinguish, so they
+// Non-function-specific ("*") variants â€” spdlog doesn't distinguish, so they
 // collapse onto the same severity macros. The visual "*" prefix from the old
 // logger is no longer emitted; callers that relied on it should include a
 // marker in their format string.
@@ -92,7 +92,7 @@ namespace os::logger
 
     // Forwards a pre-formatted string to spdlog at the requested severity.
     // The `func` parameter is accepted for source compatibility with the
-    // legacy signature but is ignored — spdlog captures __FUNCTION__ via
+    // legacy signature but is ignored â€” spdlog captures __FUNCTION__ via
     // source_loc inside the REXLOG_* macros.
     inline void Log(std::string_view str,
                     ELogType type = ELogType::None,
@@ -109,3 +109,4 @@ namespace os::logger
         }
     }
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

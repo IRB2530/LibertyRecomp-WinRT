@@ -1,4 +1,4 @@
-﻿#include <stdafx.h>
+#include <stdafx.h>
 #include "memory.h"
 
 #include "../cpu/ppc_context.h"
@@ -152,5 +152,4 @@ void* MmGetHostAddress(uint32_t ptr)
 {
     return g_memory.Translate(ptr);
 }
-
-
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

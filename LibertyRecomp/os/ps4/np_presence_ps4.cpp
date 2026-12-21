@@ -1,5 +1,5 @@
 // =============================================================================
-// PS4 Online Presence — sceNpActivity implementation
+// PS4 Online Presence â€” sceNpActivity implementation
 // Sets a visible activity string in the XMB / Friends list.
 // Called through the same os::discord:: namespace so main.cpp is platform-agnostic.
 // =============================================================================
@@ -17,7 +17,7 @@ extern int32_t g_ps4_user_id;
 
 namespace os::discord
 {
-    // ── sceNpActivity presence strings ────────────────────────────────────────
+    // â”€â”€ sceNpActivity presence strings â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     // Sony recommends short, localised strings; we keep them EN-US for now.
     static constexpr const char* STATUS_IN_GAME = "Playing Grand Theft Auto IV";
     static constexpr const char* STATUS_LOADING = "Loading Grand Theft Auto IV";
@@ -25,7 +25,7 @@ namespace os::discord
 
     static bool s_initialized = false;
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
+    // â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     static void PushStatus(const char* status)
     {
         if (!s_initialized || g_ps4_user_id <= 0) return;
@@ -38,7 +38,7 @@ namespace os::discord
         sceNpActivitySetPresence(g_ps4_user_id, &presence);
     }
 
-    // ── Public API ─────────────────────────────────────────────────────────────
+    // â”€â”€ Public API â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     void Initialize()
     {
         // sceNpActivity is initialised as part of the NP context in ps4_main.cpp.
@@ -78,3 +78,4 @@ namespace os::discord
 } // namespace os::discord
 
 #endif // LIBERTY_RECOMP_PS4
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

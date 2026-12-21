@@ -8,7 +8,7 @@
 std::filesystem::path os::process::GetExecutablePath()
 {
     // On Switch homebrew, envGetLoaderInfo() returns the path of the current NRO.
-    // envGetNextLoadPath() is wrong here — it returns the chainload target, not us.
+    // envGetNextLoadPath() is wrong here â€” it returns the chainload target, not us.
     const char* path = envGetLoaderInfo();
     if (path && path[0] != '\0')
         return std::filesystem::path(path);
@@ -50,3 +50,4 @@ void os::process::ShowConsole()
     // No-op on Switch
 }
 #endif // REX_PLATFORM_NX
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

@@ -2654,3 +2654,4 @@
  AF3 opARcpF3(outAF3 d,inAF3 a){d=ARcpF3(a);return d;}
  AF4 opARcpF4(outAF4 d,inAF4 a){d=ARcpF4(a);return d;}
 #endif
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

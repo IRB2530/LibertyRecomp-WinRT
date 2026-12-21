@@ -7,4 +7,4 @@
 extern const uint64_t GameHashes[];
 extern const std::pair<const char *, uint32_t> GameFiles[];
 extern const size_t GameFilesSize;
-
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

@@ -87,7 +87,7 @@ namespace ButtonPrompts
 #if defined(LIBERTY_RECOMP_PS4)
         // PS4: the PKG already ships a baked buttons_360.xtd at
         // /app0/game/xbox360/textures/. /app0 is a read-only mount, so there
-        // is nothing to do at runtime â€” the game opens the baked file via the
+        // is nothing to do at runtime Ã¢â‚¬â€ the game opens the baked file via the
         // "platform:\textures\buttons_360.xtd" VFS prefix on its own.
         s_cacheDir = PlatformPaths::GetGameDirectory() / "xbox360" / "textures";
         s_cachedXtdPath = s_cacheDir / "buttons_360.xtd";
@@ -253,7 +253,7 @@ namespace ButtonPrompts
 
 #if defined(LIBERTY_RECOMP_PS4)
         // PS4: baked file at /app0/game/xbox360/textures/buttons_360.xtd.
-        // No runtime switching â€” the baked set matches the platform default.
+        // No runtime switching Ã¢â‚¬â€ the baked set matches the platform default.
         if (!s_initialized)
         {
             s_cacheDir = PlatformPaths::GetGameDirectory() / "xbox360" / "textures";
@@ -266,7 +266,7 @@ namespace ButtonPrompts
 #else
         if (!s_initialized)
         {
-            // Late initialization â€” mirror the same path used in Initialize()
+            // Late initialization Ã¢â‚¬â€ mirror the same path used in Initialize()
             s_cacheDir = PlatformPaths::GetGameDirectory() / "xbox360" / "textures";
             std::error_code ec;
             std::filesystem::create_directories(s_cacheDir, ec);
@@ -321,5 +321,5 @@ namespace ButtonPrompts
 }
 
 
-
-// [winrt-arm32] build-ref: IRB2530 (https://github.com)
+ (https://github.com)
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

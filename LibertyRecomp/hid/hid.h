@@ -91,9 +91,9 @@ namespace hid
         float gyroY;
         float gyroZ;
         
-        // Accelerometer - linear acceleration in g-forces (1g = 9.81 m/s²)
+        // Accelerometer - linear acceleration in g-forces (1g = 9.81 m/sÂ²)
         // X = left/right, Y = forward/backward, Z = up/down
-        // When controller is flat and still: X≈0, Y≈0, Z≈-1 (gravity)
+        // When controller is flat and still: Xâ‰ˆ0, Yâ‰ˆ0, Zâ‰ˆ-1 (gravity)
         float accelX;
         float accelY;
         float accelZ;
@@ -179,3 +179,4 @@ namespace hid
     bool HasAdaptiveTriggers();
     
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

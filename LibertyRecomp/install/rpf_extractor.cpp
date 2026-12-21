@@ -16,7 +16,7 @@
 #elif defined(__APPLE__)
 #include <CommonCrypto/CommonCrypto.h>
 #elif defined(__ANDROID__)
-// Android: RPF decryption not needed — game data is pre-extracted.
+// Android: RPF decryption not needed â€” game data is pre-extracted.
 // Provide a stub that always fails so the code compiles.
 #else
 #include <CommonCrypto/CommonCrypto.h>
@@ -123,7 +123,7 @@ namespace RpfExtractor
         BCryptCloseAlgorithmProvider(hAlg, 0);
         return true;
 #elif defined(__ANDROID__)
-        // Android: RPF decryption not supported — game data is pre-extracted.
+        // Android: RPF decryption not supported â€” game data is pre-extracted.
         (void)data; (void)key; (void)dataLen;
         return false;
 #else
@@ -731,3 +731,4 @@ namespace RpfExtractor
         return result;
     }
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

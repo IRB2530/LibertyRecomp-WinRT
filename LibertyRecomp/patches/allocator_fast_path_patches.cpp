@@ -104,7 +104,7 @@ static inline void EnsureCacheValid(uint64_t base, uint32_t allocatorAddr)
 }
 
 // =============================================================================
-// sub_821B3510 - rage::malloc(size) — FAST PATH + HeapGuard
+// sub_821B3510 - rage::malloc(size) â€” FAST PATH + HeapGuard
 // =============================================================================
 // Original: allocator = TLS[*r13+1676]; return allocator->Allocate(size, 16, 0)
 // r3 = size on entry, r3 = allocated pointer on exit.
@@ -144,7 +144,7 @@ PPC_FUNC_HOOK(sub_821B3510)
 }
 
 // =============================================================================
-// sub_821B3560 - rage::free(ptr) — FAST PATH + HeapGuard
+// sub_821B3560 - rage::free(ptr) â€” FAST PATH + HeapGuard
 // =============================================================================
 // Original: if (!ptr) return; allocator = TLS[*r13+1676]; allocator->Free(ptr)
 // r3 = ptr on entry.
@@ -196,7 +196,7 @@ PPC_FUNC_HOOK(sub_821B3560)
 }
 
 // =============================================================================
-// sub_82847618 - sysMemMultiAllocator::Free(this, ptr) — FAST PATH + HeapGuard
+// sub_82847618 - sysMemMultiAllocator::Free(this, ptr) â€” FAST PATH + HeapGuard
 // =============================================================================
 // Original (224 bytes):
 //   if (!ptr) return;
@@ -291,7 +291,7 @@ PPC_FUNC_HOOK(sub_82847618)
 
     uint32_t count = PPC_LOAD_U32(multiAllocAddr + 36);
     if (count <= 0) {
-        // No sub-allocators — "not owned" warning
+        // No sub-allocators â€” "not owned" warning
         ctx.r3.u64 = 0x82084884u; // "sysMemMultiAllocator::Free(%p) - Not owned by any known heap?"
         ctx.r4.u64 = ptr;
         sub_822BCA90(ctx, base);
@@ -303,7 +303,7 @@ PPC_FUNC_HOOK(sub_82847618)
     uint32_t cap = count < 8 ? count : 8;
 
     for (uint32_t i = 0; i < cap; i++) {
-        // Call Contains(sub, ptr) — returns bool in r3 (lowest byte)
+        // Call Contains(sub, ptr) â€” returns bool in r3 (lowest byte)
         PPCFunc* containsFn = tl_multiCache.subs[i].containsFunc;
         if (containsFn) {
             ctx.r3.u64 = tl_multiCache.subs[i].subAllocAddr;
@@ -364,3 +364,4 @@ PPC_FUNC_HOOK(sub_82847618)
     ctx.r4.u64 = ptr;
     sub_822BCA90(ctx, base);
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

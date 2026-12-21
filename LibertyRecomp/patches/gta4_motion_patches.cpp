@@ -23,15 +23,15 @@
 // - nullsub_1: SET_ALL_MOTION_CONTROL_PREFERENCES_ON_OFF (no-op)
 //
 // Script Context Structure (r3):
-// - r3 + 0  → Pointer to return value location (for simple returns)
-// - r3 + 8  → Pointer to parameter/output array structure
+// - r3 + 0  â†’ Pointer to return value location (for simple returns)
+// - r3 + 8  â†’ Pointer to parameter/output array structure
 //
 // Parameter Array Structure (at *(r3+8)):
-// - +0x00 → First parameter or output pointer
-// - +0x04 → Second parameter or output pointer
-// - +0x08 → Third parameter or output pointer
-// - +0x0C → Fourth parameter or output pointer
-// - +0x10 → Fifth parameter or output pointer
+// - +0x00 â†’ First parameter or output pointer
+// - +0x04 â†’ Second parameter or output pointer
+// - +0x08 â†’ Third parameter or output pointer
+// - +0x0C â†’ Fourth parameter or output pointer
+// - +0x10 â†’ Fifth parameter or output pointer
 // =============================================================================
 
 #include <stdafx.h>
@@ -110,11 +110,11 @@ static float s_wheelieBalanceInput = 0.0f;
 
 inline void ConvertToSixaxisFormat(float& x, float& y, float& z)
 {
-    // SDL: X right, Y forward, Z up (m/s²)
+    // SDL: X right, Y forward, Z up (m/sÂ²)
     // PS3: X right, Y back, Z down (g-forces, already converted by SDL driver)
     // Note: SDL driver already converts to g-forces in our implementation
     
-    // Swap Y direction (SDL forward+ → PS3 forward+, but PS3 Y is back+)
+    // Swap Y direction (SDL forward+ â†’ PS3 forward+, but PS3 Y is back+)
     y = -y;
     // No change needed for X
     // Z is already correct (gravity pulls down)
@@ -623,8 +623,8 @@ PPC_FUNC_HOOK(sub_82593668)
         uint32_t paramStructAddr = PPC_LOAD_U32(ctx.r3.u32 + 8);
         if (paramStructAddr) {
             // Output structure:
-            // +0x04 (r6) → Left stick X output pointer
-            // +0x08 (r5) → Left stick Y output pointer
+            // +0x04 (r6) â†’ Left stick X output pointer
+            // +0x08 (r5) â†’ Left stick Y output pointer
             uint32_t leftStickXPtr = PPC_LOAD_U32(paramStructAddr + 4);
             
             if (leftStickXPtr) {
@@ -808,3 +808,4 @@ PPC_FUNC_HOOK(sub_82579960)
 // The main GET_POSITION_OF_ANALOGUE_STICKS hook is extended to blend wheelie
 // balance input when on a motorcycle doing a wheelie. This modifies the
 // left stick Y axis to help maintain balance.
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

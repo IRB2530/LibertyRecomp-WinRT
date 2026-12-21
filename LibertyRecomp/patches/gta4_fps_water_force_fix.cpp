@@ -52,3 +52,4 @@ PPC_FUNC_HOOK(sub_82291048)
             gta4::fps::water_force::LoadGameplayTimeStep(base)));
     __imp__sub_82291048(ctx, base);
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

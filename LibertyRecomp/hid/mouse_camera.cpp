@@ -117,3 +117,4 @@ namespace MouseCamera
         s_smoothing = std::clamp(smoothing, 0.0f, 0.95f);
     }
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

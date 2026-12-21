@@ -1,4 +1,4 @@
-﻿#define _WINSOCKAPI_
+#define _WINSOCKAPI_
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #include "community_multiplayer.h"
@@ -1520,4 +1520,4 @@ CreateCommunityMultiplayerBackend(const LiveConfig &config,
 }
 
 } // namespace LibertyRecomp::Network
-
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

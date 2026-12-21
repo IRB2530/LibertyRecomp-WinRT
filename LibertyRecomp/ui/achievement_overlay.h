@@ -14,3 +14,4 @@ public:
     static void Open(int id);
     static void Close();
 };
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

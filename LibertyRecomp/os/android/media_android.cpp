@@ -11,7 +11,7 @@
 bool os::media::IsExternalMediaPlaying()
 {
     if (!g_androidActivity)
-        return false; // Not yet wired up (pre-Activity) — don't duck.
+        return false; // Not yet wired up (pre-Activity) â€” don't duck.
 
     JniScopedAttach attach;
     JNIEnv* env = attach.env();
@@ -80,3 +80,4 @@ bool os::media::IsExternalMediaPlaying()
     env->DeleteLocalRef(audioManager);
     return result == JNI_TRUE;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

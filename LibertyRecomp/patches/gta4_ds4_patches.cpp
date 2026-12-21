@@ -15,7 +15,7 @@
 #include <cstring>
 #include <algorithm>
 
-// PS4 uses libScePad directly for pad input — SDL is not available.
+// PS4 uses libScePad directly for pad input â€” SDL is not available.
 // The DS4 features here (lightbar color, touchpad gestures, enhanced haptics)
 // are cosmetic enhancements layered on top of SDL's gamepad API.
 // On PS4, the system firmware handles lightbar and basic haptics natively,
@@ -1050,3 +1050,4 @@ PPC_FUNC_HOOK(sub_825A2518)
 }
 
 #endif // !LIBERTY_RECOMP_PS4 && !LIBERTY_RECOMP_NX
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

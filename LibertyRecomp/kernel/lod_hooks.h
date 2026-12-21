@@ -135,3 +135,4 @@ constexpr uint32_t WORLD_RENDER_DIST       = 0x82A35080;  // float, default 1000
 } // namespace Addresses
 
 } // namespace LODHooks
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

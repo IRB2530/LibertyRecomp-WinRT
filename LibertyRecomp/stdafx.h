@@ -49,10 +49,10 @@ using Microsoft::WRL::ComPtr;
 #include <blockingconcurrentqueue.h>
 #if !REX_PLATFORM_CONSOLE && !defined(LIBERTY_RECOMP_WINRT)
 #include <SDL3/SDL.h>
-// SDL3_mixer not yet integrated — embedded_player.cpp has #if 0 guards
+// SDL3_mixer not yet integrated â€” embedded_player.cpp has #if 0 guards
 // #include <SDL3_mixer/SDL_mixer.h>
 #else
-// Console and Windows RT builds don't use SDL3 — provide stub types for config_def.h key bindings.
+// Console and Windows RT builds don't use SDL3 â€” provide stub types for config_def.h key bindings.
 // Values match SDL3 USB HID scancodes for config file interoperability.
 using SDL_Scancode = int;
 #define SDL_SCANCODE_UNKNOWN   0
@@ -104,3 +104,4 @@ using SDL_Scancode = int;
 #ifndef _WIN32
 #include <sys/mman.h>
 #endif
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

@@ -11,7 +11,7 @@ extern int      g_androidApiLevel;
 
 // Game-root directory supplied by LibertySDLActivity's folder-picker UI.
 // Takes precedence over the CMake-baked LIBERTY_RECOMP_EMBEDDED_GAME_PATH when
-// set; remains nullptr until the user commits a selection. Owning pointer —
+// set; remains nullptr until the user commits a selection. Owning pointer â€”
 // allocated with malloc(), replaced at most once per process via
 // nativeSetGameRoot().
 extern "C" const char* g_androidGameRoot;
@@ -49,3 +49,4 @@ private:
     JNIEnv* m_env        = nullptr;
     bool    m_ownsAttach = false;
 };
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

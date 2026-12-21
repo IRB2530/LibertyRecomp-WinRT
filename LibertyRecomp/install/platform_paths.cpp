@@ -7,15 +7,15 @@
 #include <shlobj.h>
 #include <windows.h>
 #elif REX_PLATFORM_ANDROID
-// Android — paths set by JNI glue (os/android/jni_glue.cpp)
+// Android â€” paths set by JNI glue (os/android/jni_glue.cpp)
 extern "C" const char* g_androidAppInternalPath;
 #elif REX_PLATFORM_PS4
-// PS4 (OpenOrbis) — fixed filesystem layout under /app0, saves under /user/data
+// PS4 (OpenOrbis) â€” fixed filesystem layout under /app0, saves under /user/data
 #elif REX_PLATFORM_NX
-// Switch — RomFS mounted at romfs:/ by main(), saves on sdmc:/LibertyRecomp/
+// Switch â€” RomFS mounted at romfs:/ by main(), saves on sdmc:/LibertyRecomp/
 #include <switch.h>
 #elif REX_PLATFORM_IOS
-// iOS — sandbox paths; resolved at runtime via Foundation
+// iOS â€” sandbox paths; resolved at runtime via Foundation
 #include <unistd.h>
 // These are implemented in os/ios/ios_paths_objc.mm to avoid mixing ObjC here
 extern "C" const char* LIBERTY_IOS_GetDocumentsPath();
@@ -302,3 +302,4 @@ namespace PlatformPaths
 #endif
     }
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

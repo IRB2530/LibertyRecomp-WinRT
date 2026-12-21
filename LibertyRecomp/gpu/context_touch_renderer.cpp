@@ -138,3 +138,4 @@ const ImDrawData* ContextTouchRenderer::Draw(uint32_t physical_width, uint32_t p
     data_.TotalVtxCount = draw_.VtxBuffer.Size;
     return &data_;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

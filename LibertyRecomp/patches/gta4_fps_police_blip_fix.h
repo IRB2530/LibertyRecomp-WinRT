@@ -21,3 +21,4 @@ private:
 // Shared 30 Hz counter for other proven raw-frame-counter fixes.
 [[nodiscard]] std::uint32_t GetLogicalFrameCounter() noexcept;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

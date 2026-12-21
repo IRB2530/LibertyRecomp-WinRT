@@ -1,4 +1,4 @@
-// PS4 logger — custom spdlog sink routing through sceKernelDebugOutText
+// PS4 logger â€” custom spdlog sink routing through sceKernelDebugOutText
 // (OpenOrbis / Mira jailbreak debug sink).
 #ifdef LIBERTY_RECOMP_PS4
 #include <os/logger.h>
@@ -60,3 +60,4 @@ void os::logger::PlatformInitSinks()
 }
 
 #endif // LIBERTY_RECOMP_PS4
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

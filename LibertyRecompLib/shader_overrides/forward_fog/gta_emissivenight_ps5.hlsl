@@ -1053,3 +1053,4 @@ PixelShaderOutput shaderMain(
 	output.oC0.rgb = FusionForwardFog(output.oC0.rgb, input.iPos);
 	return output;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

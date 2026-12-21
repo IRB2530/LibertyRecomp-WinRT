@@ -69,3 +69,4 @@ REXCRT_EXPORT_STUB(rexcrt_SetFileTime)
 REXCRT_EXPORT_STUB(rexcrt_WriteFile)
 
 } // extern "C"
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

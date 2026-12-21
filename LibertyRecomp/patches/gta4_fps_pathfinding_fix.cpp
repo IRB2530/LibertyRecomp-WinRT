@@ -104,3 +104,4 @@ PPC_FUNC_HOOK(sub_823C17E8)
     if (decision != gta4::fps::pathfinding::ProcessDecision::Skip)
         __imp__sub_823C17E8(ctx, base);
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

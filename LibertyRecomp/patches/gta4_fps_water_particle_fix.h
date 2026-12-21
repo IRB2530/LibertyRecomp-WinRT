@@ -14,3 +14,4 @@ namespace gta4::fps::water_particles
 [[nodiscard]] std::uint32_t ScaleParticleDivisor(
     std::uint32_t divisor, float timeStepSeconds) noexcept;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

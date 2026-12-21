@@ -67,7 +67,7 @@ public:
     static bool Init(const char* sdlVideoDriver = nullptr);
     static void Update();
 #else
-    // Console / Windows RT stubs — always fullscreen, fixed resolution.
+    // Console / Windows RT stubs â€” always fullscreen, fixed resolution.
     // Init/Update are implemented out-of-line per-platform in game_window.cpp
     // (PS4 uses sceVideoOut, Switch uses NWindow, Windows 8.1 RT uses pure
     // Win32 under LIBERTY_RECOMP_WINRT).
@@ -82,3 +82,4 @@ public:
     static void Update();
 #endif
 };
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

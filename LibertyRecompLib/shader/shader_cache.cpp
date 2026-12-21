@@ -1364,3 +1364,4 @@ const uint8_t g_compressedSpirvCache[] = {40,181,47,253,128,104,104,146,27,1,132
 const size_t g_spirvCacheCompressedSize = 1739580;
 const size_t g_spirvCacheDecompressedSize = 18584168;
 const size_t g_shaderCacheEntryCount = 1356;
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

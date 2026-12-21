@@ -11,7 +11,7 @@ bool CheckPortable()
 
 std::filesystem::path BuildUserPath()
 {
-    // ── Embedded platforms: fixed OS-defined paths ────────────────────────────
+    // â”€â”€ Embedded platforms: fixed OS-defined paths â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 #if defined(__ORBIS__)
     // PS4: read-only game data at /app0, writable user data at /user/data/<TITLEID>
     return std::filesystem::path("/user/data/LBTY00001");
@@ -36,7 +36,7 @@ std::filesystem::path BuildUserPath()
         return std::filesystem::path(docs) / "LibertyRecomp";
     return std::filesystem::path("LibertyRecomp");
 
-    // ── Desktop platforms ─────────────────────────────────────────────────────
+    // â”€â”€ Desktop platforms â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 #elif defined(_WIN32)
     if (CheckPortable())
         return g_executableRoot;
@@ -78,3 +78,4 @@ const std::filesystem::path& GetUserPath()
 {
     return g_userPath;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

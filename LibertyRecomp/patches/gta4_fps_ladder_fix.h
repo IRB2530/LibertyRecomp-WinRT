@@ -11,3 +11,4 @@ inline constexpr std::uint32_t kMoveAchieveHeadingReturnAddress = 0x826A1B68;
 // Exact binary32 value used by CTaskSimpleSlideToCoord's heading check.
 inline constexpr float kHeadingAngleThreshold = 0x1.99999ap-4f;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

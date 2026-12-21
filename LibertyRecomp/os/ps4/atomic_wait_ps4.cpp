@@ -1,6 +1,6 @@
 /* Minimal libc++ atomic-wait implementation for PS4.
  *
- * LLVM 21 libc++ uses a global hash-table–based parking lot for
+ * LLVM 21 libc++ uses a global hash-tableâ€“based parking lot for
  * std::atomic::wait/notify.  The runtime functions live in libc++.so
  * which doesn't exist on PS4.  We provide a thin polling fallback.
  */
@@ -35,8 +35,9 @@ extern "C" int __cxa_thread_atexit_impl(void (*dtor)(void *), void *obj, void * 
     return 0;
 }
 
-/* ZSTD tracing callbacks — optional instrumentation, safe to no-op. */
+/* ZSTD tracing callbacks â€” optional instrumentation, safe to no-op. */
 extern "C" {
 unsigned long long ZSTD_trace_decompress_begin(void) { return 0; }
 void ZSTD_trace_decompress_end(unsigned long long) {}
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

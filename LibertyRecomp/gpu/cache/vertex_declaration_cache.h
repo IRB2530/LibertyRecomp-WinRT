@@ -22,3 +22,4 @@ g_vertexElements_E6B3B3D286909AB9,
 g_vertexElements_EFD61AD3C5332AAE,
 g_vertexElements_F10787EFFEEC0153,
 g_vertexElements_FFFDDC62D86892F1,
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

@@ -16,14 +16,14 @@
 // -----------------------------------------------------------------------------
 void InitKernelMainThread()
 {
-    // No-op — rexglue runs the main event loop.
+    // No-op â€” rexglue runs the main event loop.
 }
 
 // -----------------------------------------------------------------------------
 // gpu/video.cpp: KernelPhase_EnterRuntime
 //
 // Old imports.cpp flipped verbose boot logging off and marked the kernel
-// phase as Runtime on first Present(). Drop — rexglue has its own phase
+// phase as Runtime on first Present(). Drop â€” rexglue has its own phase
 // tracking via rex::system::kernel_state.
 // -----------------------------------------------------------------------------
 void KernelPhase_EnterRuntime()
@@ -40,7 +40,7 @@ void KernelPhase_EnterRuntime()
 // -----------------------------------------------------------------------------
 extern "C" void sub_821966D0_hook(PPCContext& /*ctx*/, uint8_t* /*base*/)
 {
-    // No-op — let the recompiled function run as-is.
+    // No-op â€” let the recompiled function run as-is.
 }
 
 // -----------------------------------------------------------------------------
@@ -52,11 +52,11 @@ extern "C" void sub_821966D0_hook(PPCContext& /*ctx*/, uint8_t* /*base*/)
 // -----------------------------------------------------------------------------
 void XamNotifyEnqueueEvent(uint32_t /*dwId*/, uint32_t /*dwParam*/)
 {
-    // No-op — TODO: route through rex::system::XNotifyListener.
+    // No-op â€” TODO: route through rex::system::XNotifyListener.
 }
 
 // =============================================================================
-// rex::ui::ImGuiDialog — linker stubs
+// rex::ui::ImGuiDialog â€” linker stubs
 //
 // rexkernel's xam_ui.cpp subclasses ImGuiDialog for XamShowMessageBoxUI, but
 // LibertyRecomp intentionally does NOT link rex::ui (we provide our own UI).
@@ -89,3 +89,4 @@ void ImGuiDialog::Then(rex::thread::Fence*) {}
 void ImGuiDialog::Close() {}
 
 }}  // namespace rex::ui
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

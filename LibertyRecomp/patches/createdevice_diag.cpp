@@ -156,3 +156,4 @@ PPC_FUNC_HOOK(sub_82A416B8) {
         LOGF_WARNING("[DIAG-CD P-416B8 seq={}] EXIT ret=0x{:08X}", m, ctx.r3.u32);
     }
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

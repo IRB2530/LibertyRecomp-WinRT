@@ -137,3 +137,4 @@ float4 shaderMain(PSInput input) : SV_Target
     // Apply optimized spiral bokeh blur
     return SpiralBokehBlur(texCoord, coc);
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

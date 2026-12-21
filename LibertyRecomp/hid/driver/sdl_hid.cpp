@@ -277,7 +277,7 @@ public:
 
 #if LR_USE_ANDROID_VIBRATION
     // Android InputDevice ID (from SDL joystick properties).
-    // -1 means unknown — fall back to SDL_RumbleGamepad.
+    // -1 means unknown â€” fall back to SDL_RumbleGamepad.
     int32_t androidDeviceId{ -1 };
     // True when the platform API supports VibratorManager (API 31+).
     bool androidVibratorReady{};
@@ -308,7 +308,7 @@ public:
 #if LR_USE_IOS_HAPTICS
         // Bring up the native Core Haptics engine for this pad.
         // The wrapper sets a flag internally on failure; we re-query by attempting
-        // a no-op rumble — simpler: treat init as best-effort and let the wrapper
+        // a no-op rumble â€” simpler: treat init as best-effort and let the wrapper
         // silently no-op if the underlying GCController has no haptics.
         ios_haptics_init(controller);
         iosHapticsReady = true;
@@ -466,11 +466,11 @@ public:
             }
         }
         
-        // Read accelerometer (m/s² - divide by 9.81 to get g-forces)
+        // Read accelerometer (m/sÂ² - divide by 9.81 to get g-forces)
         if (hasAccel) {
             float accelData[3] = {0, 0, 0};
             if (SDL_GetGamepadSensorData(controller, SDL_SENSOR_ACCEL, accelData, 3)) {
-                // SDL returns m/s², convert to g-forces
+                // SDL returns m/sÂ², convert to g-forces
                 constexpr float GRAVITY = 9.81f;
                 outState.accelX = accelData[0] / GRAVITY;
                 outState.accelY = accelData[1] / GRAVITY;
@@ -482,7 +482,7 @@ public:
         // This combines gyro integration (fast but drifts) with accelerometer (noisy but absolute)
         float dt = 0.0f;
         if (lastMotionTimestamp > 0) {
-            dt = (outState.timestamp - lastMotionTimestamp) / 1000000.0f; // Convert μs to seconds
+            dt = (outState.timestamp - lastMotionTimestamp) / 1000000.0f; // Convert Î¼s to seconds
         }
         lastMotionTimestamp = outState.timestamp;
         
@@ -1713,3 +1713,4 @@ bool hid::HasAdaptiveTriggers()
     auto type = SDL_GetGamepadType(g_activeController->controller);
     return type == SDL_GAMEPAD_TYPE_PS5;
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT

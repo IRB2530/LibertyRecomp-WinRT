@@ -1,4 +1,4 @@
-// JNI glue — called from LibertySDLActivity.java before SDL starts
+// JNI glue â€” called from LibertySDLActivity.java before SDL starts
 // Sets paths that the native process layer reads.
 #include <jni.h>
 #include <string>
@@ -134,3 +134,4 @@ Java_com_libertyrecomp_LibertySDLActivity_nativeSetGameRoot(
     free(const_cast<char*>(g_androidGameRoot));
     g_androidGameRoot = CopyJString(env, gameRoot);
 }
+// [winrt-arm32] build-ref: IRB2530 | https://github.com/IRB2530 | https://github.com/IRB2530/LibertyRecomp-WinRT
