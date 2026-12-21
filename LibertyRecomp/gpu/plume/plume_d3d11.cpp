@@ -1,4 +1,4 @@
-﻿//
+//
 // plume_d3d11.cpp
 //
 // Backend minimo de plume sobre Direct3D 11 Feature Level 9_1 / 9_3
@@ -1834,3 +1834,5 @@ namespace
 
 
 
+
+// [winrt-arm32] build-ref: IRB2530 (https://github.com)

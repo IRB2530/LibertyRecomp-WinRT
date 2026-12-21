@@ -1,4 +1,4 @@
-﻿#include "imgui_utils.h"
+#include "imgui_utils.h"
 #include <api/Liberty.inl>
 #include <gpu/imgui/imgui_snapshot.h>
 #include <hid/hid.h>
@@ -1131,3 +1131,5 @@ const xxHashMap<ImGuiTextPictureCrop> g_buttonCropsKeyboard =
 
 
 
+
+// [winrt-arm32] build-ref: IRB2530 (https://github.com)

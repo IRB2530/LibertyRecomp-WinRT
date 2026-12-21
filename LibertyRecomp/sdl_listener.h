@@ -1,4 +1,4 @@
-﻿#include <SDL3/SDL.h>
+#include <SDL3/SDL.h>
 #pragma once
 
 #include <rex/platform.h>
@@ -38,3 +38,5 @@ public:
 
 #endif // !LIBERTY_RECOMP_PS4 && !LIBERTY_RECOMP_NX
 
+
+// [winrt-arm32] build-ref: IRB2530 (https://github.com)

@@ -1,4 +1,4 @@
-﻿// LIBERTY_BP_SIZES_FIXED
+// LIBERTY_BP_SIZES_FIXED
 #define g_button_prompts_xbox360_uncompressed_size g_button_prompts_xbox360_size
 #define g_button_prompts_xbox_one_uncompressed_size g_button_prompts_xbox_one_size
 #define g_button_prompts_xbox_series_x_uncompressed_size g_button_prompts_xbox_series_x_size
@@ -321,3 +321,5 @@ namespace ButtonPrompts
 }
 
 
+
+// [winrt-arm32] build-ref: IRB2530 (https://github.com)

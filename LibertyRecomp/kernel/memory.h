@@ -1,4 +1,4 @@
-﻿#include "../../glue/rexglue-sdk-main/gta4-recomp/generated/gta4_init.h"
+#include "../../glue/rexglue-sdk-main/gta4-recomp/generated/gta4_init.h"
 #pragma once
 
 #ifndef _WIN32
@@ -73,3 +73,5 @@ public:
 extern "C" void* MmGetHostAddress(uint32_t ptr);
 extern Memory g_memory;
 
+
+// [winrt-arm32] build-ref: IRB2530 (https://github.com)

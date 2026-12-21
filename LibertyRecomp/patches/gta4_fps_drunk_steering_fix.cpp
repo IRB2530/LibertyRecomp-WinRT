@@ -1,4 +1,4 @@
-﻿#include <rex/system/kernel_state.h>
+#include <rex/system/kernel_state.h>
 #include <rex/system/xmemory.h>
 #include "gta4_fps_drunk_steering_fix.h"
 
@@ -116,3 +116,5 @@ struct MappingInstaller
 
 
 
+
+// [winrt-arm32] build-ref: IRB2530 (https://github.com)

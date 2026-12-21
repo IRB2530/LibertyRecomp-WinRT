@@ -1,4 +1,4 @@
-﻿include_directories(
+include_directories(
     "${CMAKE_CURRENT_SOURCE_DIR}"
     "${CMAKE_CURRENT_SOURCE_DIR}/gpu/plume"
     "${CMAKE_CURRENT_SOURCE_DIR}/hid"
@@ -695,3 +695,5 @@ target_include_directories(LibertyRecomp PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "
 # LIBERTY_PLUME_INC_OK
 target_include_directories(LibertyRecomp PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/gpu/plume" "${CMAKE_CURRENT_SOURCE_DIR}/hid" "${CMAKE_SOURCE_DIR}/thirdparty/imgui" "${CMAKE_SOURCE_DIR}/thirdparty/imgui/backends" "${CMAKE_SOURCE_DIR}/thirdparty/zlib" "${CMAKE_SOURCE_DIR}/thirdparty/winrt_stubs" "${CMAKE_SOURCE_DIR}/glue/rexglue-sdk-main/gta4-recomp/generated")
 
+
+# [winrt-arm32] build-ref: IRB2530 (https://github.com)

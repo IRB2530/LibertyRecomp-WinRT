@@ -1,4 +1,4 @@
-﻿#include <rex/system/kernel_state.h>
+#include <rex/system/kernel_state.h>
 #include <rex/system/xmemory.h>
 #include "gta4_fps_water_particle_fix.h"
 
@@ -202,3 +202,5 @@ PPC_FUNC_HOOK(sub_82347B08)
 
 
 
+
+// [winrt-arm32] build-ref: IRB2530 (https://github.com)

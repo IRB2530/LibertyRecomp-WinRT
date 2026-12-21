@@ -1,4 +1,4 @@
-﻿#include <rex/system/kernel_state.h>
+#include <rex/system/kernel_state.h>
 #include <rex/system/xmemory.h>
 #include "gta4_fps_helicopter_fix.h"
 
@@ -98,3 +98,5 @@ PPC_FUNC_HOOK(sub_822AAD38)
 
 
 
+
+// [winrt-arm32] build-ref: IRB2530 (https://github.com)

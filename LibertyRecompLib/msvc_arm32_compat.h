@@ -1,4 +1,4 @@
-﻿#ifndef _USE_MATH_DEFINES
+#ifndef _USE_MATH_DEFINES
 #define _USE_MATH_DEFINES
 #endif
 #ifndef M_PI
@@ -220,3 +220,5 @@ namespace std { template<> struct hash<filesystem::path> { size_t operator()(con
 #endif
 
 
+
+// [winrt-arm32] build-ref: IRB2530 (https://github.com)

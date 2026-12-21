@@ -1,4 +1,4 @@
-﻿cmake_minimum_required(VERSION 3.15)
+cmake_minimum_required(VERSION 3.15)
 
 project("LibertyRecompLib" LANGUAGES C CXX)
 
@@ -197,3 +197,5 @@ target_compile_definitions(LibertyRecompLib PUBLIC SIMDE_NO_ALIGN_AS=1 )
 target_compile_options(LibertyRecompLib PRIVATE /FI"${CMAKE_CURRENT_SOURCE_DIR}/msvc_arm32_compat.h")
 
 
+
+# [winrt-arm32] build-ref: IRB2530 (https://github.com)
